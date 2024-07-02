@@ -1,7 +1,7 @@
 function Header() {
 
     return (
-      <header className=" w-screen min-w-[960px] lg:min-w-0 h-[120px] bg-white p-4 box-border flex justify-between items-center">
+      <header className="text-lg w-screen min-w-[960px] lg:min-w-0 h-[120px] bg-white p-4 box-border flex justify-between items-center">
         <a href="/" className="flex items-center">
           <img alt="Logo" className="h-16"/> {/* 로고 이미지 */}
           <span className="sr-only">메인 화면으로 이동</span>
