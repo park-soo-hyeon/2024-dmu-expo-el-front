@@ -1,10 +1,13 @@
 import { useState } from 'react';
+import Header from './header';
+import Sidebar from './sidebar';
 
 
 function Mypage() {  
     return (
       <div className="bg-neutral-100">
-        
+        <Header/>
+        <Sidebar/>
         {/* 프로필 */}
         <div className="text-center p-4 border-b-2 border-gray-300">
           <img
