@@ -26,6 +26,7 @@ function Sidebar (){
           </div>
           <button type="submit" className="!mb-[36vh] w-full py-2 bg-black text-white rounded-xl">로그인</button>
         </form>
+        <div className="w-full h-1/3 bg-contain p-4 box-border">
           <img alt="광고" className="w-full h-full bg-Main-AD"/>
           <button className="bg-transparent absolute top-4 right-4">X</button>
         </div>
