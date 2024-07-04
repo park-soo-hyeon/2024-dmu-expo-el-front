@@ -1,3 +1,6 @@
+import { Link } from "react-router-dom"
+import Mypage from "./Mypage"
+
 function Header() {
 
     return (
@@ -11,12 +14,14 @@ function Header() {
             <li><a href="#" className="text-gray-700">서비스소개</a></li>
             <li><a href="#" className="text-gray-700">다운로드</a></li>
             <li><a href="#" className="text-gray-700">재활정보</a></li>
-            <li><a href="#" className="text-gray-700">마이페이지</a></li>
+            <li><a onClick={Mypage} className="text-gray-700">
+              <Link to="/Mypage">마이페이지</Link>
+              </a></li>
           </ul>
         </nav>
       </header>
     )
   }
   
- export default Header
+export default Header
   

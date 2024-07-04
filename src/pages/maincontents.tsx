@@ -9,6 +9,5 @@ function Maincontent() {
             </dl>
         </div>
     )
-  }
-  
- export default Maincontent
+}  
+export default Maincontent
