@@ -13,9 +13,6 @@ function App() {
         <Maincontent/>
       </div>
 
-    <Routes>
-      <Route path='/Mypage' element={<Mypage/>} />
-    </Routes>
       
     </>
 
