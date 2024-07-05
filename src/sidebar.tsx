@@ -2,7 +2,7 @@ import { useState } from "react"
 function Sidebar (){
   const [isUser , setIsuser]  = useState(false)
     return(
-      <section className="w-1/4 min-w-[300px] max-w-[475px] min-h-[600px] h-[calc(100vh-120px)] bg-side-bar p-4 box-border flex flex-col items-center relative font-customFont">
+      <section className="w-1/4 min-w-[300px] max-w-[475px] min-h-[600px] h-[calc(100vh-100px)] bg-side-bar p-4 box-border flex flex-col items-center relative font-customFont">
         <h2 className="w-full mb-4 text-m font-normal text-left font-customFont-bold">{isUser ?`환영합니다. ${"홍길동"}님` :"로그인이 필요합니다."}</h2>
         {isUser ?
         <div className="w-full">
@@ -21,20 +21,21 @@ function Sidebar (){
               <input type="password" id="password" className="w-2/3 px-2 py-1 border border-gray-300 rounded-xl"/>
             </div>
           </div>
-          <div className="text-center">
-            <a href="#" className="mt-2 text-s text-gray-600">아이디 찾기</a>
-            <span className="mt-2  text-xs"> | </span>
-            <a href="#" className="mt-2 text-s text-gray-600  ">비밀번호 찾기</a>
-            <span className="mt-2  text-xs"> | </span>
-            <a href="#" className="mt-2 text-s text-gray-600">가입하기</a>
+          <div className="text-center *:text-sm text-gray-400">
+            <a href="#" >아이디 찾기</a>
+            <span > | </span>
+            <a href="#">비밀번호 찾기</a>
+            <span > | </span>
+            <a href="#">가입하기</a>
           </div>
           <button onClick={() => {setIsuser(true)}} type="submit" className="!mb-[36vh] w-full py-2 bg-black text-white rounded-xl">로그인</button>
         </form>
           }
-        <div className=" w-full p-4 h-1/3 bg-contain relative box-border">
-          <img alt="광고" className="w-full h-full bg-Main-AD cursor-pointer"/>
-          <button className="bg-transparent absolute top-4 right-4">X</button>
-        </div>
+
+          <div className="w-60 h-60 bg-cover bg-Main-AD cursor-pointer relative">
+            <button className="bg-transparent absolute top-0 right-0">X</button>
+          </div>
+
       </section>
     )
 }
