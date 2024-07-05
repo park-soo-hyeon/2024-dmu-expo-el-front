@@ -1,3 +1,4 @@
+
 import { useState } from "react"
 function Sidebar (){
   const [isUser , setIsuser]  = useState(false)
@@ -30,12 +31,19 @@ function Sidebar (){
           </div>
           <button onClick={() => {setIsuser(true)}} type="submit" className="!mb-[36vh] w-full py-2 bg-black text-white rounded-xl">로그인</button>
         </form>
+<<<<<<< HEAD
           }
 
           <div className="w-60 h-60 bg-cover bg-Main-AD cursor-pointer relative">
             <button className="bg-transparent absolute top-0 right-0">X</button>
           </div>
 
+=======
+        <div className="w-full h-1/3 bg-contain p-4 box-border">
+          <img alt="광고" className="w-full h-full bg-Main-AD"/>
+          <button className="bg-transparent absolute top-4 right-4">X</button>
+        </div>
+>>>>>>> 5678f4ba16106eba570ff5d334fdde3eaf9bb9aa
       </section>
     )
 }
