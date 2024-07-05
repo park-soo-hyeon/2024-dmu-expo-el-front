@@ -7,8 +7,8 @@ export default {
   theme: {
     extend: {
       backgroundImage: {
-        "Main-page" : "url('./src/assets/main_visual2.jpg')",
-        "Main-AD" : "url('./src/assets/ADsample.png')",
+        "Main-page" : "url('./src/assets/sampleMain1.jpg')",
+        "Main-AD" : "url('./src/assets/sampleAD.jpg')",
       },
       colors: {
         "side-bar":'#e9e9e9'
