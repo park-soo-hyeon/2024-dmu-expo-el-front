@@ -5,7 +5,7 @@ import { Link } from "react-router-dom"
 function Sidebar (){
   const [isUser , setIsuser]  = useState(false)
     return(
-      <section className="w-1/4 min-w-[300px] max-w-[475px] min-h-[600px] h-[calc(100vh-100px)] bg-side-bar p-4 box-border flex flex-col items-center relative font-customFont">
+      <section className="w-[300px] min-w-[300px] min-h-[600px] h-[calc(100vh-100px)] bg-side-bar p-4 box-border flex flex-col items-center relative font-customFont">
         <h2 className="w-full mb-4 text-m font-normal text-left font-customFont-bold">{isUser ?`환영합니다. ${"홍길동"}님` :"로그인이 필요합니다."}</h2>
         {isUser ?
         <div className="w-full">
