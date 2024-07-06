@@ -1,18 +1,20 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 @font-face {
   font-family: 'Customfont';
   src: url(./font/web/static/woff2/Pretendard-Regular.woff2) format('woff2'),
-       url(./font/web/static/woff/Pretendard-Regular.woff) format('woff');
+      url(./font/web/static/woff/Pretendard-Regular.woff) format('woff');
 }
 @font-face {
   font-family: 'Customfont-bold';
   src: url(./font/web/static/woff2/Pretendard-Bold.woff2) format('woff2'),
-       url(./font/web/static/woff/Pretendard-Bold.woff) format('woff');
+      url(./font/web/static/woff/Pretendard-Bold.woff) format('woff');
 }
 
-:root {
+
+/* :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -29,7 +31,7 @@
 
 a {
   font-weight: 500;
-  color: #646cff;
+
   text-decoration: inherit;
 }
 a:hover {
@@ -78,4 +80,4 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
-}
+} */

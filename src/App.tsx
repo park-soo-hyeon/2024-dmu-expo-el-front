@@ -1,8 +1,8 @@
-import { Route, Routes } from 'react-router-dom'
+import Mypage from './Mypage'
 import Header from './header'
 import Maincontent from './pages/maincontents'
 import Sidebar from './sidebar'
-import Dash from './component/dash'
+import { Routes, Route, Link } from 'react-router-dom'
 
 function App() {
   return (
@@ -15,7 +15,10 @@ function App() {
           <Route path="/dash" element = {<Dash/>} />
         </Routes>
       </div>
+
+      
     </>
+
   )
 }
 
