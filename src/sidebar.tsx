@@ -1,5 +1,7 @@
 
 import { useState } from "react"
+import { Link } from "react-router-dom"
+
 function Sidebar (){
   const [isUser , setIsuser]  = useState(false)
     return(
@@ -23,11 +25,11 @@ function Sidebar (){
             </div>
           </div>
           <div className="text-center *:text-sm text-gray-400">
-            <a href="#" >아이디 찾기</a>
+            <Link to = "/Id">아이디 찾기</Link>
             <span > | </span>
-            <a href="#">비밀번호 찾기</a>
+            <Link to = "/Pw">비밀번호 찾기</Link>
             <span > | </span>
-            <a href="#">가입하기</a>
+            <Link to = "/New">가입하기</Link>
           </div>
           <button onClick={() => {setIsuser(true)}} type="submit" className="!mb-[36vh] w-full py-2 bg-black text-white rounded-xl">로그인</button>
         </form>
@@ -38,4 +40,5 @@ function Sidebar (){
       </section>
     )
 }
+
 export default Sidebar
