@@ -1,6 +1,6 @@
 import Header from './header'
 import Mypage from './component/Mypage'
-import Maincontent from './pages/maincontents'
+import Maincontent from './maincontents'
 import Sidebar from './sidebar'
 import { Routes, Route } from 'react-router-dom'
 import Dash from './component/dashBoard/dash'
@@ -9,6 +9,7 @@ import Customer from './component/Customer'
 import Id from './component/Id'
 import Pw from './component/Pw'
 import New from './component/New'
+
 
 
 function App() {

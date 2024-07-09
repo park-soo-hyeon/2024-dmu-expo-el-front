@@ -5,11 +5,13 @@ export default {
     "./src/**/*.{js,jsx,ts,tsx}", 
   ],
   theme: {
+    
     extend: {
       backgroundImage: {
-        "Main-page" : "url('./src/assets/sampleMain1.jpg')",
+        Mainpage : 'url("./src/assets/sampleMain1.jpg")',
         "Main-AD" : "url('./src/assets/sampleAD.jpg')",
       },
+      
       colors: {
         "side-bar":'#e9e9e9'
       },

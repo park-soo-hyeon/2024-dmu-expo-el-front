@@ -3,7 +3,7 @@
 
 function Mypage() {  
     return (
-      <div className="bg-neutral-100">
+      <div className="bg-neutral-100 w-full">
         {/* 프로필 */}
         <div className="text-center p-4 border-b-2 border-gray-300">
           <img
@@ -25,6 +25,7 @@ function Mypage() {
                     <button className='border border-gray-300 px-1 py-0.1'>+</button>
                   </div>
                   <p className='pt-2'>이름: 홍길동</p>
+                  <p></p>
                   <p>이메일: example@example.com</p>
                   <p>휴대폰번호: 010-1111-1111</p>
                   <p>생년월일: 2023년1월1일</p>
