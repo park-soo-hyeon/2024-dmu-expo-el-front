@@ -23,6 +23,7 @@ function Mypage() {
             src="https://via.placeholder.com/150"
             alt="Profile"
           />
+          {/* <button className="absolute bottom- right- p-1 bg-gray-200 rounded-full">ㅇ</button> */}
           <h2 className="mt-4 text-xl font-semibold">홍길동</h2>
         </div>
 
