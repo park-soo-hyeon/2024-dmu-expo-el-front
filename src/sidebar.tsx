@@ -34,7 +34,7 @@ function Sidebar (){
           <button onClick={() => {setIsuser(true)}} type="submit" className="!mb-[36vh] w-full py-2 bg-black text-white rounded-xl">로그인</button>
         </form>
         }
-        <div className="w-60 h-60 bg-cover bg-Main-AD cursor-pointer relative">
+        <div className="w-60 h-60 mb-3 bg-cover bg-[url('./assets/sampleAD.jpg')] cursor-pointer relative">
           <button className="bg-transparent absolute top-0 right-0">X</button>
         </div>
       </section>
