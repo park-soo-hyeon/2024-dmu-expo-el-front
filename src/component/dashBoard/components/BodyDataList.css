@@ -1,12 +1,9 @@
-#AllData {
-    top: 40px;
-}
+
 
 #IDData {
     position: relative; /* 자식 요소의 배치를 위해 relative 설정 */
-    margin: 50px 0 0 50px; /* 위치 조정 */
+    margin: 0 0 0 50px; /* 위치 조정 */
     padding: 20px;
-    top:60px;
     z-index: 2;  
 }
 
@@ -16,7 +13,7 @@
     background-color: #FCFCFC; 
     border-radius: 10px;
     position: relative; /* 자식 요소의 배치를 위해 relative 설정 */
-    margin: 50px 0 0 50px; /* 위치 조정 */
+    margin: 0 0 0 50px; /* 위치 조정 */
     padding: 20px;
     box-sizing: border-box;
     z-index: 1;  
