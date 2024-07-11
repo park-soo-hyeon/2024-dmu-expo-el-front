@@ -21,6 +21,7 @@ function App() {
       <div className='flex flex-row'>
         <CustomerSidebar/>
         <Routes>
+          <Route path="/Sidebar/:sidebarId" element = {<Sidebar />} />
           <Route path="/" element = {<Maincontent/>} />
           <Route path="/Id" element = {<Id/>} />
           <Route path="/Pw" element = {<Pw/>} />
