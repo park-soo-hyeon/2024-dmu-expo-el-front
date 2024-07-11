@@ -11,6 +11,7 @@ import Pw from './component/Pw'
 import New from './component/New'
 import CustomerSidebar from './CustomerSidebar'
 import Ask from './component/Ask'
+import Faq from './component/Faq'
 
 
 
@@ -19,9 +20,11 @@ function App() {
     <>
       <Header/>
       <div className='flex flex-row'>
-        <CustomerSidebar/>
         <Routes>
-          <Route path="/Sidebar/:sidebarId" element = {<Sidebar />} />
+          <Route path="/Customer/*" element = {<CustomerSidebar />} />
+          <Route path="/*" element = {<Sidebar />} />
+        </Routes>
+        <Routes>
           <Route path="/" element = {<Maincontent/>} />
           <Route path="/Id" element = {<Id/>} />
           <Route path="/Pw" element = {<Pw/>} />
@@ -29,11 +32,11 @@ function App() {
           <Route path="/game" element = {<Game />} />
           <Route path="/Dash" element = {<Dash/>} />
           <Route path="/Customer" element = {<Customer/>} />
+          <Route path="/Customer/Faq" element = {<Faq />} />
+          <Route path="/Customer/Ask" element = {<Ask />} />
           <Route path="/Mypage" element = {<Mypage/>} />
-          <Route path='/Ask' element = {<Ask/>} />
         </Routes>
       </div>
-
       
     </>
 
