@@ -1,4 +1,6 @@
 import Cdate from "./Cdate";
+import BodyChart from "./components/BodyChart";
+import BodySet from "./components/BodySet";
 import ChartLine from "./ChartLine";
 
 function Dash()
@@ -7,6 +9,8 @@ function Dash()
         <div>
             <Cdate />
             <ChartLine />
+            <div id="body-list"><BodySet /></div>
+            <div><BodyChart /></div>
         </div>
     )
 }

@@ -1,0 +1,11 @@
+#graph {
+    position: relative; /* fixed에서 relative로 변경 */
+    text-align: center;
+    width: 400px; /* 원하는 차트 크기에 맞게 수정 */
+    height: 400px; /* 원하는 차트 크기에 맞게 수정 */
+    border: 1px solid #ccc; /* 경계선 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 그림자 */
+    padding: 20px;
+    margin: 20px auto; /* 중앙 정렬을 위한 margin 설정 */
+    z-index: 1; /* 필요에 따라 z-index 조정 */
+}
