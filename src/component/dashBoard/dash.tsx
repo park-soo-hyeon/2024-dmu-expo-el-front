@@ -1,12 +1,14 @@
 import Cdate from "./Cdate";
-import ChartLine from "./ChartLine";
+import BodyChart from "./components/BodyChart";
+import BodySet from "./components/BodySet";
 
 function Dash()
 {
     return(
         <div>
             <Cdate />
-            <ChartLine />
+            <div id="body-list"><BodySet /></div>
+            <div><BodyChart /></div>
         </div>
     )
 }
