@@ -1,10 +1,6 @@
 import { Line } from "react-chartjs-2";
 import {
-<<<<<<< HEAD
-  Chart,
-=======
   Chart as ChartJS,
->>>>>>> 35acc74 (대시보드 차트)
   CategoryScale,
   LinearScale,
   PointElement,
@@ -12,17 +8,9 @@ import {
   Title,
   Tooltip,
   Legend,
-<<<<<<< HEAD
-  Filler,
-} from "chart.js";
-
-
-Chart.register(
-=======
 } from "chart.js";
 
 ChartJS.register(
->>>>>>> 35acc74 (대시보드 차트)
   CategoryScale,
   LinearScale,
   PointElement,
