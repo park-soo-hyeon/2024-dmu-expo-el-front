@@ -6,11 +6,15 @@ import ChartLine from "./ChartLine";
 function Dash()
 {
     return(
-        <div>
-            <Cdate />
-            <div id="body-list"><BodySet /></div>
-            <div><BodyChart /></div>
-            <ChartLine />
+        <div style={{display: 'flex', gap: '10px'}}>
+            <div style={{display: 'grid', gap: '20px'}}>
+                <BodySet />
+                <Cdate />
+            </div>
+            <div>
+                <ChartLine />
+                <BodyChart />
+            </div>
         </div>
     )
 }
