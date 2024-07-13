@@ -1,7 +1,7 @@
 
 import { useState } from "react"
 import { Link } from "react-router-dom"
-import BodySet from "./component/dashBoard/components/BodySet"
+
 
 function Sidebar (){
   const [isUser , setIsuser]  = useState(false)
@@ -10,7 +10,7 @@ function Sidebar (){
         <h2 className="w-full mb-4 text-m font-normal text-left font-customFont-bold">{isUser ?`환영합니다. ${"홍길동"}님` :"로그인이 필요합니다."}</h2>
         {isUser ?
         <div className="w-full">
-          <div><BodySet /></div>
+          <div>하늘님 대시보드</div>
           <div className="flex justify-center items-center"><div onClick={() => {setIsuser(false)}} className="inline-block bg-Main-page w-9 h-9 cursor-pointer "></div><span onClick={() => {setIsuser(false)}} className="cursor-pointer">로그아웃</span></div>
         </div>
         :<form className="w-full space-y-4">
