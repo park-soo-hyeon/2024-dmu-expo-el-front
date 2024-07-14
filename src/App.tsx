@@ -12,6 +12,10 @@ import New from './component/New'
 import CustomerSidebar from './CustomerSidebar'
 import Ask from './component/Ask'
 import Faq from './component/Faq'
+import MypageSidebar from './MypageSidebar'
+import Infochange from './component/Infochange'
+import AccountMan from './component/AccountMan'
+import AccountMan_q from './component/AccountMan_q'
 
 
 
@@ -22,6 +26,8 @@ function App() {
       <div className='flex flex-row'>
         <Routes>
           <Route path="/Customer/*" element = {<CustomerSidebar />} />
+          <Route path='/Mypage/*' element = {<MypageSidebar />} />
+
           <Route path="/*" element = {<Sidebar />} />
         </Routes>
         <Routes>
@@ -35,6 +41,9 @@ function App() {
           <Route path="/Customer/Faq" element = {<Faq />} />
           <Route path="/Customer/Ask" element = {<Ask />} />
           <Route path="/Mypage" element = {<Mypage/>} />
+          <Route path="/Mypage/Infochange" element = {<Infochange/>} />
+          <Route path="/Mypage/AccountMan" element = {<AccountMan/>} />
+          <Route path="/Mypage/AccountMan_q" element = {<AccountMan_q/>} />
         </Routes>
       </div>
       

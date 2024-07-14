@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { SetStateAction, useState } from "react"
 import { Link } from "react-router-dom"
 
 function CustomerSidebar (){
@@ -8,6 +8,7 @@ function CustomerSidebar (){
     // 링크에 적용할 조건부 스타일을 반환하는 함수
     const getLinkStyle = (linkName: string) => {
         return `flex justify-center items-center mb-4 h-8 rounded-lg ${selectedLink === linkName ? 'bg-white' : 'hover:bg-white'}`;
+
     };
 
     return(
