@@ -15,8 +15,6 @@ import Faq from './component/Faq'
 import MypageSidebar from './MypageSidebar'
 import Infochange from './component/Infochange'
 import AccountMan from './component/AccountMan'
-import AccountMan_q from './component/AccountMan_q'
-
 
 
 
@@ -38,19 +36,18 @@ function App() {
           </Routes>
         )}
         <Routes>
-          <Route path="/" element={<Maincontent />} />
-          <Route path="/Id" element={<Id />} />
-          <Route path="/Pw" element={<Pw />} />
-          <Route path="/New" element={<New />} />
-          <Route path="/Dash" element={<Dash />} />
-          <Route path="/Customer" element={<Customer />} />
-          <Route path="/Customer/Faq" element={<Faq />} />
-          <Route path="/Customer/Ask" element={<Ask />} />
-          <Route path="/Mypage" element={<Mypage />} />
-          <Route path="/Mypage/Infochange" element={<Infochange />} />
-          <Route path="/Mypage/AccountMan" element={<AccountMan />} />
-          <Route path="/Mypage/AccountMan_q" element={<AccountMan_q />} />
-          <Route path="/Introduction" element={<Introduction />} />
+          <Route path="/" element = {<Maincontent/>} />
+          <Route path="/Id" element = {<Id/>} />
+          <Route path="/Pw" element = {<Pw/>} />
+          <Route path="/New" element = {<New/>} />
+          <Route path="/game" element = {<Game />} />
+          <Route path="/Dash" element = {<Dash/>} />
+          <Route path="/Customer" element = {<Customer/>} />
+          <Route path="/Customer/Faq" element = {<Faq />} />
+          <Route path="/Customer/Ask" element = {<Ask />} />
+          <Route path="/Mypage" element = {<Mypage/>} />
+          <Route path="/Mypage/Infochange" element = {<Infochange/>} />
+          <Route path="/Mypage/AccountMan" element = {<AccountMan/>} />
         </Routes>
       </div>
     </>
