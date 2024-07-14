@@ -18,6 +18,7 @@ import AccountMan from './component/AccountMan'
 import AccountMan_q from './component/AccountMan_q'
 
 
+
 function App() {
   return (
     <>
@@ -26,6 +27,7 @@ function App() {
         <Routes>
           <Route path="/Customer/*" element = {<CustomerSidebar />} />
           <Route path='/Mypage/*' element = {<MypageSidebar />} />
+
           <Route path="/*" element = {<Sidebar />} />
         </Routes>
         <Routes>
