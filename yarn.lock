@@ -700,8 +700,6 @@
     "@types/history" "^4.7.11"
     "@types/react" "*"
 
-=======
->>>>>>> 35acc74 (대시보드 차트)
 "@types/react@*", "@types/react@^18.3.3":
   version "18.3.3"
   resolved "https://registry.yarnpkg.com/@types/react/-/react-18.3.3.tgz#9679020895318b0915d7a3ab004d92d33375c45f"
@@ -2701,7 +2699,7 @@ react-calendar@^5.0.0:
     get-user-locale "^2.2.1"
     warning "^4.0.0"
 
-<<<<<<< HEAD
+
 react-chartjs-2@^5.2.0:
   version "5.2.0"
   resolved "https://registry.yarnpkg.com/react-chartjs-2/-/react-chartjs-2-5.2.0.tgz#43c1e3549071c00a1a083ecbd26c1ad34d385f5d"
@@ -2728,9 +2726,7 @@ react-devtools@^5.3.1:
     update-notifier "^2.1.0"
 
 react-dom@^18.3.1:
-=======
-react-dom@^18.2.0:
->>>>>>> 35acc74 (대시보드 차트)
+
   version "18.3.1"
   resolved "https://registry.yarnpkg.com/react-dom/-/react-dom-18.3.1.tgz#c2265d79511b57d479b3dd3fdfa51536494c5cb4"
   integrity sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==
