@@ -4,137 +4,83 @@ import { Link } from "react-router-dom";
 function Customer()
 {
     return(
-        <div className="bg-neutral-100 w-full">
+        <div className="bg-neutral-100 w-full px-10 py-3">
             <div className="flex">
                 <div className="flex-1 p-10">
-                    <p className="font-bold text-lg pb-10">공지사항</p>
+                    <p className="font-bold text-lg">회원정보 변경</p>
+                    <p className="pb-[40px]">개인 식별 및 연락 정보를 변경합니다.</p>
 
-                    <div className="grid grid-cols-3 md:grid-cols-3 lg:grid-cols- gap-8 pl-10">       
+                    <div className="w-[90%] h-[400px] p-1">
 
-                        <Link to = ''>
-                            <div className="w-[290px] h-[240px] border border-gray-300 shadow-sm bg-white rounded-lg">
-                                <div className='items-center font-semibold'>
-                                    <img 
-                                        src="/src/assets/cosam1.jpg" 
-                                        alt="이미지"
-                                        className="w-full h-[140px] object-cover"
-                                    >
-                                    </img>
-                                    <div className="p-4">
-                                        <p className="text-xs text-gray-300 pb-1">2024.07.09</p>
-                                        <p className="pb-1.5">서비스 점검 안내</p>
-                                        <p className="text-xs overflow-hidden text-ellipsis whitespace-nowrap">
-                                            8월 한 달 동안 진행되는 손 재호라 훈련 이벤트에 참여하고 다양한 경품을 받아가세요!
-                                        </p>
-                                    </div>
-                                </div>
-                            </div> 
-                        </Link>
+                        <div>
+                            <p className="pb-1 font-bold text-sm">이름</p>
+                            <input className="w-full mb-5 p-1 border border-gray-300 rounded-md text-sm bg-#E6E6E6 text-gray-500" type="text" value={"홍길동"} disabled></input>
+                        </div>
                         
-                        <Link to = ''>
-                            <div className="w-[290px] border border-gray-300 shadow-sm bg-white rounded-lg">
-                                <div className='items-center font-semibold'>
-                                    <img 
-                                        src="/src/assets/cosam2.jpg" 
-                                        alt="이미지"
-                                        className="w-full h-[140px] object-cover"
-                                    >
-                                    </img>
-                                    <div className="p-4">
-                                        <p className="text-xs text-gray-300 pb-1">2024.06.17</p>
-                                        <p className="pb-1.5">신규 업데이트 출시</p>
-                                        <p className="text-xs overflow-hidden text-ellipsis whitespace-nowrap">
-                                            립모션 게임 플랫폼의 최신 업데이트가 출시되었습니다. 새로운 기능과 개선 사항을 말씀해주세요!
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </Link>
+                        <div>
+                            <p className="pb-1 font-bold text-sm">이메일</p>
+                            <input className="w-[89%] mb-5 p-1 border border-gray-300 rounded-md text-sm text-gray-500" type="email" placeholder="이메일을 입력해주세요." required></input>
+                            <button
+                                className="w-[10%] ml-1 bg-black text-white text-xs p-1.5 rounded-md"
+                            >중복확인</button>
+                        </div>
 
-                        <Link to = ''>
-                            <div className="w-[290px] border border-gray-300 shadow-sm bg-white rounded-lg">
-                                <div className='items-center font-semibold'>
-                                    <img 
-                                        src="/src/assets/cosam3.jpg" 
-                                        alt="이미지"
-                                        className="w-full h-[140px] object-cover"
-                                    >
-                                    </img>
-                                    <div className="p-4">
-                                        <p className="text-xs text-gray-300 pb-1">2024.06.25</p>
-                                        <p className="pb-1.5">이벤트 안내</p>
-                                        <p className="text-xs overflow-hidden text-ellipsis whitespace-nowrap">
-                                            8월 한 달 동안 진행되는 손 재활 훈련 이벤트에 참여하고 다양한 경품을 받아가세요!
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </Link>
+                        <div>
+                            <p className="pb-1 font-bold text-sm">휴대폰번호</p>
+                            <select className="w-[8%] p-1 mr-1 border border-gray-300 rounded-md text-sm text-gray-500">
+                                <option>010</option>
+                                <option>110</option>
+                                <option>120</option>
+                            </select>
+                            <input 
+                                className="w-[79%] mb-5 p-1 border border-gray-300 rounded-md text-sm text-gray-500" 
+                                type="tel" 
+                                placeholder="'-' 없이 입력해주세요." 
+                                required
+                                maxLength={4}
+                                minLength={4}
+                            ></input>
+                            <button
+                                className="w-[12%] ml-1 bg-black text-white text-xs p-1.5 rounded-md"
+                            >인증번호 발송</button>
+                        </div>
 
-                        <Link to = ''>
-                            <div className="w-[290px] border border-gray-300 shadow-sm bg-white rounded-lg">
-                                <div className='items-center font-semibold'>
-                                    <img 
-                                        src="/src/assets/cosam4.png" 
-                                        alt="이미지"
-                                        className="w-full h-[140px] object-cover"
-                                    >
-                                    </img>
-                                    <div className="p-4">
-                                        <p className="text-xs text-gray-300 pb-1">2024.07.09</p>
-                                        <p className="pb-1.5">개인정보 처리방침 변경</p>
-                                        <p className="text-xs overflow-hidden text-ellipsis whitespace-nowrap">
-                                            개인정보 처리방침이 변경되었습니다. 변경된 내용을 확인하시고, 서비스 이용에 참고해주시길 바랍니다.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </Link>
+                        <div>
+                            <p className="pb-1 font-bold text-sm">인증번호</p>
+                            <input className="w-[87%] mb-5 p-1 border border-gray-300 rounded-md text-sm text-gray-500" type="email" placeholder="인증번호를 입력해주세요. (4자리)" required></input>
+                            <button
+                                className="w-[12%] ml-1 bg-black text-white text-xs p-1.5 rounded-md"
+                            >인증번호 확인</button>
+                        </div>
 
+                        <div>
+                            <p className="pb-1 font-bold text-sm">생년월일</p>
+                            <input className="w-full mb-5 p-1 border border-gray-300 rounded-md text-sm bg-#E6E6E6 text-gray-500" type="text" value={"20230101"} disabled></input>
+                        </div>
 
-                        <Link to = ''>
-                            <div className="w-[290px] border border-gray-300 shadow-sm bg-white rounded-lg">
-                                <div className='items-center font-semibold'>
-                                    <img 
-                                        src="/src/assets/cosam5.png" 
-                                        alt="이미지"
-                                        className="w-full h-[140px] object-cover"
-                                    >
-                                    </img>
-                                    <div className="p-4">
-                                        <p className="text-xs text-gray-300 pb-1">2024.07.09</p>
-                                        <p className="pb-1.5">사용자 설문 조사</p>
-                                        <p className="text-xs overflow-hidden text-ellipsis whitespace-nowrap">
-                                            서비스 개선을 위해 사용자 설문 조사를 실시합니다. 많은 참여 부탁드립니다.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </Link>
+                        <div>
+                            <p className="pb-1 font-bold text-sm">성별</p>
+                            <label className="mr-2">
+                                <input className="mb-5 p-1 border border-gray-300 rounded-md text-sm text-gray-500" type="radio" value={"남성"} name="gender" disabled checked />
+                                <span className="ml-1 text-sm">남성</span>
+                            </label>
+                            
+                            <label>
+                                <input className="mb-5 p-1 border border-gray-300 rounded-md text-sm text-gray-500" type="radio" value={"남성"} name="gender" disabled />
+                                <span className="ml-1 text-sm">여성</span>
+                            </label>
+                            
+                        </div>
 
-                        <Link to = ''>
-                            <div className="w-[290px] border border-gray-300 shadow-sm bg-white rounded-lg">
-                                <div className='items-center font-semibold'>
-                                    <img 
-                                        src="/src/assets/cosam6.png" 
-                                        alt="이미지"
-                                        className="w-full h-[140px] object-cover"
-                                    >
-                                    </img>
-                                    <div className="p-4">
-                                        <p className="text-xs text-gray-300 pb-1">2024.07.09</p>
-                                        <p className="pb-1.5">신규 기능 추가</p>
-                                        <p className="text-xs overflow-hidden text-ellipsis whitespace-nowrap">
-                                            립모션을 통한 새로운 손가락 운동 기능이 추가되었습니다. 업데이트를 통해 새로운 기능을 체험해보세요!
-                                        </p>
-                                    </div>
-                                </div>
+                        <div className="float-right">
+                                <button
+                                    type="submit"
+                                    className="w-[100px] text-sm p-1 border border-black"
+                                >확인
+                                </button>
                             </div>
-                        </Link>
 
                     </div>
-
-                    
                     
                     
                 </div>
