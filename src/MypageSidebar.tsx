@@ -17,7 +17,7 @@ function MypageSidebar (){
               <div onClick={() => {setSelectedLink("Mypage")}} ><Link to="/Mypage"><div className={getLinkStyle("Mypage")} >내정보</div></Link></div>
               <div onClick={() => {setSelectedLink("Infochange")}}><Link to="/Mypage/Infochange"><div className={getLinkStyle("Infochange")}>회원정보 변경</div></Link></div>
               <div onClick={() => {setSelectedLink("AccountMan")}} className="mb-[36vh]">
-                <Link to="/Mypage/AccountMan"><div className={getLinkStyle("AccountMan")}>계정 관리</div></Link>
+                <Link to="/Mypage/AccountMan"><div className={getLinkStyle("AccountMan")}>계정관리</div></Link>
               </div>
           </div>
           <div className="flex justify-center items-center mb-3">
