@@ -1,34 +1,54 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import Header from './header'
+import Mypage from './component/Mypage'
+import Maincontent from './maincontents'
+import Sidebar from './sidebar'
+import { Routes, Route } from 'react-router-dom'
+import Dash from './component/dashBoard/dash'
+import Game from './component/Game'
+import Customer from './component/Customer'
+import Id from './component/Id'
+import Pw from './component/Pw'
+import New from './component/New'
+import CustomerSidebar from './CustomerSidebar'
+import Ask from './component/Ask'
+import Faq from './component/Faq'
+import MypageSidebar from './MypageSidebar'
+import Infochange from './component/Infochange'
+import AccountMan from './component/AccountMan'
+import AccountMan_q from './component/AccountMan_q'
+
+
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <Header/>
+      <div className='flex flex-row'>
+        <Routes>
+          <Route path="/Customer/*" element = {<CustomerSidebar />} />
+          <Route path='/Mypage/*' element = {<MypageSidebar />} />
+
+          <Route path="/*" element = {<Sidebar />} />
+        </Routes>
+        <Routes>
+          <Route path="/" element = {<Maincontent/>} />
+          <Route path="/Id" element = {<Id/>} />
+          <Route path="/Pw" element = {<Pw/>} />
+          <Route path="/New" element = {<New/>} />
+          <Route path="/game" element = {<Game />} />
+          <Route path="/Dash" element = {<Dash/>} />
+          <Route path="/Customer" element = {<Customer/>} />
+          <Route path="/Customer/Faq" element = {<Faq />} />
+          <Route path="/Customer/Ask" element = {<Ask />} />
+          <Route path="/Mypage" element = {<Mypage/>} />
+          <Route path="/Mypage/Infochange" element = {<Infochange/>} />
+          <Route path="/Mypage/AccountMan" element = {<AccountMan/>} />
+          <Route path="/Mypage/AccountMan_q" element = {<AccountMan_q/>} />
+        </Routes>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      
     </>
+
   )
 }
 
