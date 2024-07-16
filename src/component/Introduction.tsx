@@ -5,8 +5,8 @@ function Introduction() {
     <div className="w-full h-screen relative overflow-x-hidden">
         <section className="w-full h-full bg-Introduction bg-no-repeat bg-cover bg-center relative z-0 overflow-x-hidden">
             <div className="relative z-10 flex flex-col justify-center h-full pl-10 text-white pl-28">
-            <span className="font-customFont font-bold text-5xl">컴퓨터 비전 AI를 활용한 손 재활 치료</span><br/>
-            <span className="font-customFont text-2xl mt-4">효과적인 재활을 위한 창의적인 솔루션</span>
+                <span className="font-customFont font-bold text-5xl">컴퓨터 비전 AI를 활용한 손 재활 치료</span><br/>
+                <span className="font-customFont text-2xl mt-4">효과적인 재활을 위한 창의적인 솔루션</span>
             </div>
             <div className="absolute inset-0 bg-black bg-opacity-50"></div>
             <div className="absolute bottom-10 w-full flex justify-center">
@@ -59,7 +59,7 @@ function Introduction() {
         </section>
 
         <section className="w-full h-full bg-gray2 py-12">
-            <div className="max-w-4xl mx-auto font-customFont">
+            <div className="w-1350 mx-auto font-customFont">
                 <h1 className="text-2xl text-left mb-6">| 재활가능성</h1>
                 <p className="leading-relaxed">
                 기존 수부 재활에 사용되는 장비들은 고가이며 병원에서만 사용할 수 있어 공간 제약의 문제가 발생할 수 있습니다. 이에 따라 치료 접근성이 떨어질 수 있습니다. 또한 치료사 및 재활치료 도우미가 동행해야만 해당 장비를 이용할 수 있습니다. 문제는 재활 치료는 장기간 병원에 내원해야 하면서 진행이 되어야 합니다. 따라서 치료 비용, 병원으로의 이동 시간 등이 환자에게 큰 부담이 될 수 있습니다. [3] 그리고 기존의 단순하고 반복적인 치료 방식은 환자의 동기 부여가 저하될 수 있습니다. 그래서 환자들이 일상생활에서도 지속적으로 재활 치료를 수행할 수 있도록 립모션 기반 게임을 개발하게 되었습니다.
@@ -68,7 +68,23 @@ function Introduction() {
                 립모션은 손바닥보다 작은 크기로 20~30만 원을 지불하면 반영구적으로 사용할 수 있습니다. 그래서 병원 내원 치료보다 비용 부담이 적고 개인적으로 가정에서 기기를 지참하여 재활치료를 진행할 수 있습니다. 그리고 게임 참여와 과제 지향적 재활치료가 동시에 이루어져 치료에 흥미를 유발해 환자에게 동기 부여가 될 수 있도록 합니다. 결론적으로 치료 접근성을 높이고 자발적으로 치료를 받을 수 있도록 동기 부여를 함으로써 장기간 꾸준한 치료를 받는 데 도움이 되도록 설계되었습니다.
                 </p>
             </div>
+            <div className="flex justify-center gap-16">
+                <div className="w-650 h-550 text-black mt-12 bg-black rounded-3xl" 
+                    style={{ backgroundImage: `url('src/assets/image/wireframe1.jpg')`, backgroundSize: 'cover', backgroundRepeat: 'no-repeat', backgroundPosition: 'center' }}>
+                </div>
+                <div className="w-650 h-550 text-black mt-12 bg-black rounded-3xl" 
+                    style={{ backgroundImage: `url('src/assets/image/wireframe2.jpg')`, backgroundSize: 'cover', backgroundRepeat: 'no-repeat', backgroundPosition: 'center' }}>
+                </div>
+            </div>
         </section>
+
+        <section className="w-full h-full bg-Intro-BG bg-cover">
+            <div className="relative z-10 flex flex-col justify-center h-full pl-10 text-white pl-28">
+                <span>LOGO</span>
+            </div>
+        </section> 
+
+
 
     </div>
   );

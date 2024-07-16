@@ -20,11 +20,12 @@ export default {
         "Mainpage" : 'url("./src/assets/image/sampleMain1.jpg")',
         "Main-AD" : "url('./src/assets/image/sampleAD.jpg')",
         "Introduction" : "url('./src/assets/image/introduction.jpg')",
+        "Intro-BG" : "url('./src/assets/image/handbg.jpg')",
       },
       width: {
         '650': '650px',
         '600': '600px',
-        '1500': '1500px',
+        '1350': '1350px',
       },
       height: {
         '550': '550px',
