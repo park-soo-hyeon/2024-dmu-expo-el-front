@@ -78,11 +78,15 @@ function Introduction() {
             </div>
         </section>
 
-        <section className="w-full h-full bg-Intro-BG bg-cover">
-            <div className="relative z-10 flex flex-col justify-center h-full pl-10 text-white pl-28">
-                <span>LOGO</span>
+        <section className="w-full h-screen bg-Intro-BG bg-no-repeat bg-cover flex items-center pl-10 relative">
+            <div className="absolute top-10 left-1/2 transform -translate-x-1/2 rotate-180">
+            <img src="src/assets/image/arrow.png" alt="Upward Arrow" className="w-10 h-10"/>
             </div>
-        </section> 
+            <div className="pl-36">
+            <h1 className="font-customFont text-white text-8xl font-black">LOGO</h1>
+            <p className="font-customFont text-white text-2xl">효과적인 재활을 위한 창의적인 솔루션</p>
+            </div>
+        </section>
 
 
 
