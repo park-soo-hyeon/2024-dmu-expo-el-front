@@ -8,7 +8,9 @@ export default {
     extend: {      
       colors: {
         "side-bar":'#e9e9e9',
-        "button-color" : "#535bf2"
+        "button-color" : "#535bf2",
+        "gray1": "#f3f2f2",
+        "gray2": "#e9e9e9"
       },
       fontFamily: {
         "customFont": ['Customfont', 'sans-serif'],
@@ -17,7 +19,20 @@ export default {
       backgroundImage: {
         "Mainpage" : 'url("./src/assets/image/sampleMain1.jpg")',
         "Main-AD" : "url('./src/assets/image/sampleAD.jpg')",
+        "Introduction" : "url('./src/assets/image/introduction.jpg')",
       },
+      width: {
+        '650': '650px',
+        '600': '600px',
+        '1500': '1500px',
+      },
+      height: {
+        '550': '550px',
+        '500': '500px',
+      },
+      scale: {
+        '175': '1.75',
+      }
     },
   },
   plugins: [],
