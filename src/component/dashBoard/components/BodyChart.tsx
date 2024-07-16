@@ -3,7 +3,6 @@ import { Radar } from 'react-chartjs-2';
 import { Chart as ChartJS, RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend } from 'chart.js';
 import { ChartOptions } from 'chart.js';
 import { gameData } from '../../dummyData/dummyData';
-import "./BodyChart.css";
 
 ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
 
@@ -24,7 +23,7 @@ interface RadarChartData {
 const BodyChart: React.FC = () => {
     const { dummyScores, yesterdayScores } = gameData;
 
-    //차트 옵션
+    // 차트 옵션
     const options: ChartOptions<'radar'> = {
         responsive: true,
         maintainAspectRatio: true,
@@ -64,8 +63,8 @@ const BodyChart: React.FC = () => {
     };
 
     return (
-        <div id='graph'>
-            <h2>재활 진척도</h2>
+        <div id='graph' className="relative text-center w-96 h-96 border border-gray-300 shadow-md p-5 m-5 mx-auto z-1">
+            <h2 className="text-2xl mb-4">재활 진척도</h2>
             <Radar options={options} data={data}/>
         </div>
     );
