@@ -78,16 +78,16 @@ function Customer()
                             </label>
                             
                             <label>
-                                <input className="mb-5 p-1 border border-gray-300 rounded-md text-sm text-gray-500" type="radio" value={"남성"} name="gender" disabled />
+                                <input className="mb-5 p-1 border border-gray-300 rounded-md text-sm text-gray-500" type="radio" value={"여성"} name="gender" disabled />
                                 <span className="ml-1 text-sm">여성</span>
                             </label>
                             
                         </div>
 
+                        <div>
                         <div className="float-right">
                             <button
                                 className="w-[100px] text-sm p-1 border border-black"
-                                onClick={handleClick}
                             >확인
                             </button>
 
@@ -107,7 +107,6 @@ function Customer()
                                     </div>
                             </Modal>
                         </div>
-                        
 
                     </div>
                     
