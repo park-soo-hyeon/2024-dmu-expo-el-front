@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Modal from 'react-modal';
 
 
-function Infochange_q()
+function AccountMan_q()
 {
     const [IsOpen, setOpen] = useState(false);
 
@@ -82,4 +82,4 @@ function Infochange_q()
     )
 }
 
-export default Infochange_q;
+export default AccountMan_q;

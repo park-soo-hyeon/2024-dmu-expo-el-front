@@ -27,7 +27,6 @@ function AccountMan()
                         <Link to='/Mypage/AccountMan_q'><div className="w-[120px] bg-white text-black text-xs font-bold p-3 text-center">보안 질문 재설정</div></Link>
                     </div>
                     
-
                     <div className="w-full h-[400px] bg-white">
                         <div className="p-10">
                             <p className="pb-1 font-bold text-sm">이메일</p>
@@ -66,6 +65,9 @@ function AccountMan()
                         </div>
                         </div>
                     </div>
+
+
+                    
                     
                     
                     
