@@ -15,6 +15,7 @@ import Faq from './component/Faq'
 import MypageSidebar from './MypageSidebar'
 import Infochange from './component/Infochange'
 import AccountMan from './component/AccountMan'
+import AccountMan_q from './component/AccountMan_q'
 
 
 
@@ -47,6 +48,7 @@ function App() {
           <Route path="/Mypage" element = {<Mypage/>} />
           <Route path="/Mypage/Infochange" element = {<Infochange/>} />
           <Route path="/Mypage/AccountMan" element = {<AccountMan/>} />
+          <Route path="/Mypage/AccountMan_q" element = {<AccountMan_q/>} />
           <Route path="/Introduction" element = {<Introduction/>} />
         </Routes>
       </div>
