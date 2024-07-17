@@ -110,7 +110,7 @@ function Customer()
 
                     </div>
                     
-                    
+                    </div>
                 </div>
             </div>
         </div>
