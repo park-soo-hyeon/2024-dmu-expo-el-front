@@ -2,9 +2,9 @@ import Header from './header'
 import Mypage from './component/Mypage'
 import Maincontent from './maincontents'
 import Sidebar from './sidebar'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Dash from './component/dashBoard/dash'
-import Game from './component/Game'
+import Introduction from './component/Introduction'
 import Customer from './component/Customer'
 import Id from './component/Id'
 import Pw from './component/Pw'
@@ -19,37 +19,43 @@ import AccountMan_q from './component/AccountMan_q'
 
 
 
+
 function App() {
+  const location = useLocation();
+  const { pathname } = location;
+
+  const isIntroductionPage = pathname === "/Introduction";
+
   return (
     <>
-      <Header/>
-      <div className='flex flex-row'>
+      <Header />
+      <div className={`flex flex-row ${isIntroductionPage ? 'h-screen' : ''}`}>
+        {!isIntroductionPage && (
+          <Routes>
+            <Route path="/Customer/*" element={<CustomerSidebar />} />
+            <Route path='/Mypage/*' element={<MypageSidebar />} />
+            <Route path="/*" element={<Sidebar />} />
+          </Routes>
+        )}
         <Routes>
-          <Route path="/Customer/*" element = {<CustomerSidebar />} />
-          <Route path='/Mypage/*' element = {<MypageSidebar />} />
-
-          <Route path="/*" element = {<Sidebar />} />
-        </Routes>
-        <Routes>
-          <Route path="/" element = {<Maincontent/>} />
-          <Route path="/Id" element = {<Id/>} />
-          <Route path="/Pw" element = {<Pw/>} />
-          <Route path="/New" element = {<New/>} />
-          <Route path="/game" element = {<Game />} />
-          <Route path="/Dash" element = {<Dash/>} />
-          <Route path="/Customer" element = {<Customer/>} />
-          <Route path="/Customer/Faq" element = {<Faq />} />
-          <Route path="/Customer/Ask" element = {<Ask />} />
-          <Route path="/Mypage" element = {<Mypage/>} />
-          <Route path="/Mypage/Infochange" element = {<Infochange/>} />
-          <Route path="/Mypage/AccountMan" element = {<AccountMan/>} />
-          <Route path="/Mypage/AccountMan_q" element = {<AccountMan_q/>} />
+          <Route path="/" element={<Maincontent />} />
+          <Route path="/Id" element={<Id />} />
+          <Route path="/Pw" element={<Pw />} />
+          <Route path="/New" element={<New />} />
+          <Route path="/Dash" element={<Dash />} />
+          <Route path="/Customer" element={<Customer />} />
+          <Route path="/Customer/Faq" element={<Faq />} />
+          <Route path="/Customer/Ask" element={<Ask />} />
+          <Route path="/Mypage" element={<Mypage />} />
+          <Route path="/Mypage/Infochange" element={<Infochange />} />
+          <Route path="/Mypage/AccountMan" element={<AccountMan />} />
+          <Route path="/Mypage/AccountMan_q" element={<AccountMan_q />} />
+          <Route path="/Introduction" element={<Introduction />} />
         </Routes>
       </div>
-      
     </>
-
-  )
+  );
 }
+
 
 export default App
