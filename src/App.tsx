@@ -40,7 +40,6 @@ function App() {
           <Route path="/Id" element = {<Id/>} />
           <Route path="/Pw" element = {<Pw/>} />
           <Route path="/New" element = {<New/>} />
-          <Route path="/game" element = {<Game />} />
           <Route path="/Dash" element = {<Dash/>} />
           <Route path="/Customer" element = {<Customer/>} />
           <Route path="/Customer/Faq" element = {<Faq />} />
@@ -48,6 +47,7 @@ function App() {
           <Route path="/Mypage" element = {<Mypage/>} />
           <Route path="/Mypage/Infochange" element = {<Infochange/>} />
           <Route path="/Mypage/AccountMan" element = {<AccountMan/>} />
+          <Route path="/Introduction" element = {<Introduction/>} />
         </Routes>
       </div>
     </>
