@@ -15,7 +15,7 @@ function Customer()
                             <div className="w-[290px] h-[240px] border border-gray-300 shadow-sm bg-white rounded-lg">
                                 <div className='items-center font-semibold'>
                                     <img 
-                                        src="/src/assets/cosam1.jpg" 
+                                        src="/src/assets/image/cosam1.jpg" 
                                         alt="이미지"
                                         className="w-full h-[140px] object-cover"
                                     >
@@ -35,7 +35,7 @@ function Customer()
                             <div className="w-[290px] border border-gray-300 shadow-sm bg-white rounded-lg">
                                 <div className='items-center font-semibold'>
                                     <img 
-                                        src="/src/assets/cosam2.jpg" 
+                                        src="/src/assets/image/cosam2.jpg" 
                                         alt="이미지"
                                         className="w-full h-[140px] object-cover"
                                     >
@@ -55,7 +55,7 @@ function Customer()
                             <div className="w-[290px] border border-gray-300 shadow-sm bg-white rounded-lg">
                                 <div className='items-center font-semibold'>
                                     <img 
-                                        src="/src/assets/cosam3.jpg" 
+                                        src="/src/assets/image/cosam3.jpg" 
                                         alt="이미지"
                                         className="w-full h-[140px] object-cover"
                                     >
@@ -75,7 +75,7 @@ function Customer()
                             <div className="w-[290px] border border-gray-300 shadow-sm bg-white rounded-lg">
                                 <div className='items-center font-semibold'>
                                     <img 
-                                        src="/src/assets/cosam4.png" 
+                                        src="/src/assets/image/cosam4.png" 
                                         alt="이미지"
                                         className="w-full h-[140px] object-cover"
                                     >
@@ -96,7 +96,7 @@ function Customer()
                             <div className="w-[290px] border border-gray-300 shadow-sm bg-white rounded-lg">
                                 <div className='items-center font-semibold'>
                                     <img 
-                                        src="/src/assets/cosam5.png" 
+                                        src="/src/assets/image/cosam5.png" 
                                         alt="이미지"
                                         className="w-full h-[140px] object-cover"
                                     >
@@ -116,7 +116,7 @@ function Customer()
                             <div className="w-[290px] border border-gray-300 shadow-sm bg-white rounded-lg">
                                 <div className='items-center font-semibold'>
                                     <img 
-                                        src="/src/assets/cosam6.png" 
+                                        src="/src/assets/image/cosam6.png" 
                                         alt="이미지"
                                         className="w-full h-[140px] object-cover"
                                     >

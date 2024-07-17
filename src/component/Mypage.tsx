@@ -9,11 +9,20 @@ import { Link, useNavigate } from "react-router-dom";
 //   gender: string;
 // }
 
-const handleButtonClick = () => {
-  navigate('');
-};
+
 
 function Mypage() {  
+
+  const navigate = useNavigate();
+
+  const handleButtonClick1 = () => {
+    navigate('/Mypage/Infochange');
+  };
+  
+  const handleButtonClick2 = () => {
+    navigate('/Dash');
+  };
+
     return (
       <div className="bg-neutral-100 w-full">
         {/* 프로필 */}
@@ -37,7 +46,7 @@ function Mypage() {
                     <p className='flex-1'>개인 식별 및 연락 정보</p>
                     <button 
                       className='border border-gray-300 px-1'
-                      onClick={handleButtonClick}
+                      onClick={handleButtonClick1}
                     >+</button>
                   </div>
                   <div className="flex justify-between mt-2">
@@ -69,7 +78,7 @@ function Mypage() {
                     <p className='flex-1'>건강 및 신체 정보</p>
                     <button 
                       className='ml-20 border border-gray-300 px-1 py-0.1'
-                      onClick={handleButtonClick}
+                      onClick={handleButtonClick2}
                       >+</button>
                   </div>
                   <p className='pt-2'>손가락 움직임 평가</p>
@@ -86,7 +95,7 @@ function Mypage() {
                     <p className='flex-1'>계정 관리</p>
                   </div>
                   <Link to = ''><p className='pt-2'>이메일 변경</p></Link>
-                  <Link to = ''><p>비밀번호 변경</p></Link>
+                  <Link to = '/Mypage/AccountMan'><p>비밀번호 변경</p></Link>
                   <Link to = ''><p>질문 및 답변 설정</p></Link>
                 </div>
               </div>
@@ -106,8 +115,8 @@ function Mypage() {
                   <div className='flex items-center border-b pb-2'>
                     <p className='flex-1'>고객지원</p>
                   </div>
-                  <Link to = ''><p className='pt-2'>문의하기</p></Link>
-                  <Link to = ''><p>자주 듣는 질문(FAQ)</p></Link>
+                  <Link to = '/Customer/Ask'><p className='pt-2'>문의하기</p></Link>
+                  <Link to = '/Customer/Faq'><p>자주 듣는 질문(FAQ)</p></Link>
                 </div>
               </div>
               {/* 추가 서비스 */}

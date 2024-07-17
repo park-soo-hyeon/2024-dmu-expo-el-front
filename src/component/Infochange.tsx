@@ -1,8 +1,20 @@
+import { useState } from "react"
 import { Link } from "react-router-dom";
+import Modal from 'react-modal';
 
 
 function Customer()
 {
+    const [IsOpen, setOpen] = useState(false);
+
+    const handleClick = () => {
+        setOpen(true);
+    };
+
+    const handleClose = () => {
+        setOpen(false);
+    };
+
     return(
         <div className="bg-neutral-100 w-full px-10 py-3">
             <div className="flex">
@@ -73,12 +85,29 @@ function Customer()
                         </div>
 
                         <div className="float-right">
-                                <button
-                                    type="submit"
-                                    className="w-[100px] text-sm p-1 border border-black"
-                                >확인
-                                </button>
-                            </div>
+                            <button
+                                className="w-[100px] text-sm p-1 border border-black"
+                                onClick={handleClick}
+                            >확인
+                            </button>
+
+                            <Modal 
+                                isOpen={IsOpen}
+                                className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+                                    <div className="bg-gray-200 p-10 shadow-lg rounded-lg w-1/4">
+                                        <div className="mb-10 text-lg font-semibold text-gray-700 text-center">수정되었습니다!</div>
+                                        <div className="flex justify-center">
+                                            <button 
+                                                className="bg-black text-white px-6 py-3 rounded-md hover:bg-blue-700 transition duration-200"
+                                                onClick={handleClose}
+                                            >
+                                                확인
+                                            </button>
+                                        </div>
+                                    </div>
+                            </Modal>
+                        </div>
+                        
 
                     </div>
                     
