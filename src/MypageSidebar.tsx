@@ -2,28 +2,33 @@ import { SetStateAction, useState } from "react"
 import { Link } from "react-router-dom"
 
 function MypageSidebar (){
-    const [selectedLink, setSelectedLink] = useState("Notice");
-
+    const [selectedLink, setSelectedLink] = useState("Customer");
+    const [closeAD , setCloseAD] = useState(false)
   
     // 링크에 적용할 조건부 스타일을 반환하는 함수
     const getLinkStyle = (linkName: string) => {
-      return `flex justify-center items-center mb-4 h-8 rounded-lg ${selectedLink === linkName ? 'bg-white' : 'hover:bg-white'}`;
+        return `flex justify-center items-center mb-4 h-8 rounded-lg ${selectedLink === linkName ? 'bg-white' : 'hover:bg-white'}`;
+
     };
+
     return(
-        <section className="w-[300px] min-w-[300px] min-h-[600px] h-[calc(100vh-100px)] bg-[#e9e9e9] p-4 box-border flex flex-col items-center relative font-customFont">
+        <section className="w-[300px] min-w-[300px] min-h-[600px] h-[calc(100vh-100px)] bg-side-bar p-6 box-border flex flex-col items-center relative font-customFont">
           <div className="w-full *:text-gray-500">
-              <div><Link to="/Mypage"><div className={getLinkStyle("Mypage")} >내정보</div></Link></div>
-              <div><Link to="/Mypage/Infochange"><div className={getLinkStyle("Infochange")}>회원정보 변경</div></Link></div>
-              <div className="mb-[36vh]">
+              <div onClick={() => {setSelectedLink("Mypage")}} ><Link to="/Mypage"><div className={getLinkStyle("Mypage")} >내정보</div></Link></div>
+              <div onClick={() => {setSelectedLink("Infochange")}}><Link to="/Mypage/Infochange"><div className={getLinkStyle("Infochange")}>회원정보 변경</div></Link></div>
+              <div onClick={() => {setSelectedLink("AccountMan")}} className="mb-[36vh]">
                 <Link to="/Mypage/AccountMan"><div className={getLinkStyle("AccountMan")}>계정 관리</div></Link>
               </div>
           </div>
           <div className="flex justify-center items-center mb-3">
           </div>
-          <div className="w-60 h-60 mb-3 bg-cover bg-[url('./assets/sampleAD.jpg')] cursor-pointer relative">
-            <button className="bg-transparent absolute top-0 right-0">X</button>
+          {closeAD ? 
+          null
+          :
+          <div className="w-60 h-60 mb-3 bg-cover bg-Main-AD cursor-pointer relative">
+            <button onClick={() => setCloseAD(true)} className="bg-transparent absolute top-3 right-3">X</button>
           </div>
-
+          }
         </section>
       )
   }
