@@ -26,39 +26,37 @@ function Mypage() {
         <h2 className="mt-4 text-xl font-semibold">홍길동</h2>
       </div>
 
-      <div className="flex">
-        <div className="flex-1 p-10">
-          {/* 개인 식별 및 연락정보 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="p-4 border border-gray-300 shadow-sm bg-white ">
-              <div className="text-lg font-semibold mb-2">
-                <div className='flex items-center border-b pb-2'>
-                  <p className='flex-1'>개인 식별 및 연락 정보</p>
-                  <button
-                    className='border border-gray-300 px-1'
-                    onClick={handleButtonClick1}
-                  >+</button>
-                </div>
-                <div className="flex justify-between mt-2">
-                  <span>이름</span>
-                  <span>이름</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>이메일</span>
-                  <span>이메일</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>휴대폰 번호</span>
-                  <span>010-2232-2123</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>생년월일</span>
-                  <span>2023년1월1일</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>성별</span>
-                  <span>남성</span>
-                </div>
+      <div className="flex flex-wrap p-10">
+        {/* 개인 식별 및 연락정보 */}
+        <div className="w-1/3 p-2">
+          <div className="p-4 border border-gray-300 shadow-sm bg-white min-h-[250px]">
+            <div className="text-lg font-semibold mb-2">
+              <div className='flex items-center border-b pb-2'>
+                <p className='flex-1'>개인 식별 및 연락 정보</p>
+                <button
+                  className='border border-gray-300 px-1'
+                  onClick={handleButtonClick1}
+                >+</button>
+              </div>
+              <div className="flex justify-between mt-2">
+                <span>이름</span>
+                <span>이름</span>
+              </div>
+              <div className="flex justify-between">
+                <span>이메일</span>
+                <span>이메일</span>
+              </div>
+              <div className="flex justify-between">
+                <span>휴대폰 번호</span>
+                <span>010-2232-2123</span>
+              </div>
+              <div className="flex justify-between">
+                <span>생년월일</span>
+                <span>2023년1월1일</span>
+              </div>
+              <div className="flex justify-between">
+                <span>성별</span>
+                <span>남성</span>
               </div>
             </div>
             {/* 건강 및 신체 정보 */}

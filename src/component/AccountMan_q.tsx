@@ -23,33 +23,33 @@ function AccountMan_q()
                     <p className="pb-[40px]">비밀번호 및 보안 질문을 변경합니다.</p>
 
                     <div className="flex items-center justify-center">
-                        <Link to='/Mypage/AccountMan'><div className="w-[120px] bg-white text-black text-xs font-bold p-3 text-center">비밀번호 재설정</div></Link>
-                        <Link to='/Mypage/AccountMan_q'><div className="w-[120px] bg-black text-white text-xs font-bold p-3 text-center">보안 질문 재설정</div></Link>
+                        <Link to='/Mypage/AccountMan'><div className="w-[140px] bg-white text-black text-sm font-bold p-3 text-center">비밀번호 재설정</div></Link>
+                        <Link to='/Mypage/AccountMan_q'><div className="w-[140px] bg-black text-white text-sm font-bold p-3 text-center">보안 질문 재설정</div></Link>
                     </div>
                     
                     
-                    <div className="w-full h-[400px] bg-white">
+                    <div className="w-full h-[600px] bg-white">
                         <div className="p-10">
-                            <p className="pb-1 font-bold text-sm">보안질문 1</p>
-                            <select className="w-full p-1 mb-5 border border-gray rounded-md text-sm focus:border-black">
+                            <p className="pb-1 font-bold text-lg">보안질문 1</p>
+                            <select className="w-full p-1 mb-5 border border-gray rounded-md text-lg focus:border-black">
                                 <option>문의항목</option>
                                 <option>문의항목</option>
                                 <option>문의항목</option>
                             </select>
-                            <p className="pb-1 font-bold text-sm">답변</p>
-                            <input className="w-full mb-5 p-1 border border-gray rounded-md text-sm" type="text" placeholder="보안질문 1 - 답변을 입력해주세요."></input>
-                            <p className="pb-1 font-bold text-sm">보안질문 2</p>
-                            <select className="w-full p-1 mb-5 border border-gray rounded-md text-sm focus:border-black">
+                            <p className="pb-1 font-bold text-lg">답변</p>
+                            <input className="w-full mb-5 p-1 border border-gray rounded-md text-lg" type="text" placeholder="보안질문 1 - 답변을 입력해주세요."></input>
+                            <p className="pb-1 font-bold text-lg">보안질문 2</p>
+                            <select className="w-full p-1 mb-5 border border-gray rounded-md text-lg focus:border-black">
                                 <option>문의항목</option>
                                 <option>문의항목</option>
                                 <option>문의항목</option>
                             </select>
-                            <p className="pb-1 font-bold text-sm">답변</p>
-                            <input className="w-full p-1 mb-7 border border-gray rounded-md text-sm" type="text" placeholder="보안질문 2 - 답변을 입력해주세요."></input>
+                            <p className="pb-1 font-bold text-lg">답변</p>
+                            <input className="w-full p-1 mb-10 border border-gray rounded-md text-lg" type="text" placeholder="보안질문 2 - 답변을 입력해주세요."></input>
                             
                             <div className="float-right">
                                 <button
-                                    className="w-[100px] text-sm p-1 border border-black"
+                                    className="w-[130px] text-lg p-1 mt-10 border border-black"
                                     onClick={handleClick}
                                 >확인
                                 </button>
