@@ -7,15 +7,12 @@ import ChartLine from "./ChartLine";
 function Dash()
 {
     return(
-        <div style={{display: 'flex', gap: '10px'}}>
-            <div style={{display: 'grid', gap: '20px'}}>
-                <BodyDataList />
-                <Cdate />
-            </div>
-            <div>
-                <ChartLine />
-                <BodyChart />
-            </div>
+        <div className="flex flex-wrap w-screen" style={{ width: 'calc(100vw - 300px)', height: 'calc(100vh - 100px)'}}>
+            <div className="w-1/2 h-1/2 p-4 flex items-center justify-center"><BodyDataList /></div>
+            <ChartLine />
+
+            <BodyChart />
+            <Cdate />
         </div>
     )
 }

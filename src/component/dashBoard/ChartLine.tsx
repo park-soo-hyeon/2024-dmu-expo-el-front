@@ -69,13 +69,12 @@ export const data = {
 const ChartLine = () => {
   
   return (
-    <div>
-      <div>
-        <Line options={options} data={data}  style={{width: 550, height: 300}}/>
+    <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
+      <div className="w-full h-full">
+        <Line options={options} data={data} />
       </div>
     </div>
   )
-  
 }
 
 
