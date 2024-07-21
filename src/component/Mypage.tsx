@@ -1,5 +1,6 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
+import BodySet from "./dashBoard/components/BodySet";
 
 // interface ContactInfoProps {
 //   name: string;
@@ -81,11 +82,9 @@ function Mypage() {
                       onClick={handleButtonClick2}
                       >+</button>
                   </div>
-                  <p className='pt-2'>손가락 움직임 평가</p>
-                  <p>손가락 관절 가동 범위</p>
-                  <p>손가락 정밀 작업 능력</p>
-                  <p>손 장시간 상요 지구력 평가</p>
-                  <p>손목 안정성 테스트</p>
+                  <div className="flex items-center justify-center w-full h-full">
+                  <BodySet/>
+                </div>
                 </div>
               </div>
               {/* 계정 관리 */}
@@ -138,4 +137,4 @@ function Mypage() {
     )
 }
 
-export default Mypage
+export default Mypage;

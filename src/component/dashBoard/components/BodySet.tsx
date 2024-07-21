@@ -105,7 +105,7 @@ const BodySet: React.FC = () => {
 
     return (
         <div className="scale-[80%]">
-            <h5 className='font-bold relative ml-12 p-2 z-20'>{ID}님의 신체 측정 데이터입니다.</h5>
+            <h5 className='font-bold relative ml-10 p-2 z-20'>{ID}님의 신체 측정 데이터</h5>
             <div className="w-[350px] h-[370px] bg-[#FCFCFC] rounded-lg relative ml-10 p-5 z-10 shadow-md">
                 <div className="absolute top-4 left-5 z-20">
                     <VisibleData index={0} />
