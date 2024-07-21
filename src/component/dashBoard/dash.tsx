@@ -10,7 +10,6 @@ function Dash()
         <div className="flex flex-wrap w-screen top-[-10px]" style={{ width: 'calc(100vw - 300px)', height: 'calc(100vh - 100px)'}}>
             <BodyDataList />
             <ChartLine />
-
             <BodyChart />
             <Cdate />
         </div>
