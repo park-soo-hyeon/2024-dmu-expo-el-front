@@ -15,23 +15,15 @@ export default {
       fontFamily: {
         "customFont": ['Customfont', 'sans-serif'],
         "customFont-bold": ['Customfont-bold', 'sans-serif']
-<<<<<<< HEAD
-<<<<<<< Updated upstream
-=======
-=======
->>>>>>> 7d27a4f0ff91b12c626d41ff8322291dc7e5360f
       },
       backgroundImage: {
         "Mainpage" : 'url("./src/assets/image/sampleMain1.jpg")',
         "Main-AD" : "url('./src/assets/image/sampleAD.jpg')",
         "Introduction" : "url('./src/assets/image/introduction.jpg')",
-        "Intro-BG" : "url('./src/assets/image/handbg.jpg')",
-<<<<<<< HEAD
         "Logout" : "url('./src/assets/image/Logout.png')",
         "Search" : "url('./src/assets/image/Search.png')",
-        "CheckCircle" :"url(`./src/assets/image/checkCircle.png`)",
-=======
->>>>>>> 7d27a4f0ff91b12c626d41ff8322291dc7e5360f
+        "Intro-BG" : "url('./src/assets/image/handbg.jpg')",
+        "CheckIcon" : "url('./src/assets/image/checkCircle.png')",
       },
       width: {
         '650': '650px',
@@ -44,10 +36,6 @@ export default {
       },
       scale: {
         '175': '1.75',
-<<<<<<< HEAD
->>>>>>> Stashed changes
-=======
->>>>>>> 7d27a4f0ff91b12c626d41ff8322291dc7e5360f
       }
     },
   },

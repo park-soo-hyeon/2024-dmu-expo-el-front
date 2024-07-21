@@ -4,6 +4,7 @@ import { Link } from "react-router-dom"
 function CustomerSidebar (){
     const [selectedLink, setSelectedLink] = useState("Customer");
     const [closeAD , setCloseAD] = useState(false)
+
   
     // 링크에 적용할 조건부 스타일을 반환하는 함수
     const getLinkStyle = (linkName: string) => {

@@ -14,7 +14,7 @@ const Modal: React.FC<ModalProps> = ({isOpen , children}) => {
     return(
         <div className="fixed top-0 left-0 w-full min-w-[400px] h-full min-h-[260px] bg-black bg-opacity-50 flex justify-center items-center">
             <div className="bg-white py-8 px-10 w-2/3 max-w-3xl relative *:font-customFont">
-                <span className="absolute top-2 right-3 text-xl" onClick={() =>navigate("/")}>X</span>
+                <span className="absolute top-2 right-3 text-xl cursor-pointer" onClick={() =>navigate("/")}>X</span>
             {children}
             </div>
         </div>
