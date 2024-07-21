@@ -40,7 +40,7 @@ function Ask () {
         </div>
 
 
-    )
-}
+    );
+};
 
 export default Ask
