@@ -85,15 +85,15 @@ const VisibleData: React.FC<VisibleDataProps> = ({ index }) => {
 
     return (
         <div className="flex flex-col gap-6">
-            <div className="flex items-center text-sm relative z-10 mb-0.5">
-                <span className="font-bold text-sm">{DataName[index]}</span>
-                <div className={`absolute left-60 inline-block px-5 py-2 rounded-full font-bold text-xs text-white text-center ${getRangeClass()}`}>
+            <div className="flex items-center relative mb-0.5">
+                <span className="font-bold">{DataName[index]}</span>
+                <div className={`absolute left-80 flex px-5 py-2 rounded-full font-bold text-white text-center ${getRangeClass()}`}>
                     {warning === 1 && <span className="absolute left-[-30px] top-1/2 transform -translate-y-1/2 text-xl text-red-500">⚠</span>}
                     <span className="m-0 whitespace-nowrap">{getRangeText()}</span>
                 </div>
             </div>
             <div className="flex items-center ml-4 mt-[-20px]">
-                <p id="today" className="text-xs">{dummyScores[index]}점</p>
+                <p id="today" className="text-sm">{dummyScores[index]}점</p>
                 <p id="difference" className="text-xs ml-1">&nbsp;{differenceDisplay}</p>
             </div>
         </div>
@@ -104,22 +104,24 @@ const BodyDataList: React.FC = () => {
     const { ID } = gameData;
 
     return (
-        <div>
-            <h5 className='font-bold relative ml-12 p-2 z-20'>{ID}님의 신체 측정 데이터입니다.</h5>
-            <div className="w-[350px] h-[370px] bg-[#FCFCFC] rounded-lg relative ml-10 p-5 z-10 shadow-md">
-                <div className="absolute top-4 left-5 z-20">
-                    <VisibleData index={0} />
-                    <div className="w-[260px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
-                    <VisibleData index={1} />
-                    <div className="w-[260px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
-                    <VisibleData index={2} />
-                    <div className="w-[260px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
-                    <VisibleData index={3} />
-                    <div className="w-[260px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
-                    <VisibleData index={4} />
+            <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
+                <div className='scale-[80%]'>
+                    <h5 className='font-bold text-xl p-0 ml-20 p-2 '>{ID}님의 신체 측정 데이터입니다.</h5>
+                    <div className="w-[600px] h-[380px] bg-[#FCFCFC] rounded-lg relative  shadow-md">
+                        <div className="absolute scale-[90%] top-4 left-20 ">
+                            <VisibleData index={0} />
+                            <div className="w-[300px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
+                            <VisibleData index={1} />
+                            <div className="w-[300px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
+                            <VisibleData index={2} />
+                            <div className="w-[300px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
+                            <VisibleData index={3} />
+                            <div className="w-[300px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
+                            <VisibleData index={4} />
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
     );
 };
 
