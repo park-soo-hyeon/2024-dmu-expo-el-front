@@ -27,11 +27,10 @@ function App() {
   const { pathname } = location;
 
   const isIntroductionPage = pathname === "/Introduction";
-
   return (
     <>
       <Header />
-      <div className={`flex flex-row ${isIntroductionPage ? 'h-screen' : ''}`}>
+      <div className={`flex flex-row min-h-[calc(100vh-100px)] ${isIntroductionPage ? 'h-screen' : 'h-auto'}`}>
         {!isIntroductionPage && (
           <Routes>
             <Route path="/Customer/*" element={<CustomerSidebar />} />

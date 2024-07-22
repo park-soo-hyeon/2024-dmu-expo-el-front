@@ -7,7 +7,7 @@ function Sidebar (){
   const [closeAD , setCloseAD] = useState(false)
 
     return(
-      <section className="w-[300px] min-w-[300px] min-h-[600px] h-[calc(100vh-100px)] bg-side-bar p-4 box-border flex flex-col items-center relative font-customFont">
+      <section className="w-[300px] min-w-[300px] min-h-[600px] h-auto overflow-hidden bg-side-bar p-4 box-border flex flex-col items-center relative font-customFont">
         <h2 className="w-full mb-4 text-m font-normal text-left font-customFont-bold">{isUser ?`환영합니다. ${"홍길동"}님` :"로그인이 필요합니다."}</h2>
         {isUser ?
         <div className="w-full">
@@ -39,7 +39,7 @@ function Sidebar (){
         {closeAD ? 
           null
           :
-          <div className="w-60 h-60 mb-3 bg-cover bg-Main-AD cursor-pointer relative">
+          <div className="w-60 h-60 mb-3 bg-cover bg-Main-AD cursor-pointer fixed bottom-3">
             <button onClick={() => setCloseAD(true)} className="bg-transparent absolute top-3 right-3">X</button>
           </div>
         }
