@@ -28,7 +28,7 @@ function AccountMan()
                     </div>
                     
 
-                    <div className="w-full h-[400px] bg-white">
+                    <div className="w-full h-[550px] bg-white">
                         <div className="p-10">
                             <p className="pb-1 font-bold text-lg">이메일</p>
                             <input className="w-full mb-5 p-1 border border-gray rounded-md text-lg text-gray-400" type="text" value={"example@gmail.com"} disabled></input>
