@@ -20,7 +20,10 @@ export default {
         "Mainpage" : 'url("./src/assets/image/sampleMain1.jpg")',
         "Main-AD" : "url('./src/assets/image/sampleAD.jpg')",
         "Introduction" : "url('./src/assets/image/introduction.jpg')",
+        "Logout" : "url('./src/assets/image/Logout.png')",
+        "Search" : "url('./src/assets/image/Search.png')",
         "Intro-BG" : "url('./src/assets/image/handbg.jpg')",
+        "CheckIcon" : "url('./src/assets/image/checkCircle.png')",
       },
       width: {
         '650': '650px',

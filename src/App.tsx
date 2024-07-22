@@ -16,7 +16,8 @@ import MypageSidebar from './MypageSidebar'
 import Infochange from './component/Infochange'
 import AccountMan from './component/AccountMan'
 import AccountMan_q from './component/AccountMan_q'
-
+import Id2 from './component/Id2'
+import Pw2 from './component/Pw2'
 
 
 
@@ -25,11 +26,10 @@ function App() {
   const { pathname } = location;
 
   const isIntroductionPage = pathname === "/Introduction";
-
   return (
     <>
       <Header />
-      <div className={`flex flex-row ${isIntroductionPage ? 'h-screen' : ''}`}>
+      <div className={`flex flex-row min-h-[calc(100vh-100px)] ${isIntroductionPage ? 'h-screen' : 'h-auto'}`}>
         {!isIntroductionPage && (
           <Routes>
             <Route path="/Customer/*" element={<CustomerSidebar />} />
@@ -40,7 +40,9 @@ function App() {
         <Routes>
           <Route path="/" element={<Maincontent />} />
           <Route path="/Id" element={<Id />} />
+          <Route path='/Id2' element={<Id2/>} />
           <Route path="/Pw" element={<Pw />} />
+          <Route path="/Pw2" element={<Pw2/>} />
           <Route path="/New" element={<New />} />
           <Route path="/Dash" element={<Dash />} />
           <Route path="/Customer" element={<Customer />} />
