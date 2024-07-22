@@ -45,8 +45,8 @@ const Faq: React.FC = () => {
       <div className="w-full">
         <div className="divide-y divide-gray-300 w-full relative">
           {X.map((items, index : number) => (
-            <div key={index} className="p-4 bg-gray-300 focus:bg-gray-400 rounded-md my-6 first:mt-0" onClick={() =>toggleItem(index)}>
-              <span className="mr-3">Q</span>{items.F}
+            <div key={index} className="p-4 bg-gray-300 focus:bg-gray-400 rounded-md my-6 cursor-pointer first:mt-0" onClick={() =>toggleItem(index)}>
+              <span className="mr-3">Q</span>{items.F}<span className="float-right">{showFaq[index] ? "▲" : "▼"}</span>
               <div className={showFaq[index] ? "block pl-6" : "hidden pl-6"}>{items.Q}</div>
             </div>
           ))}
