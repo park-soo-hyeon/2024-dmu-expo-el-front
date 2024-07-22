@@ -66,7 +66,7 @@ const BodyChart: React.FC = () => {
         <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
             <div id='graph' className="relative text-center w-full h-full border border-gray-300 shadow-md p-5 m-5 mx-auto z-1">
                 <h2 className="text-2xl mb-4">재활 진척도</h2>
-                <Radar options={options} data={data} className=' scale-[100%] ml-[15vh]'/>
+                <Radar options={options} data={data} className=' scale-[100%] ml-[23vh]'/>
             </div>
         </div>
     );
