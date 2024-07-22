@@ -81,4 +81,4 @@ function AccountMan()
     )
 }
 
-export default Infochange;
+export default AccountMan;
