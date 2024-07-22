@@ -62,14 +62,6 @@ export const StyledCalendarWrapper = styled.div`
     color: ${(props) => props.theme.red_1};
   }
 
-  /* 오늘 날짜 폰트 컬러 */
-  .react-calendar__tile--now {
-    background: none;
-    abbr {
-      color: ${(props) => props.theme.primary_2};
-    }
-  }
-
   /* 네비게이션 월 스타일 적용 */
   .react-calendar__year-view__months__month {
     border-radius: 0.8rem;
