@@ -76,11 +76,11 @@ function Mypage() {
                   >{isBodySetVisible ? '▲' : '▼'}</button>
                 </div>
                 {isBodySetVisible ? (
-                  <div className="flex ml-5 w-full h-full">
+                  <div className="flex scale-[125%] ml-5 w-full h-full">
                     <BodySet />
                   </div>
                 ) : (
-                  <div className="text-center text-sm text-gray-500">
+                  <div className="text-center text-xl mt-2 text-gray-500">
                     <span>삼각형 버튼을 클릭하여 데이터를 확인하세요.</span>
                   </div>
                 )}
