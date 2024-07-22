@@ -27,7 +27,7 @@ function AccountMan()
                         <Link to='/Mypage/AccountMan_q'><div className="w-[140px] bg-white text-black text-sm font-bold p-3 text-center">보안 질문 재설정</div></Link>
                     </div>
                     
-                    <div className="w-full h-[600px] bg-white">
+                    <div className="w-full h-[550px] bg-white">
                         <div className="p-10">
                             <p className="pb-1 font-bold text-lg">이메일</p>
                             <input className="w-full mb-5 p-1 border border-gray rounded-md text-lg text-gray-400" type="text" value={"example@gmail.com"} disabled></input>

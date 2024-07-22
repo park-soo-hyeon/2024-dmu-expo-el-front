@@ -28,7 +28,7 @@ function AccountMan_q()
                     </div>
                     
                     
-                    <div className="w-full h-[600px] bg-white">
+                    <div className="w-full h-[550px] bg-white">
                         <div className="p-10">
                             <p className="pb-1 font-bold text-lg">보안질문 1</p>
                             <select className="w-full p-1 mb-5 border border-gray rounded-md text-lg focus:border-black">
