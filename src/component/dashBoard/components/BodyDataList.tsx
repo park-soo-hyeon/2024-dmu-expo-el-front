@@ -104,24 +104,28 @@ const BodyDataList: React.FC = () => {
     const { ID } = gameData;
 
     return (
-            <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
-                <div className='scale-[80%]'>
-                    <h5 className='font-bold text-xl p-0 ml-20 p-2 '>{ID}님의 신체 측정 데이터입니다.</h5>
-                    <div className="w-[600px] h-[380px] bg-[#FCFCFC] rounded-lg relative  shadow-md">
-                        <div className="absolute scale-[90%] top-4 left-20 ">
+        <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
+            <div className="relative text-center w-full h-full border border-gray-300 shadow-md p-5 m-5 mx-auto z-1">
+                <div className="scale-[80%] ml-[50px]">
+                    <h5 className="absolute whitespace-nowrap top-[-60px] left-[44%] transform -translate-x-1/2 font-bold text-3xl p-0 p-2">
+                        {ID}님의 신체 측정 데이터입니다.
+                    </h5>
+                    <div className="w-[600px] h-[380px] bg-[#FCFCFC] rounded-lg relative shadow-md">
+                        <div className="absolute scale-[90%] top-2 left-[15%]">
                             <VisibleData index={0} />
-                            <div className="w-[300px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
+                            <div className="w-[350px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
                             <VisibleData index={1} />
-                            <div className="w-[300px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
+                            <div className="w-[350px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
                             <VisibleData index={2} />
-                            <div className="w-[300px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
+                            <div className="w-[350px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
                             <VisibleData index={3} />
-                            <div className="w-[300px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
+                            <div className="w-[350px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
                             <VisibleData index={4} />
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
     );
 };
 
