@@ -21,7 +21,6 @@ import Pw2 from './component/Pw2'
 
 
 
-
 function App() {
   const location = useLocation();
   const { pathname } = location;
