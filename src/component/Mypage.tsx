@@ -2,16 +2,12 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import BodySet from "./dashBoard/components/BodySet";
 
-function Mypage() {  
+function Mypage() {
   const navigate = useNavigate();
   const [isBodySetVisible, setIsBodySetVisible] = useState(false);
 
   const handleButtonClick1 = () => {
     navigate('/Mypage/Infochange');
-  };
-  
-  const handleButtonClick2 = () => {
-    navigate('/Dash');
   };
 
   const toggleBodySetVisibility = () => {
@@ -33,12 +29,12 @@ function Mypage() {
       <div className="flex">
         <div className="flex-1 p-10">
           {/* 개인 식별 및 연락정보 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">       
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <div className="p-4 border border-gray-300 shadow-sm bg-white ">
               <div className="text-lg font-semibold mb-2">
                 <div className='flex items-center border-b pb-2'>
                   <p className='flex-1'>개인 식별 및 연락 정보</p>
-                  <button 
+                  <button
                     className='border border-gray-300 px-1'
                     onClick={handleButtonClick1}
                   >+</button>
@@ -70,18 +66,18 @@ function Mypage() {
               <div className="text-lg font-semibold mb-2">
                 <div className='flex items-center border-b pb-2'>
                   <p className='flex-1'>건강 및 신체 정보</p>
-                  <button 
+                  <button
                     className='ml-20 border border-gray-300 px-1 py-0.1'
                     onClick={toggleBodySetVisibility}
                   >{isBodySetVisible ? '▲' : '▼'}</button>
                 </div>
                 {isBodySetVisible ? (
-                  <div className="flex scale-[125%] ml-5 w-full h-full">
+                  <div className="mt-10 ml-4 scale-[130%]"> {/* 여백 추가 */}
                     <BodySet />
                   </div>
                 ) : (
                   <div className="text-center text-xl mt-2 text-gray-500">
-                    <span>삼각형 버튼을 클릭하여 데이터를 확인하세요.</span>
+                    <span>▼ 버튼을 클릭하여 데이터를 확인하세요.</span>
                   </div>
                 )}
               </div>
