@@ -1,0 +1,53 @@
+import React, { useState } from 'react';
+import StepOne from './StepOne';
+import StepTwo from './StepTwo';
+import StepThree from './StepThree';
+
+interface SignUpModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+const SignUpModal: React.FC<SignUpModalProps> = ({ isOpen, onClose }) => {
+  const [currentStep, setCurrentStep] = useState(1);
+
+  if (!isOpen) return null;
+
+  const renderStep = () => {
+    switch (currentStep) {
+      case 1:
+        return <StepOne onNext={() => setCurrentStep(2)} />;
+      case 2:
+        return <StepTwo onNext={() => setCurrentStep(3)} onBack={() => setCurrentStep(1)} />;
+      case 3:
+        return <StepThree onClose={onClose} />;
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+      <div className="bg-white p-8 shadow-lg relative" style={{ width: '630px', height: '800px' }}>
+        <div className="absolute top-2 right-4">
+          <button className="text-gray-500" onClick={onClose}>X</button>
+        </div>
+        <div className="absolute top-14 right-14 flex space-x-2">
+          {[1, 2, 3].map(step => (
+            <div
+              key={step}
+              className={`w-4 h-4 rounded-full border ${currentStep === step ? 'bg-black border-transparent' : 'bg-white'}`}
+            />
+          ))}
+        </div>
+        <div className="absolute top-12 left-0 right-0 mx-auto" style={{ width: '525px' }}>
+          <h2 className="text-2xl">회원가입</h2>
+          <hr className="mt-2 mb-4" style={{ borderColor: 'black', borderWidth: '1px'}} />
+          {renderStep()}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default SignUpModal;
