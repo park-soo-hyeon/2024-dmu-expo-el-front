@@ -1,3 +1,4 @@
+import React, {useEffect, useState} from "react";
 import { Line } from "react-chartjs-2";
 import {
   Chart,
@@ -67,6 +68,13 @@ export const data = {
 };
 
 const ChartLine = () => {
+  const [posts, setPosts] = useState([]);
+
+  useEffect(() => {
+    fetch('http://43.203.0.69:8080/api/PMData/gyuhan0114')
+    .then((res) => res.json())
+    .then((res) => {setPosts(res)});
+  },[posts]);
   
   return (
     <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
