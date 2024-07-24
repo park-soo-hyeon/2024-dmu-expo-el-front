@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+import {useEffect, useState} from "react";
 import { Line } from "react-chartjs-2";
 import {
   Chart,
@@ -52,34 +52,70 @@ export const options = {
   },
 };
 
-const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
-
-export const data = {
-  labels,
-  datasets: [
-    {
-      label: 'Month',
-      data: [30, 50, 90, 12, 95, 89, 99],
-      borderColor: 'rgb(255, 99, 132)',
-      backgroundColor: 'rgba(255, 99, 132, 0.2)',
-      fill: true,
-    },
-  ],
-};
+interface PMData {
+  handMove: number,
+  handRange: number,
+  handDetail: number,
+  handLong: number,
+  handStable: number,
+  lastDate: Date
+}
 
 const ChartLine = () => {
-  const [posts, setPost] = useState([]);
+  const [lineData, setLineData] = useState<any>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const apiGet = async (type: string, param: number) => {
+    const apiUrl = `http://43.203.0.69:8080/api/PMData/member1/${type}?query=${param}`;
+
+    try{
+      const response = await fetch(apiUrl, {method: 'GET'});
+      if (!response.ok) {
+        throw new Error('네트워크 응답이 올바르지 않습니다.');
+      }
+      const data = await response.json();
+      return data;
+    } catch(err) {
+      setError('데이터를 불러오는 중 오류가 발생했습니다.');
+    }
+  };
+
+  const fetchLine = async () => {
+    setLoading(true);
+    const data = await apiGet('line', 123);
+    if (data) {
+      const labels = data.map((item: PMData) => item.lastDate);
+      const scores = data.map((item: PMData) => (item.handMove + item.handRange + item.handDetail + item.handLong + item.handStable)/5);
+
+      setLineData({
+        labels,
+        datasets: [
+          {
+            label: '일별 데이터',
+            data: scores,
+            borderColor: 'rgb(255, 99, 132)',
+            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+            fill: true,
+          },
+        ],
+      });
+    }
+    setLoading(false);
+  };
 
   useEffect(() => {
-    fetch('http://43.203.0.69:8080/api/PMData/gyuhan0114')
-    .then((res) => res.json())
-    .then((res) => {setPost(res)});
-  },[posts]);
+    fetchLine();
+  },[]);
+
+  if(loading) return <div>로딩중..</div>;
+  if(error) return <div>에러가 발생했습니다.</div>;
+  if(!lineData) return null;
   
   return (
     <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
       <div className="w-full h-full">
-        <Line options={options} data={data} />
+        <Line options={options} data={lineData} />
       </div>
     </div>
   )
