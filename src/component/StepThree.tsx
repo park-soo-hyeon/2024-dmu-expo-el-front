@@ -1,21 +1,16 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 interface StepThreeProps {
   onClose: () => void;
 }
 
-
 const StepThree: React.FC<StepThreeProps> = ({ onClose }) => {
-    const [name, setName] = useState('홍길동');
-    const [serviceName, setServiceName] = useState('$SERVICENAME');
-
   return (
     <div>
-      <img src='src\assets\image\LOGO.png' className='mt-28' alt='logo'></img>
+      <img src='src/assets/image/LOGO.png' className='mt-28' alt='logo'></img>
       <h1 className='text-2xl mt-4'>
-        환영합니다! <br/> {name}님.
+        환영합니다! <br/> 회원가입이 완료되었습니다.
       </h1>
-      <h1 className='text-2xl mt-4'>지금 바로 {serviceName}을 해보세요!</h1>
       <p className='mt-4'>
         모든 회원가입 절차가 완료되었습니다. <br/>
         항상 더 나은 서비스 제공을 위해 노력하겠습니다. 

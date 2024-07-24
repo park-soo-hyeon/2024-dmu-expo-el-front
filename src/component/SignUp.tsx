@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import StepOne from './StepOne';
 import StepTwo from './StepTwo';
 import StepThree from './StepThree';
+import axios from 'axios';
 
 interface SignUpModalProps {
   isOpen: boolean;
@@ -10,17 +11,49 @@ interface SignUpModalProps {
 
 const SignUpModal: React.FC<SignUpModalProps> = ({ isOpen, onClose }) => {
   const [currentStep, setCurrentStep] = useState(1);
+  const [userData, setUserData] = useState({
+    memberId: '',
+    name: '',
+    password: '',
+    phone: '',
+    email: '',
+    birth: '',
+    sex: ''
+  });
+
+  const handleNext = (stepData: any) => {
+    setUserData(prevData => ({ ...prevData, ...stepData }));
+    setCurrentStep(currentStep + 1);
+  };
+
+  const handleBack = () => {
+    setCurrentStep(currentStep - 1);
+  };
+
+  const handlePost = async () => {
+    try {
+      const response = await axios.post('http://43.203.0.69:8080/api/regi', userData, {
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+      console.log('회원가입 성공:', response.data);
+      onClose();
+    } catch (error) {
+      console.error('회원가입 실패:', error);
+    }
+  };
 
   if (!isOpen) return null;
 
   const renderStep = () => {
     switch (currentStep) {
       case 1:
-        return <StepOne onNext={() => setCurrentStep(2)} />;
+        return <StepOne onNext={handleNext} />;
       case 2:
-        return <StepTwo onNext={() => setCurrentStep(3)} onBack={() => setCurrentStep(1)} />;
+        return <StepTwo onNext={handleNext} onBack={handleBack} />;
       case 3:
-        return <StepThree onClose={onClose} />;
+        return <StepThree onClose={handlePost} />;
       default:
         return null;
     }

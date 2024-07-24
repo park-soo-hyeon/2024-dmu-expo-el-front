@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 interface StepOneProps {
-  onNext: () => void;
+  onNext: (data: any) => void;
 }
 
 const StepOne: React.FC<StepOneProps> = ({ onNext }) => {
@@ -37,6 +37,12 @@ const StepOne: React.FC<StepOneProps> = ({ onNext }) => {
   };
 
   const canProceed = allAgree || (termsAgree && privacyAgree);
+
+  const handleNext = () => {
+    if (canProceed) {
+      onNext({});
+    }
+  };
 
   return (
     <div>
@@ -80,7 +86,7 @@ const StepOne: React.FC<StepOneProps> = ({ onNext }) => {
         </label>
       </div>
       <button 
-        onClick={canProceed ? onNext : undefined} 
+        onClick={handleNext} 
         className={`w-full py-2 rounded mt-4 ${canProceed ? 'bg-black text-white hover:bg-gray-800' : 'bg-gray-400 text-gray-700 cursor-not-allowed'}`}
         disabled={!canProceed}
       >
