@@ -23,8 +23,8 @@ function AccountMan()
                     <p className="pb-[40px]">비밀번호 및 보안 질문을 변경합니다.</p>
 
                     <div className="flex items-center justify-center">
-                        <Link to='/Mypage/AccountMan'><div className="w-[140px] bg-black text-white text-sm font-bold p-3 text-center">비밀번호 재설정</div></Link>
-                        <Link to='/Mypage/AccountMan_q'><div className="w-[140px] bg-white text-black text-sm font-bold p-3 text-center">보안 질문 재설정</div></Link>
+                        <Link to='/Mypage/AccountMan'><div className="w-[140px] bg-black text-white text-sm font-bold p-3 text-center mb-5">비밀번호 재설정</div></Link>
+                        <Link to='/Mypage/AccountMan_q'><div className="w-[140px] bg-white text-black text-sm font-bold p-3 text-center mb-5">보안 질문 재설정</div></Link>
                     </div>
                     
 

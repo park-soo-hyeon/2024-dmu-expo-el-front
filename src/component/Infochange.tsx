@@ -88,6 +88,7 @@ function Customer()
                         <div className="float-right">
                             <button
                                 className="w-[130px] text-lg p-1 border border-black"
+                                onClick={handleClick}
                             >확인
                             </button>
 

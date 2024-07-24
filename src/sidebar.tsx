@@ -1,10 +1,15 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
 import BodySet from "./component/dashBoard/components/BodySet"
+import SignUpModal from "./component/SignUp"
 
 function Sidebar (){
   const [isUser , setIsuser]  = useState(false)
   const [closeAD , setCloseAD] = useState(false)
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
 
     return(
       <section className="w-[300px] min-w-[300px] min-h-[600px] h-auto overflow-hidden bg-side-bar p-4 box-border flex flex-col items-center relative font-customFont">
@@ -30,7 +35,7 @@ function Sidebar (){
             <span > | </span>
             <Link to = "/Pw">비밀번호 찾기</Link>
             <span > | </span>
-            <Link to = "/New">가입하기</Link>
+            <a onClick={openModal} className="cursor-pointer">가입하기</a>
           </div>
           <button onClick={() => {setIsuser(true)}} type="submit" className="!mb-[36vh] w-full py-2 bg-black text-white rounded-xl">로그인</button>
         </form>
@@ -43,6 +48,8 @@ function Sidebar (){
             <button onClick={() => setCloseAD(true)} className="bg-transparent absolute top-3 right-3">X</button>
           </div>
         }
+
+        <SignUpModal isOpen={isModalOpen} onClose={closeModal}/>
 
       </section>
     )

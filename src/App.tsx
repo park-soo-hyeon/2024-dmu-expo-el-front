@@ -20,12 +20,12 @@ import Id2 from './component/Id2'
 import Pw2 from './component/Pw2'
 
 
-
 function App() {
   const location = useLocation();
   const { pathname } = location;
 
   const isIntroductionPage = pathname === "/Introduction";
+
   return (
     <>
       <Header />
