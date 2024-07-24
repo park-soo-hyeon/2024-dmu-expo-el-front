@@ -3,7 +3,7 @@
 function Maincontent() {
 
     return (
-        <div className="w-full min-w-[800px] min-h-[600px] h-auto overflow-hidden 
+        <div className="w-full min-w-[800px] min-h-full h-auto overflow-hidden 
         bg-Mainpage bg-cover box-border flex flex-col items-center relative font-customFont">
         <div className="absolute inset-0 bg-black bg-opacity-50"></div>
             <dl className="absolute top-1/2 left-20">
