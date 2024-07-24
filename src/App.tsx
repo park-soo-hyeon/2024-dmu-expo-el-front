@@ -18,23 +18,29 @@ import AccountMan from './component/AccountMan'
 import AccountMan_q from './component/AccountMan_q'
 import Id2 from './component/Id2'
 import Pw2 from './component/Pw2'
+import { useState } from 'react'
 
 
 function App() {
   const location = useLocation();
   const { pathname } = location;
+  const [isUser ,setIsUser] = useState(false)
+
+  const HandleIsUser = (data) =>{
+    setIsUser(data)
+  }
 
   const isIntroductionPage = pathname === "/Introduction";
 
   return (
     <>
-      <Header />
+      <Header Data={isUser} />
       <div className={`flex flex-row min-h-[calc(100vh-100px)] ${isIntroductionPage ? 'h-screen' : 'h-auto'}`}>
         {!isIntroductionPage && (
           <Routes>
             <Route path="/Customer/*" element={<CustomerSidebar />} />
             <Route path='/Mypage/*' element={<MypageSidebar />} />
-            <Route path="/*" element={<Sidebar />} />
+            <Route path="/*" element={<Sidebar HandleIsUser={HandleIsUser} />} />
           </Routes>
         )}
         <Routes>
