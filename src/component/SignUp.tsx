@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import StepOne from './StepOne';
 import StepTwo from './StepTwo';
 import StepThree from './StepThree';
-import axios from 'axios';
 
 interface SignUpModalProps {
   isOpen: boolean;
@@ -32,12 +31,20 @@ const SignUpModal: React.FC<SignUpModalProps> = ({ isOpen, onClose }) => {
 
   const handlePost = async () => {
     try {
-      const response = await axios.post('http://43.203.0.69:8080/api/regi', userData, {
+      const response = await fetch('http://43.203.0.69:8080/api/regi', {
+        method: 'POST',
         headers: {
           'Content-Type': 'application/json'
-        }
+        },
+        body: JSON.stringify(userData)
       });
-      console.log('회원가입 성공:', response.data);
+
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+
+      const data = await response.json();
+      console.log('회원가입 성공:', data);
       onClose();
     } catch (error) {
       console.error('회원가입 실패:', error);
