@@ -68,12 +68,12 @@ export const data = {
 };
 
 const ChartLine = () => {
-  const [posts, setPosts] = useState([]);
+  const [posts, setPost] = useState([]);
 
   useEffect(() => {
     fetch('http://43.203.0.69:8080/api/PMData/gyuhan0114')
     .then((res) => res.json())
-    .then((res) => {setPosts(res)});
+    .then((res) => {setPost(res)});
   },[posts]);
   
   return (
