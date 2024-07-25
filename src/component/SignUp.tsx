@@ -10,17 +10,60 @@ interface SignUpModalProps {
 
 const SignUpModal: React.FC<SignUpModalProps> = ({ isOpen, onClose }) => {
   const [currentStep, setCurrentStep] = useState(1);
+  const [userData, setUserData] = useState({
+    memberId: '',
+    name: '',
+    password: '',
+    phone: '',
+    email: '',
+    birth: '',
+    sex: ''
+  });
+
+  const handleNext = (stepData: any) => {
+    setUserData(prevData => ({ ...prevData, ...stepData }));
+    setCurrentStep(currentStep + 1);
+  };
+
+  const handleBack = () => {
+    setCurrentStep(currentStep - 1);
+  };
+
+  const handlePost = async () => {
+    console.log("Sending request to:", import.meta.env.VITE_API_KEY);
+    console.log("User Data:", JSON.stringify(userData)); 
+    try {
+      
+      const response = await fetch(`${import.meta.env.VITE_API_KEY}/api/regi`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(userData)
+      });
+
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+
+      const data = await response.json();
+      console.log('회원가입 성공:', data);
+      onClose();
+    } catch (error) {
+      console.error('회원가입 실패:', error);
+    }
+  };
 
   if (!isOpen) return null;
 
   const renderStep = () => {
     switch (currentStep) {
       case 1:
-        return <StepOne onNext={() => setCurrentStep(2)} />;
+        return <StepOne onNext={handleNext} />;
       case 2:
-        return <StepTwo onNext={() => setCurrentStep(3)} onBack={() => setCurrentStep(1)} />;
+        return <StepTwo onNext={handleNext} onBack={handleBack} />;
       case 3:
-        return <StepThree onClose={onClose} />;
+        return <StepThree onClose={handlePost} name={userData.name} />;
       default:
         return null;
     }
