@@ -30,8 +30,11 @@ const SignUpModal: React.FC<SignUpModalProps> = ({ isOpen, onClose }) => {
   };
 
   const handlePost = async () => {
+    console.log("Sending request to:", import.meta.env.VITE_API_KEY);
+    console.log("User Data:", JSON.stringify(userData)); 
     try {
-      const response = await fetch('http://43.203.0.69:8080/api/regi', {
+      
+      const response = await fetch(`${import.meta.env.VITE_API_KEY}/api/regi`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
