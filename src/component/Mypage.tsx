@@ -17,19 +17,19 @@ function Mypage() {
   return (
     <div className="bg-neutral-100 w-full">
       {/* 프로필 */}
-      <div className="text-center p-4 border-b-2 border-gray-300">
+      <div className="h-[260px] text-center p-4 border-b-2 border-gray-300">
         <img
-          className="mx-auto w-24 h-24 rounded-full"
+          className="mx-auto w-[160px] h-[160px] rounded-full mt-3"
           src="https://via.placeholder.com/150"
           alt="Profile"
         />
         <h2 className="mt-4 text-xl font-semibold">홍길동</h2>
       </div>
 
-      <div className="flex flex-wrap p-10">
+      <div className="flex flex-wrap p-7 justify-around">
         {/* 개인 식별 및 연락정보 */}
-        <div className="w-1/3 p-2">
-          <div className="p-4 border border-gray-300 shadow-sm bg-white min-h-[250px]">
+        <div className="w-[500px] p-4 m-1">
+          <div className="p-4 border border-gray-300 shadow-sm bg-white min-h-[210px] max-h-[220px]">
             <div className="text-lg font-semibold mb-2">
               <div className='flex items-center border-b pb-2'>
                 <p className='flex-1'>개인 식별 및 연락 정보</p>
@@ -61,9 +61,9 @@ function Mypage() {
             </div>
           </div>
         </div>
-        {/* 건강 및 신체 정보 */}
-        <div className="w-1/3 p-2">
-          <div className="p-4 border border-gray-300 shadow-sm bg-white min-h-[250px]">
+        {/* 7강 및 신체 정보 */}
+        <div className="w-[500px] p-4 m-1">
+          <div className="p-4 border border-gray-300 shadow-sm bg-white min-h-[220px]">
             <div className="text-lg font-semibold mb-2">
               <div className='flex items-center border-b pb-2'>
               <p className='flex-1'>건강 및 신체 정보</p>
@@ -84,9 +84,9 @@ function Mypage() {
               </div>
             </div> 
           </div>
-        {/* 계정 관리 */}
-        <div className="w-1/3 p-2">
-          <div className="p-4 border border-gray-300 shadow-sm bg-white min-h-[250px]">
+        {/* 7정 관리 */}
+        <div className="w-[500px] p-4 m-1">
+          <div className="p-4 border border-gray-300 shadow-sm bg-white min-h-[220px]">
             <div className="text-lg font-semibold mb-2">
               <div className='flex items-center border-b pb-2'>
                 <p className='flex-1'>계정 관리</p>
@@ -97,9 +97,9 @@ function Mypage() {
             </div>
           </div>
         </div>
-        {/* 안전 및 보안 */}
-        <div className="w-1/3 p-2">
-          <div className="p-4 border border-gray-300 shadow-sm bg-white min-h-[250px]">
+        {/* 7전 및 보안 */}
+        <div className="w-[500px] p-4 m-1">
+          <div className="p-4 border border-gray-300 shadow-sm bg-white min-h-[220px]">
             <div className="text-lg font-semibold mb-2">
               <div className='flex items-center border-b pb-2'>
                 <p className='flex-1'>안전 및 보안</p>
@@ -109,9 +109,9 @@ function Mypage() {
             </div>
           </div>
         </div>
-        {/* 고객 지원 */}
-        <div className="w-1/3 p-2">
-          <div className="p-4 border border-gray-300 shadow-sm bg-white min-h-[250px]">
+        {/* 7객 지원 */}
+        <div className="w-[500px] p-4 m-1">
+          <div className="p-4 border border-gray-300 shadow-sm bg-white min-h-[220px]">
             <div className="text-lg font-semibold mb-2">
               <div className='flex items-center border-b pb-2'>
                 <p className='flex-1'>고객지원</p>
@@ -121,9 +121,9 @@ function Mypage() {
             </div>
           </div>
         </div>
-        {/* 추가 서비스 */}
-        <div className="w-1/3 p-2">
-          <div className="p-4 border border-gray-300 shadow-sm bg-white min-h-[250px]">
+        {/* 7가 서비스 */}
+        <div className="w-[500px] p-4 m-1">
+          <div className="p-4 border border-gray-300 shadow-sm bg-white min-h-[220px]">
             <div className="text-lg font-semibold mb-2">
               <div className='flex items-center border-b pb-2'>
                 <p className='flex-1'>추가 서비스</p>

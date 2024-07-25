@@ -3,8 +3,55 @@ import Modal from './Modal';
 import Maincontent from "../maincontents";
 import { Link} from "react-router-dom";
 
+
 const Id: React.FC = () => {
   const [isOpen, setIsOpen] = useState(true);
+
+  const [phoneNumber, setPhoneNumber] = useState("");
+  
+  const [Phone, setPhone] = useState("");
+  const savePhone = (event) => {
+    setPhone(event.target.value);
+    // console.log(event.target.value);
+  };
+
+  const [isphoneCheck, setisphoneCheck] = useState(false);
+  
+  const [frontphone, setfrontphone] = useState("010");
+  const selectList = ["010", "011", "031", "02", "070"];
+  const handleSelect = (e) => {
+    setfrontphone(e.target.value);
+  }
+
+
+  const findId = (event) => {
+    event.preventDefault();
+    const phoneNumber = frontphone + Phone;
+    fetch("http://43.203.0.69:8080/api/find/id/{phone}", {
+      method: "POST",
+      body: JSON.stringify({
+        phone : phoneNumber
+      }),
+    })
+    .then((response) => {
+      if (!response.ok){
+        throw new Error("네트워크 응답이 올바르지 않습니다.");
+      }
+      return console.log(response.json())
+    })
+      
+    .then(result => {
+      if(result.message === 'True'){
+        alert("확인되었습니다.")
+        setisphoneCheck(true)
+      }
+      else{
+        alert("휴대폰 번호가 확인되지 않습니다.")
+      }
+    })
+    .catch((error) => console.log(error))
+  }
+
 
   return (
     <div className="w-screen">
@@ -20,15 +67,18 @@ const Id: React.FC = () => {
             <form id="searchId" method="get">
               <p className="my-1">휴대폰 번호 <span className="text-red-500">*</span></p>
               <div className="w-full flex justify-between *:h-8 *:border *:rounded-md mb-3 " >
-                <select className=" px-2" name="phoneNumber" id="searchId" >
-                  <option value={"010"}>010</option>
-                  <option value={"011"}>011</option>
-                  <option value={"031"}>031</option>
-                  <option value={"02"}>02</option>
-                  <option value={"070"}>070</option>
+                <select className=" px-2" name="phoneNumber" id="searchId" value={frontphone} onChange={handleSelect} >
+                  {selectList.map((item) => (
+                    <option value={item} key={item}>
+                      {item}
+                    </option>
+                  ))}
                 </select>
-                <input type="number" placeholder="- 없이 입력해주세요." className="pl-2 mx-2 flex-grow" />
-                <button className="px-4 bg-black text-white">인증번호 발송</button>
+                <input type="text" placeholder="- 없이 입력해주세요." className="pl-2 mx-2 flex-grow" minLength={8} maxLength={8} value={Phone} onChange={savePhone} />
+                <button 
+                  className="px-4 bg-black text-white"
+                  onClick={findId}
+                >인증번호 발송</button>
               </div>
               <p className="my-1">인증 번호 <span className="text-red-500">*</span></p>
               <div className="w-full flex justify-between *:h-8 *:border *:rounded-md mb-3">
@@ -36,7 +86,7 @@ const Id: React.FC = () => {
                 <button className="px-4 bg-black text-white ml-2">인증번호 확인</button>
               </div>
               <div className="flex justify-center rounded-md items-center mt-24 mb-32">
-                <Link to="/Id2" className="w-1/3 h-12 bg-black text-white text-center content-center" >확인</Link>
+                {isphoneCheck? <Link to="/Id2" className="w-1/3 h-12 bg-black text-white text-center content-center">확인</Link> : <div className="w-1/3 h-12 bg-slate-400 text-white text-center content-center">확인</div>}
               </div>
             </form>
         </Modal>

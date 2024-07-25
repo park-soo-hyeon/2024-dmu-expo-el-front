@@ -32,17 +32,17 @@ function AccountMan_q()
                         <div className="p-10">
                             <p className="pb-1 font-bold text-lg">보안질문 1</p>
                             <select className="w-full p-1 mb-5 border border-gray rounded-md text-lg focus:border-black">
-                                <option>문의항목</option>
-                                <option>문의항목</option>
-                                <option>문의항목</option>
+                                <option>보안질문</option>
+                                <option>보안질문</option>
+                                <option>보안질문</option>
                             </select>
                             <p className="pb-1 font-bold text-lg">답변</p>
                             <input className="w-full mb-5 p-1 border border-gray rounded-md text-lg" type="text" placeholder="보안질문 1 - 답변을 입력해주세요."></input>
                             <p className="pb-1 font-bold text-lg">보안질문 2</p>
                             <select className="w-full p-1 mb-5 border border-gray rounded-md text-lg focus:border-black">
-                                <option>문의항목</option>
-                                <option>문의항목</option>
-                                <option>문의항목</option>
+                                <option>보안질문</option>
+                                <option>보안질문</option>
+                                <option>보안질문</option>
                             </select>
                             <p className="pb-1 font-bold text-lg">답변</p>
                             <input className="w-full p-1 mb-10 border border-gray rounded-md text-lg" type="text" placeholder="보안질문 2 - 답변을 입력해주세요."></input>
