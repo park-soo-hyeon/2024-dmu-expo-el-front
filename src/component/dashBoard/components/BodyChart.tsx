@@ -2,7 +2,7 @@ import React from 'react';
 import { Radar } from 'react-chartjs-2';
 import { Chart as ChartJS, RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend } from 'chart.js';
 import { ChartOptions } from 'chart.js';
-import { gameData } from '../../dummyData/dummyData';
+import { YesterdayDummy } from '../../YesterdayDummy/YesterdayDummy';
 
 ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
 
@@ -21,7 +21,21 @@ interface RadarChartData {
 }
 
 const BodyChart: React.FC = () => {
-    const { dummyScores, yesterdayScores } = gameData;
+    const dummyScores = [
+        YesterdayDummy.handMove,
+        YesterdayDummy.handRange,
+        YesterdayDummy.handDetail,
+        YesterdayDummy.handLong,
+        YesterdayDummy.handStable
+    ];
+
+    const yesterdayScores = [
+        YesterdayDummy.handMove,
+        YesterdayDummy.handRange,
+        YesterdayDummy.handDetail,
+        YesterdayDummy.handLong,
+        YesterdayDummy.handStable
+    ];
 
     // 차트 옵션
     const options: ChartOptions<'radar'> = {
@@ -32,7 +46,6 @@ const BodyChart: React.FC = () => {
               borderWidth: 6,
             },
           },
-          
     };
 
     // 차트에 표시할 데이터
