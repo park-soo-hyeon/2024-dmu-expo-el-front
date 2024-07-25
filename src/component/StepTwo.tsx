@@ -55,7 +55,7 @@ const StepTwo: React.FC<StepTwoProps> = ({ onNext, onBack }) => {
         </div>
         <div className="mb-3">
           <label className="block text-sm mb-1">생년월일<span className='text-red-500'>*</span></label>
-          <input type="text" name="birth" value={formData.birth} onChange={handleChange} className="w-full px-2 py-1 border rounded text-xs focus:outline-none focus:border-black focus:ring-1 focus:ring-black" placeholder="생년월일을 입력해주세요. (예: 19980528)" />
+          <input type="date" name="birth" value={formData.birth} onChange={handleChange} className="w-full px-2 py-1 border rounded text-xs focus:outline-none focus:border-black focus:ring-1 focus:ring-black" placeholder="생년월일을 입력해주세요. (예: 19980528)" />
         </div>
         <div className="mb-3">
           <label className="block mb-1 text-sm">성별<span className='text-red-500'>*</span></label>

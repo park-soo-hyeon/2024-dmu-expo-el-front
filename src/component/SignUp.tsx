@@ -63,7 +63,7 @@ const SignUpModal: React.FC<SignUpModalProps> = ({ isOpen, onClose }) => {
       case 2:
         return <StepTwo onNext={handleNext} onBack={handleBack} />;
       case 3:
-        return <StepThree onClose={handlePost} />;
+        return <StepThree onClose={handlePost} name={userData.name} />;
       default:
         return null;
     }
