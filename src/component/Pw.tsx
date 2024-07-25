@@ -50,7 +50,6 @@ const Pw: React.FC = () => {
 
   const findpwPhone = (event) => {
     event.preventDefault();
-    const phoneNumber = frontphone + Phone;
     fetch("/api/find/password/{phone}", {
       method: "POST",
       body: JSON.stringify({

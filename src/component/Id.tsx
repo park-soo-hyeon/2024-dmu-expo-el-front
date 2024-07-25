@@ -40,7 +40,7 @@ const Id: React.FC = () => {
       return console.log(response.json())
     })
     .then(result => {
-      if(result.message === 'True'){
+      if(result.message === '500'){
         alert("확인되었습니다.")
         setisphoneCheck(true)
       }
