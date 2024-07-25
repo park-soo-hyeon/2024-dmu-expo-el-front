@@ -27,7 +27,7 @@ const Id: React.FC = () => {
   const findId = (event) => {
     event.preventDefault();
     const phoneNumber = frontphone + Phone;
-    fetch("http://43.203.0.69:8080/api/find/id/{phone}", {
+    fetch("/api/find/id/{phone}", {
       method: "POST",
       body: JSON.stringify({
         phone : phoneNumber
