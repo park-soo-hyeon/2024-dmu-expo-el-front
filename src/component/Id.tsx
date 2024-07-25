@@ -9,7 +9,7 @@ const Id: React.FC = () => {
 
   const [phoneNumber, setPhoneNumber] = useState("");
   
-  const [Phone, setPhone] = useState("");
+  const [Phone, setPhone] = useState(""); 
   const savePhone = (event) => {
     setPhone(event.target.value);
     // console.log(event.target.value);
@@ -39,7 +39,6 @@ const Id: React.FC = () => {
       }
       return console.log(response.json())
     })
-      
     .then(result => {
       if(result.message === 'True'){
         alert("확인되었습니다.")
