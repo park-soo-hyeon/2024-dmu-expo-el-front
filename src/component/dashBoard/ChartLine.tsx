@@ -64,7 +64,7 @@ const ChartLine = () => {
 
   const fetchTodayScores = async () => {
     try {
-        const response = await fetch("http://43.203.0.69:8080/api/PMData/member1");
+        const response = await fetch("http://43.203.0.69:8080/api/PMData/{memberinfoId}");
         if (!response.ok) {
             throw new Error('데이터를 가져오는데 실패했습니다.');
         }
