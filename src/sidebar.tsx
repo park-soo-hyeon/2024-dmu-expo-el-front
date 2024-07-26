@@ -6,7 +6,7 @@ import SignUpModal from "./component/SignUp"
 
 const ADDRESS = "http://43.203.0.69:8080"
 function Sidebar ({HandleIsUser}) {
-  const [isUser , setIsUser]  = useState<boolean>(true);
+  const [isUser , setIsUser]  = useState<boolean>(false);
   const [closeAD , setCloseAD] = useState<boolean>(false);
   const [idInput , setIdInput] = useState<string>("");
   const [passwordInput , setPasswordInput] = useState<string>("");
