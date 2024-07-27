@@ -21,7 +21,7 @@ function Sidebar({ HandleIsUser }) {
 
   const fetchUserInfo = async (memberId) => {
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_KEY}/api/${memberId}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/${memberId}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json'
@@ -40,7 +40,7 @@ function Sidebar({ HandleIsUser }) {
   const submitMember = async (event) => {
     event.preventDefault();
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_KEY}/api/login`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
