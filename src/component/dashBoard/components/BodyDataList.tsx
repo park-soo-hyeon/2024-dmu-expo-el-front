@@ -1,12 +1,49 @@
 import React, { useEffect, useState } from 'react';
-import { gameData } from '../../dummyData/dummyData';
+import { YesterdayDummy } from '../../YesterdayDummy/YesterdayDummy';
 
 interface VisibleDataProps {
     index: number;
 }
 
 const VisibleData: React.FC<VisibleDataProps> = ({ index }) => {
-    const { dummyScores, yesterdayScores } = gameData;
+    const [todayScores, setTodayScores] = useState<number[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [range, setRange] = useState<number>(0);
+    const [warning, setWarning] = useState<number>(0);
+    const memberId = 'member1';
+
+    const fetchTodayScores = async () => {
+        try {
+            const response = await fetch(`${import.meta.env.VITE_API_KEY}/api/PMData/${memberId}`);
+            if (!response.ok) {
+                throw new Error('데이터를 가져오는데 실패했습니다.');
+            }
+            const data = await response.json();
+            setTodayScores([
+                data[0].handMove,
+                data[0].handRange,
+                data[0].handDetail,
+                data[0].handLong,
+                data[0].handStable
+            ]);
+            setLoading(false);
+        } catch (error) {
+            console.error('오늘 점수를 가져오는 중 오류 발생:', error);
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchTodayScores();
+    }, []);
+
+    const yesterdayScores = [
+        YesterdayDummy.handMove,
+        YesterdayDummy.handRange,
+        YesterdayDummy.handDetail,
+        YesterdayDummy.handLong,
+        YesterdayDummy.handStable
+    ];
 
     const DataName: string[] = [
         "손가락 움직임 평가 점수",
@@ -16,28 +53,11 @@ const VisibleData: React.FC<VisibleDataProps> = ({ index }) => {
         "손목 안정성 테스트 점수"
     ];
 
-    if (index < 0 || index >= dummyScores.length) {
-        return <div className="flex flex-col gap-6">Invalid index</div>;
-    }
-
-    const scoreDifference = dummyScores[index] - yesterdayScores[index];
-    const absDifference = Math.abs(scoreDifference);
-    let differenceDisplay = absDifference.toString();
-
-    if (scoreDifference > 0) {
-        differenceDisplay += ' ▲';
-    } else if (scoreDifference < 0) {
-        differenceDisplay += ' ▼';
-    } else {
-        differenceDisplay += ' ㅡ';
-    }
-
-    const [range, setRange] = useState<number>(0);
-    const [warning, setWarning] = useState<number>(0);
-
     useEffect(() => {
-        checkScore(dummyScores[index]);
-    }, [dummyScores[index]]);
+        if (todayScores.length > 0 && index >= 0 && index < todayScores.length) {
+            checkScore(todayScores[index]);
+        }
+    }, [todayScores, index]);
 
     const checkScore = (score: number) => {
         let rangeValue = 0;
@@ -83,32 +103,54 @@ const VisibleData: React.FC<VisibleDataProps> = ({ index }) => {
         }
     };
 
+    if (loading) {
+        return <div className="flex flex-col gap-6">Loading...</div>;
+    }
+
+    if (index < 0 || index >= todayScores.length) {
+        return <div className="flex flex-col gap-6">Invalid index</div>;
+    }
+
+    const scoreDifference = todayScores[index] - yesterdayScores[index];
+    const absDifference = Math.abs(scoreDifference);
+    let differenceDisplay = absDifference.toString();
+
+    if (scoreDifference > 0) {
+        differenceDisplay += ' ▲';
+    } else if (scoreDifference < 0) {
+        differenceDisplay += ' ▼';
+    } else {
+        differenceDisplay += ' ㅡ';
+    }
+
     return (
-        <div className="flex flex-col gap-6">
-            <div className="flex items-center relative mb-0.5">
-                <span className="font-bold">{DataName[index]}</span>
-                <div className={`absolute left-80 flex px-5 py-2 rounded-full font-bold text-white text-center ${getRangeClass()}`}>
-                    {warning === 1 && <span className="absolute left-[-30px] top-1/2 transform -translate-y-1/2 text-xl text-red-500">⚠</span>}
-                    <span className="m-0 whitespace-nowrap">{getRangeText()}</span>
+        <div className="scale-[80%]">
+            <div className="flex flex-col gap-6">
+                <div className="flex items-center relative mb-0.5">
+                    <span className="font-bold">{DataName[index]}</span>
+                    <div className={`absolute left-80 flex px-5 py-2 rounded-full font-bold text-white text-center ${getRangeClass()}`}>
+                        {warning === 1 && <span className="absolute left-[-30px] top-1/2 transform -translate-y-1/2 text-4xl text-red-500">⚠</span>}
+                        <span className="m-0 whitespace-nowrap">{getRangeText()}</span>
+                    </div>
                 </div>
-            </div>
-            <div className="flex items-center ml-4 mt-[-20px]">
-                <p id="today" className="text-sm">{dummyScores[index]}점</p>
-                <p id="difference" className="text-xs ml-1">&nbsp;{differenceDisplay}</p>
+                <div className="flex items-center ml-4 mt-[-20px]">
+                    <p id="today" className="text-sm">{todayScores[index]}점</p>
+                    <p id="difference" className=" ml-1">&nbsp;{differenceDisplay}</p>
+                </div>
             </div>
         </div>
     );
 };
 
 const BodyDataList: React.FC = () => {
-    const { ID } = gameData;
+    const userName = 'Hong gildong';
 
     return (
         <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
             <div className="relative text-center w-full h-full border border-gray-300 shadow-md p-5 m-5 mx-auto z-1">
                 <div className="scale-[80%] ml-[50px]">
                     <h5 className="absolute whitespace-nowrap top-[-60px] left-[44%] transform -translate-x-1/2 font-bold text-3xl p-0 p-2">
-                        {ID}님의 신체 측정 데이터입니다.
+                        Hong gildong님의 신체 측정 데이터입니다.
                     </h5>
                     <div className="w-[600px] h-[380px] bg-[#FCFCFC] rounded-lg relative shadow-md">
                         <div className="absolute scale-[90%] top-2 left-[15%]">
@@ -123,7 +165,7 @@ const BodyDataList: React.FC = () => {
                             <VisibleData index={4} />
                         </div>
                     </div>
-                </div>
+                </div>          
             </div>
         </div>
     );
