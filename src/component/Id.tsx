@@ -2,6 +2,7 @@ import { useState } from "react";
 import Modal from './Modal';
 import Maincontent from "../maincontents";
 import { Link} from "react-router-dom";
+import { Result } from "postcss";
 
 
 const Id: React.FC = () => {
@@ -25,22 +26,26 @@ const Id: React.FC = () => {
 
 
   const findId = (event) => {
+    console.log("Sending to: ", import.meta.env.VITE_API_URL)
     event.preventDefault();
     const phoneNumber = frontphone + Phone;
-    fetch("/api/find/id/{phone}", {
+    console.log(phoneNumber, "|",typeof(phoneNumber));
+    fetch(`${import.meta.env.VITE_API_URL}api/find/id/${phoneNumber}`, {
       method: "POST",
-      body: JSON.stringify({
-        phone : phoneNumber
-      }),
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ phone: phoneNumber }),
     })
-    .then((response) => {
-      if (!response.ok){
-        throw new Error("네트워크 응답이 올바르지 않습니다.");
-      }
-      return console.log(response.json())
-    })
-    .then(result => {
-      if(result.message === '500'){
+    // .then((response) => {
+    //   if (!response.ok){
+    //     throw new Error("네트워크 응답이 올바르지 않습니다.");
+    //   }
+    //   return response.json();
+    // })
+    .then(response => {
+      console.log(response);
+      if(response.ok === true){
         alert("확인되었습니다.")
         setisphoneCheck(true)
       }
@@ -48,8 +53,10 @@ const Id: React.FC = () => {
         alert("휴대폰 번호가 확인되지 않습니다.")
       }
     })
+    .then(data => console.log(data))
     .catch((error) => console.log(error))
   }
+  
 
 
   return (

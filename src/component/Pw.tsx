@@ -49,12 +49,16 @@ const Pw: React.FC = () => {
   }
 
   const findpwPhone = (event) => {
+    console.log("Sending to: ", import.meta.env.VITE_API_URL)
     event.preventDefault();
-    fetch("/api/find/password/{phone}", {
+    const phoneNumber = frontphone + Phone;
+    console.log(phoneNumber, "|",typeof(phoneNumber));
+    fetch(`${import.meta.env.VITE_API_URL}api/find/passward/${phoneNumber}`, {
       method: "POST",
-      body: JSON.stringify({
-        phone : phoneNumber
-      }),
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ phone: phoneNumber }),
     })
     .then((response) => {
       if (!response.ok){
@@ -63,7 +67,7 @@ const Pw: React.FC = () => {
       return console.log(response.json())
     })
     .then(result => {
-      if(result.message === 'True'){
+      if(result.message === '200'){
         alert("확인되었습니다.")
         setisphoneCheck(true)
       }
