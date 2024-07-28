@@ -53,14 +53,14 @@ export const options = {
 };
 
 
-const ChartLine = ({userInfo}) => {
+const ChartLine = () => {
   const [lineData, setLineData] = useState([]);
   const [labels, setLabels] = useState([]);
   const [scores, setScores] = useState([]);
 
-  const fetchTodayScores = async (memberId) => {
+  const fetchWeekScores = async () => {
     try {
-        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${memberId}`);
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/member1`);
         if (!response.ok) {
             throw new Error('데이터를 가져오는데 실패했습니다.');
         }
@@ -73,7 +73,7 @@ const ChartLine = ({userInfo}) => {
 };
 
 useEffect(()=>{
-  fetchTodayScores();
+  fetchWeekScores();
 },[]);
 
 useEffect(()=>{
