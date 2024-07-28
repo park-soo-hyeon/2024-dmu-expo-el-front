@@ -12,6 +12,7 @@ import {
   Filler,
   layouts,
 } from "chart.js";
+import Id from "../Id";
 
 
 Chart.register(
@@ -62,9 +63,9 @@ const ChartLine = () => {
   let labels: string[] = [];
   let scores: number[] = [];
 
-  const fetchTodayScores = async () => {
+  const fetchTodayScores = async (fetchUserInfo) => {
     try {
-        const response = await fetch("http://43.203.0.69:8080/api/PMData/{memberinfoId}");
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${fetchUserInfo.id}`);
         if (!response.ok) {
             throw new Error('데이터를 가져오는데 실패했습니다.');
         }

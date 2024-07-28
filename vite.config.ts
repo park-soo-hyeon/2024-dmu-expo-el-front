@@ -6,7 +6,7 @@ dotenv.config();
 
 
 console.log("API URL: ", process.env.VITE_API_URL)
-// https://vitejs.dev/config/
+
 export default defineConfig({
   plugins: [react()],
   server: {

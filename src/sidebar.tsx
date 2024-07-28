@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import BodySet from "./component/dashBoard/components/BodySet";
 import SignUpModal from "./component/SignUp";
@@ -9,8 +9,8 @@ function Sidebar({ HandleIsUser }) {
   const [closeAD, setCloseAD] = useState<boolean>(false);
   const [idInput, setIdInput] = useState<string>("");
   const [passwordInput, setPasswordInput] = useState<string>("");
-  const [userInfo, setUserInfo] = useState<any>(null);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const {userInfo, fetchUserInfo} = useContext(MyContext);
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -19,28 +19,10 @@ function Sidebar({ HandleIsUser }) {
     HandleIsUser(isUser);
   }, [isUser]);
 
-  const fetchUserInfo = async (memberId) => {
-    try {
-      const response = await fetch(`${import.meta.env.VITE_API_KEY}/api/${memberId}`, {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      });
-
-      const data = await response.json();
-      setUserInfo(data);
-      console.log("User Info:", data);
-    } catch (error) {
-      console.error("Error fetching user info:", error);
-      alert("회원 정보를 가져오는 중 오류가 발생했습니다.");
-    }
-  };
-
   const submitMember = async (event) => {
     event.preventDefault();
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_KEY}/api/login`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

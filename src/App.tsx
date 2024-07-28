@@ -19,12 +19,34 @@ import AccountMan_q from './component/AccountMan_q'
 import Id2 from './component/Id2'
 import Pw2 from './component/Pw2'
 import { useState } from 'react'
+import { createContext } from 'react'
+
+export const MyContext = createContext();
 
 
 function App() {
   const location = useLocation();
   const { pathname } = location;
-  const [isUser ,setIsUser] = useState(false)
+  const [isUser ,setIsUser] = useState(false);
+  const [userInfo, setUserInfo] = useState<any>(null);
+
+  const fetchUserInfo = async (memberId) => {
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_KEY}/api/${memberId}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+
+      const data = await response.json();
+      setUserInfo(data);
+      console.log("User Info:", data);
+    } catch (error) {
+      console.error("Error fetching user info:", error);
+      alert("회원 정보를 가져오는 중 오류가 발생했습니다.");
+    }
+  };
 
   const HandleIsUser = (data) =>{
     setIsUser(data)
@@ -34,6 +56,7 @@ function App() {
 
   return (
     <>
+    <MyContext.Provider value={{userInfo, fetchUserInfo}}>
       <Header Data={isUser} />
       <div className={`flex flex-row min-h-[calc(100vh-100px)] ${isIntroductionPage ? 'h-screen' : 'h-auto'}`}>
         {!isIntroductionPage && (
@@ -61,9 +84,10 @@ function App() {
           <Route path="/Introduction" element={<Introduction />} />
         </Routes>
       </div>
+    </MyContext.Provider>
     </>
   );
 }
 
 
-export default App
+export default App;
