@@ -18,14 +18,14 @@ import AccountMan from './component/AccountMan'
 import AccountMan_q from './component/AccountMan_q'
 import Id2 from './component/Id2'
 import Pw2 from './component/Pw2'
-import { useState } from 'react'
+import React, { createContext, ReactNode, useContext, useState } from 'react'
 
 
 function App() {
   const location = useLocation();
   const { pathname } = location;
   const [isUser ,setIsUser] = useState(false)
-
+  
   const HandleIsUser = (data) =>{
     setIsUser(data)
   }

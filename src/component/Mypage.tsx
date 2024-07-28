@@ -5,13 +5,33 @@ import BodySet from "./dashBoard/components/BodySet";
 function Mypage() {
   const navigate = useNavigate();
   const [isBodySetVisible, setIsBodySetVisible] = useState(false);
-
+  const [userInfo, setUserInfo] = useState<any>(null);
+  const sessionUserInfo = window.sessionStorage
   const handleButtonClick1 = () => {
     navigate('/Mypage/Infochange');
   };
 
   const toggleBodySetVisibility = () => {
+    fetchUserInfo(sessionUserInfo.getItem("userId"))
     setIsBodySetVisible(!isBodySetVisible);
+  };
+
+  const fetchUserInfo = async (memberId) => {
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/${memberId}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+
+      const data = await response.json();
+      setUserInfo(data);
+      console.log("User Info:", data);
+    } catch (error) {
+      console.error("Error fetching user info:", error);
+      alert("회원 정보를 가져오는 중 오류가 발생했습니다.");
+    }
   };
 
   return (
@@ -74,7 +94,7 @@ function Mypage() {
                 </div>
                 {isBodySetVisible ? (
                   <div className="mt-10 ml-4 scale-[130%]"> {/* 여백 추가 */}
-                    <BodySet />
+                    <BodySet memberId={userInfo?.memberId} userName={userInfo?.name} />
                   </div>
                 ) : (
                   <div className="text-center text-xl mt-2 text-gray-500">
