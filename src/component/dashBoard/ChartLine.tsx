@@ -63,9 +63,9 @@ const ChartLine = () => {
   let labels: string[] = [];
   let scores: number[] = [];
 
-  const fetchTodayScores = async (fetchUserInfo) => {
+  const fetchTodayScores = async () => {
     try {
-        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${fetchUserInfo.id}`);
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/games/member/member1`);
         if (!response.ok) {
             throw new Error('데이터를 가져오는데 실패했습니다.');
         }

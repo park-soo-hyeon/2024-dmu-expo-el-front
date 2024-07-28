@@ -10,10 +10,7 @@ function Sidebar({ HandleIsUser }) {
   const [idInput, setIdInput] = useState<string>("");
   const [passwordInput, setPasswordInput] = useState<string>("");
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-<<<<<<< HEAD
-=======
   const sessionUserInfo = window.sessionStorage
->>>>>>> d76071bf51c4838e7e6cf7fc3cef240827923ce7
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -22,8 +19,6 @@ function Sidebar({ HandleIsUser }) {
     HandleIsUser(isUser);
   }, [isUser]);
 
-<<<<<<< HEAD
-=======
   const fetchUserInfo = async (memberId) => {
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL}/api/${memberId}`, {
@@ -42,7 +37,6 @@ function Sidebar({ HandleIsUser }) {
     }
   };
 
->>>>>>> d76071bf51c4838e7e6cf7fc3cef240827923ce7
   const submitMember = async (event) => {
     event.preventDefault();
     try {
