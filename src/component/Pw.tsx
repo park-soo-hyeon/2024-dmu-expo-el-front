@@ -60,14 +60,14 @@ const Pw: React.FC = () => {
       },
       body: JSON.stringify({ phone: phoneNumber }),
     })
-    .then((response) => {
-      if (!response.ok){
-        throw new Error("네트워크 응답이 올바르지 않습니다.");
-      }
-      return console.log(response.json())
-    })
-    .then(result => {
-      if(result.message === '200'){
+    // .then((response) => {
+    //   if (!response.ok){
+    //     throw new Error("네트워크 응답이 올바르지 않습니다.");
+    //   }
+    //   return console.log(response.json())
+    // })
+    .then(response => {
+      if(response.ok === true){
         alert("확인되었습니다.")
         setisphoneCheck(true)
       }

@@ -1,9 +1,12 @@
 import { useState } from "react";
 import Modal from './Modal';
 import Maincontent from "../maincontents";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 const Id2: React.FC = () => {
   const [isOpen, setIsOpen] = useState(true);
+  const location = useLocation();
+  const { userId } = location.state || {};
+  
 
   return (
     <div className="w-screen">
@@ -21,7 +24,7 @@ const Id2: React.FC = () => {
               <div className="border border-black p-11 my-5 w-2/3">
                 <div className="flex justify-between mb-5">
                   <span>아이디</span>
-                  <span>example@example.com</span>
+                  <span>{userId}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>가입일</span>

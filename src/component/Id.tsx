@@ -1,15 +1,19 @@
 import { useState } from "react";
+import axios from 'axios';
 import Modal from './Modal';
 import Maincontent from "../maincontents";
-import { Link} from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Result } from "postcss";
 
 
 const Id: React.FC = () => {
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(true);
 
   const [phoneNumber, setPhoneNumber] = useState("");
   
+  const [userId, setUserId] = useState(""); // 받아온 아이디를 저장하는 state
+
   const [Phone, setPhone] = useState(""); 
   const savePhone = (event) => {
     setPhone(event.target.value);
@@ -29,32 +33,25 @@ const Id: React.FC = () => {
     console.log("Sending to: ", import.meta.env.VITE_API_URL)
     event.preventDefault();
     const phoneNumber = frontphone + Phone;
-    console.log(phoneNumber, "|",typeof(phoneNumber));
-    fetch(`${import.meta.env.VITE_API_URL}api/find/id/${phoneNumber}`, {
-      method: "POST",
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ phone: phoneNumber }),
-    })
-    // .then((response) => {
-    //   if (!response.ok){
-    //     throw new Error("네트워크 응답이 올바르지 않습니다.");
-    //   }
-    //   return response.json();
-    // })
-    .then(response => {
-      console.log(response);
-      if(response.ok === true){
-        alert("확인되었습니다.")
-        setisphoneCheck(true)
-      }
-      else{
-        alert("휴대폰 번호가 확인되지 않습니다.")
-      }
-    })
-    .then(data => console.log(data))
-    .catch((error) => console.log(error))
+    console.log(phoneNumber, "|", typeof(phoneNumber));
+
+    axios.post(`${import.meta.env.VITE_API_URL}api/find/id/${phoneNumber}`, { phone: phoneNumber })
+      .then(response => {
+        console.log(response);
+        if (response.status === 200) {
+          alert("확인되었습니다.");
+          setisphoneCheck(true);
+          setUserId(response.data.id); // 백엔드가 반환하는 아이디를 state에 저장
+          navigate("/Id2", { state: { userId: `${response.data.id}` } }); // 상태와 함께 페이지 이동
+        } 
+        else {
+          alert("휴대폰 번호가 확인되지 않습니다.");
+        }
+      })
+      .catch(error => {
+        console.log(error);
+        alert("휴대폰 번호가 확인되지 않습니다.");
+      });
   }
   
 
