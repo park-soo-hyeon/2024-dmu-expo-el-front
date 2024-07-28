@@ -25,6 +25,7 @@ function App() {
   const location = useLocation();
   const { pathname } = location;
   const [isUser ,setIsUser] = useState(false)
+  const [memberId, setMemberId] = useState('');
   
   const HandleIsUser = (data) =>{
     setIsUser(data)
@@ -50,7 +51,7 @@ function App() {
           <Route path="/Pw" element={<Pw />} />
           <Route path="/Pw2" element={<Pw2/>} />
           <Route path="/New" element={<New />} />
-          <Route path="/Dash" element={<Dash />} />
+          <Route path="/Dash" element={<Dash memberId={memberId} />} />
           <Route path="/Customer" element={<Customer />} />
           <Route path="/Customer/Faq" element={<Faq />} />
           <Route path="/Customer/Ask" element={<Ask />} />
@@ -65,5 +66,4 @@ function App() {
   );
 }
 
-
-export default App
+export default App;
