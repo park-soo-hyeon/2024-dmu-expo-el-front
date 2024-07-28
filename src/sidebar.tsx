@@ -10,7 +10,11 @@ function Sidebar({ HandleIsUser }) {
   const [idInput, setIdInput] = useState<string>("");
   const [passwordInput, setPasswordInput] = useState<string>("");
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+<<<<<<< HEAD
   const {userInfo, fetchUserInfo} = useContext(MyContext);
+=======
+  const sessionUserInfo = window.sessionStorage
+>>>>>>> d76071bf51c4838e7e6cf7fc3cef240827923ce7
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -19,6 +23,27 @@ function Sidebar({ HandleIsUser }) {
     HandleIsUser(isUser);
   }, [isUser]);
 
+<<<<<<< HEAD
+=======
+  const fetchUserInfo = async (memberId) => {
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/${memberId}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+
+      const data = await response.json();
+      setUserInfo(data);
+      console.log("User Info:", data);
+    } catch (error) {
+      console.error("Error fetching user info:", error);
+      alert("회원 정보를 가져오는 중 오류가 발생했습니다.");
+    }
+  };
+
+>>>>>>> d76071bf51c4838e7e6cf7fc3cef240827923ce7
   const submitMember = async (event) => {
     event.preventDefault();
     try {
@@ -32,10 +57,11 @@ function Sidebar({ HandleIsUser }) {
           password: passwordInput,
         })
       });
-
       const data = await response.json();
       if (data) {
-        setIsUser(true);
+        setIsUser(data);
+        sessionUserInfo.setItem("isUser" , data)
+        sessionUserInfo.setItem("userId" , idInput)
         await fetchUserInfo(idInput); // 로그인 성공 후 회원 정보 가져오기
       } else {
         alert("로그인 실패");
@@ -45,6 +71,22 @@ function Sidebar({ HandleIsUser }) {
       alert("로그인 중 오류가 발생했습니다.");
     }
   };
+  
+  const logoutMember = () => {
+      setIsUser(false);
+      setUserInfo(null);
+      sessionUserInfo.clear()
+  }
+
+  useEffect(() => {
+    if(sessionUserInfo.getItem("isUser")){
+      return(() =>{
+        setIsUser(true)
+        fetchUserInfo(sessionUserInfo.getItem("userId"))
+      })
+    }
+  },[sessionUserInfo])
+
 
   return (
     <section className="w-[300px] min-w-[300px] min-h-[600px] h-auto overflow-hidden bg-side-bar p-4 box-border flex flex-col items-center relative font-customFont">
@@ -54,24 +96,18 @@ function Sidebar({ HandleIsUser }) {
       {isUser ? (
         <div className="relative left-[-17px]">
           <div>
-            <BodySet memberId={idInput} userName={userInfo?.name} />
+            <BodySet memberId={idInput || sessionUserInfo.getItem("userId")} userName={userInfo?.name} />
             <div style={{ display: 'none' }}>
-              <BodyDataList memberId={idInput} userName={userInfo?.name} />
+              <BodyDataList memberId={idInput || sessionUserInfo.getItem("userId")} userName={userInfo?.name} />
             </div>
           </div>
           <div className="flex justify-center items-center">
             <div
-              onClick={() => {
-                setIsUser(false);
-                setUserInfo(null);
-              }}
+              onClick={logoutMember}
               className="inline-block bg-Main-page w-9 h-9 cursor-pointer "
             ></div>
             <span
-              onClick={() => {
-                setIsUser(false);
-                setUserInfo(null);
-              }}
+              onClick={logoutMember}
               className="cursor-pointer"
             >
               로그아웃

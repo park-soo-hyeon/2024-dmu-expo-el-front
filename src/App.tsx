@@ -18,36 +18,14 @@ import AccountMan from './component/AccountMan'
 import AccountMan_q from './component/AccountMan_q'
 import Id2 from './component/Id2'
 import Pw2 from './component/Pw2'
-import { useState } from 'react'
-import { createContext } from 'react'
-
-export const MyContext = createContext();
+import React, { createContext, ReactNode, useContext, useState } from 'react'
 
 
 function App() {
   const location = useLocation();
   const { pathname } = location;
-  const [isUser ,setIsUser] = useState(false);
-  const [userInfo, setUserInfo] = useState<any>(null);
-
-  const fetchUserInfo = async (memberId) => {
-    try {
-      const response = await fetch(`${import.meta.env.VITE_API_KEY}/api/${memberId}`, {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      });
-
-      const data = await response.json();
-      setUserInfo(data);
-      console.log("User Info:", data);
-    } catch (error) {
-      console.error("Error fetching user info:", error);
-      alert("회원 정보를 가져오는 중 오류가 발생했습니다.");
-    }
-  };
-
+  const [isUser ,setIsUser] = useState(false)
+  
   const HandleIsUser = (data) =>{
     setIsUser(data)
   }

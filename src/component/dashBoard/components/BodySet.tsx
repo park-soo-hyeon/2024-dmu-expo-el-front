@@ -19,7 +19,7 @@ const VisibleData: React.FC<VisibleDataProps> = ({ index, memberId }) => {
         }
 
         try {
-            const response = await fetch(`${import.meta.env.VITE_API_KEY}/api/PMData/${memberId}`);
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${memberId}`);
             if (!response.ok) {
                 throw new Error('데이터를 가져오는데 실패했습니다.');
             }
