@@ -18,7 +18,7 @@ import AccountMan from './component/AccountMan'
 import AccountMan_q from './component/AccountMan_q'
 import Id2 from './component/Id2'
 import Pw2 from './component/Pw2'
-import React, { createContext, ReactNode, useContext, useState } from 'react'
+import React, { useState } from 'react'
 
 
 function App() {
@@ -34,7 +34,6 @@ function App() {
 
   return (
     <>
-    <MyContext.Provider value={{userInfo, fetchUserInfo}}>
       <Header Data={isUser} />
       <div className={`flex flex-row min-h-[calc(100vh-100px)] ${isIntroductionPage ? 'h-screen' : 'h-auto'}`}>
         {!isIntroductionPage && (
@@ -62,7 +61,6 @@ function App() {
           <Route path="/Introduction" element={<Introduction />} />
         </Routes>
       </div>
-    </MyContext.Provider>
     </>
   );
 }
