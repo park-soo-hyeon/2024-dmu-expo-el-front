@@ -10,9 +10,7 @@ import {
   Tooltip,
   Legend,
   Filler,
-  layouts,
 } from "chart.js";
-import Id from "../Id";
 
 
 Chart.register(
@@ -55,17 +53,14 @@ export const options = {
 };
 
 
-const ChartLine = () => {
-  const [lineData, setLineData] = useState([
-  ]);
+const ChartLine = ({userInfo}) => {
+  const [lineData, setLineData] = useState([]);
+  const [labels, setLabels] = useState([]);
+  const [scores, setScores] = useState([]);
 
-
-  let labels: string[] = [];
-  let scores: number[] = [];
-
-  const fetchTodayScores = async () => {
+  const fetchTodayScores = async (memberId) => {
     try {
-        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/games/member/member1`);
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${memberId}`);
         if (!response.ok) {
             throw new Error('데이터를 가져오는데 실패했습니다.');
         }
@@ -76,34 +71,40 @@ const ChartLine = () => {
         console.error('오늘 점수를 가져오는 중 오류 발생:', error);
     }
 };
-  useEffect(()=>{
-    console.log(123);
-    fetchTodayScores();
-  },[]);
-  useEffect(()=>{
-    console.log(lineData);
-    lineData.map((data)=>{labels.push(data.lastDate)});
-    lineData.map((data)=>{scores.push((Number(data.handMove)+Number(data.handRange)+Number(data.handDetail)+Number(data.handLong)+Number(data.handStable))/5)});
-    console.log(scores);
-  },[lineData]);
 
-    
-  
-  const totalData = {
-    labels,
-    datasets: [
-      {
-        label: '일별 데이터',
-        data: scores,
-        borderColor: 'rgb(255, 99, 132)',
-        backgroundColor: 'rgba(255, 99, 132, 0.2)',
-        fill: true,
-      },
-    ],
-  };
-  
+useEffect(()=>{
+  fetchTodayScores();
+},[]);
 
-  console.log("로딩 상태: 시작");
+useEffect(()=>{
+  if(lineData.length > 0) {
+    const newLabels = lineData.map((data) => data.lastDate);
+    const newScores = lineData.map(
+      (data) => 
+      (Number(data.handMove) +
+        Number(data.handRange) +
+        Number(data.handDetail) +
+        Number(data.handLong) +
+        Number(data.handStable))/5
+      );
+
+      setLabels(newLabels);
+      setScores(newScores);
+  }
+},[lineData]);
+
+const totalData = {
+  labels,
+  datasets: [
+    {
+      label: '일별 데이터',
+      data: scores,
+      borderColor: 'rgb(255, 99, 132)',
+      backgroundColor: 'rgba(255, 99, 132, 0.2)',
+      fill: true,
+    },
+  ],
+};
   
   return (
     <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">

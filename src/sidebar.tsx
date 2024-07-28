@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import BodySet from "./component/dashBoard/components/BodySet";
 import SignUpModal from "./component/SignUp";
@@ -9,6 +9,7 @@ function Sidebar({ HandleIsUser }) {
   const [closeAD, setCloseAD] = useState<boolean>(false);
   const [idInput, setIdInput] = useState<string>("");
   const [passwordInput, setPasswordInput] = useState<string>("");
+  const [userInfo, setUserInfo] = useState<any>(null);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const sessionUserInfo = window.sessionStorage
 

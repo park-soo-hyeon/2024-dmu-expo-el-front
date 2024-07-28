@@ -18,7 +18,7 @@ import AccountMan from './component/AccountMan'
 import AccountMan_q from './component/AccountMan_q'
 import Id2 from './component/Id2'
 import Pw2 from './component/Pw2'
-import React, { useState } from 'react'
+import { useState } from 'react'
 
 
 function App() {
