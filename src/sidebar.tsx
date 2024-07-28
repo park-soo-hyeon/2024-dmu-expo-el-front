@@ -11,7 +11,6 @@ function Sidebar({ HandleIsUser }) {
   const [passwordInput, setPasswordInput] = useState<string>("");
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 <<<<<<< HEAD
-  const {userInfo, fetchUserInfo} = useContext(MyContext);
 =======
   const sessionUserInfo = window.sessionStorage
 >>>>>>> d76071bf51c4838e7e6cf7fc3cef240827923ce7
