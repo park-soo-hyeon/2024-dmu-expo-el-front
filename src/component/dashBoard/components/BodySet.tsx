@@ -5,15 +5,17 @@ interface VisibleDataProps {
     memberId: string;
 }
 
-interface GameData {
-    gameId: string,
-    memberID: string,
-    gameScore: number,
-    gameDate: string
+interface PMData {
+    handMove: number;
+    handRange: number;
+    handDetail: number;
+    handLong: number;
+    handStable: number;
+    lastDate: string;
 }
 
 const VisibleData: React.FC<VisibleDataProps> = ({ memberId }) => {
-    const [gamedata, setGameData] = useState<GameData[]>([]);
+    const [gamedata, setGameData] = useState<PMData[]>([]);
     const [todayScores, setTodayScores] = useState<number[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [ranges, setRanges] = useState<number[]>([]);
@@ -24,21 +26,26 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId }) => {
     const fetchTodayScores = async () => {
         setLoading(true);
         try {
-            const response = await fetch(`${import.meta.env.VITE_API_URL}/api/games/member/${memberId}`, { method: 'GET' });
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${memberId}`, { method: 'GET' });
             if (!response.ok) {
                 throw new Error('데이터를 가져오는데 실패했습니다.');
             }
-            const result: GameData[] = await response.json();
+            const result: PMData[] = await response.json();
             console.log('Api 응답 데이터: ', result);
             setGameData(result);
-
-            const filteredScores = result
-                .filter(item => targetIds.includes(item.gameId))
-                .map(item => item.gameScore);
-            setTodayScores(filteredScores);
+            const scores = result.map((item: PMData) => {
+                return [
+                    item.handMove,
+                    item.handRange,
+                    item.handDetail,
+                    item.handLong,
+                    item.handStable,
+                ];
+            })[1];
+            setTodayScores(scores);
 
             // 범위와 경고 값을 설정합니다.
-            const newRanges = filteredScores.map((score) => {
+            const newRanges = scores.map((score) => {
                 if (score >= 0 && score < 50) return 1;
                 else if (score >= 50 && score < 80) return 2;
                 else return 3;

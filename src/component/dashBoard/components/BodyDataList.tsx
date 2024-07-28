@@ -5,40 +5,45 @@ interface VisibleDataProps {
     memberId: string;
 }
 
-interface GameData {
-    gameId: string,
-    memberID: string,
-    gameScore: number,
-    gameDate: string
+interface PMData {
+    handMove: number;
+    handRange: number;
+    handDetail: number;
+    handLong: number;
+    handStable: number;
+    lastDate: string;
 }
 
 const VisibleData: React.FC<VisibleDataProps> = ({ memberId }) => {
-    const [gamedata, setGameData] = useState<GameData[]>([]);
+    const [gameData, setGameData] = useState<PMData[]>([]);
     const [todayScores, setTodayScores] = useState<number[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [ranges, setRanges] = useState<number[]>([]);
     const [warnings, setWarnings] = useState<number[]>([]);
 
-    const targetIds = ['G001', 'G002', 'G003'];
-
     const fetchTodayScores = async () => {
         setLoading(true);
         try {
-            const response = await fetch(`${import.meta.env.VITE_API_URL}/api/games/member/${memberId}`, { method: 'GET' });
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${memberId}`, { method: 'GET' });
             if (!response.ok) {
                 throw new Error('데이터를 가져오는데 실패했습니다.');
             }
-            const result: GameData[] = await response.json();
+            const result: PMData[] = await response.json();
             console.log('Api 응답 데이터: ', result);
             setGameData(result);
-
-            const filteredScores = result
-                .filter(item => targetIds.includes(item.gameId))
-                .map(item => item.gameScore);
-            setTodayScores(filteredScores);
+            const scores = result.map((item: PMData) => {
+                return [
+                    item.handMove,
+                    item.handRange,
+                    item.handDetail,
+                    item.handLong,
+                    item.handStable,
+                ];
+            })[1];
+            setTodayScores(scores);
 
             // 범위와 경고 값을 설정합니다.
-            const newRanges = filteredScores.map((score) => {
+            const newRanges = scores.map((score) => {
                 if (score >= 0 && score < 50) return 1;
                 else if (score >= 50 && score < 80) return 2;
                 else return 3;
@@ -127,7 +132,7 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId }) => {
                         <div className="flex items-center relative mb-0.5 w-full">
                             <span className="font-bold">{name}</span>
                             <div className={`absolute right-0  flex ml-[100px] px-5 py-2 rounded-full font-bold text-white text-center ${getRangeClass(ranges[index])}`}>
-                            {warnings[index] === 1 && <span className="absolute left-[-30px] text-2xl text-red-500">⚠</span>}
+                            {warnings[index] === 1 && <span className="absolute left-[-50px] text-2xl text-red-500">⚠</span>}
                                 <span className="m-0 whitespace-nowrap">{getRangeText(ranges[index])}</span>
                             </div>
                         </div>
