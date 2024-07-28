@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import BodySet from "./component/dashBoard/components/BodySet";
 import SignUpModal from "./component/SignUp";
-import BodyDataList from './component/dashBoard/components/BodyDataList';
 
 function Sidebar({ HandleIsUser }) {
   const [isUser, setIsUser] = useState<boolean>(false);
@@ -17,7 +16,7 @@ function Sidebar({ HandleIsUser }) {
   const closeModal = () => setIsModalOpen(false);
 
   useEffect(() => {
-    HandleIsUser(isUser);
+    HandleIsUser(isUser, idInput);
   }, [isUser]);
 
   const fetchUserInfo = async (memberId) => {
@@ -90,10 +89,7 @@ function Sidebar({ HandleIsUser }) {
       {isUser ? (
         <div className="relative left-[-17px]">
           <div>
-            <BodySet memberId={idInput || sessionUserInfo.getItem("userId")} userName={userInfo?.name} />
-            <div style={{ display: 'none' }}>
-              <BodyDataList memberId={idInput || sessionUserInfo.getItem("userId")} userName={userInfo?.name} />
-            </div>
+            <BodySet memberId={idInput} userName={userInfo?.name} />
           </div>
           <div className="flex justify-center items-center">
             <div
@@ -157,3 +153,4 @@ function Sidebar({ HandleIsUser }) {
 }
 
 export default Sidebar;
+
