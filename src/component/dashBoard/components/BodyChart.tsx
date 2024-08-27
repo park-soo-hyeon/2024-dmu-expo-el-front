@@ -96,17 +96,18 @@ const BodyChart: React.FC<VisibleDataProps> = ({ memberId }) => {
     datasets: [
       {
         label: 'Today',
-        backgroundColor: 'rgba(249, 36, 121, 0.2)',
+        backgroundColor: 'transparent',
         borderColor: 'rgba(249, 36, 121, 1)',
         pointBackgroundColor: 'rgba(199, 0, 46, 1)',
         pointBorderColor: '#fff',
         pointHoverBackgroundColor: '#fff',
         pointHoverBorderColor: 'rgba(75, 192, 192, 1)',
         data: todayScores,
+
       },
       {
         label: 'Before',
-        backgroundColor: 'rgba(227, 177, 13, 0.2)',
+        backgroundColor: 'transparent',
         borderColor: 'rgba(227, 177, 13, 1)',
         pointBackgroundColor: 'rgba(227, 177, 13, 1)',
         pointBorderColor: '#fff',
@@ -118,12 +119,14 @@ const BodyChart: React.FC<VisibleDataProps> = ({ memberId }) => {
   };
 
   return (
-    <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
+    <div className="w-3/5 h-3/5 p-4 flex items-center justify-center">
       <div id='graph' className="relative text-center w-full h-full border border-gray-300 shadow-md p-5 m-5 mx-auto z-1">
-        <h2 className="text-2xl mb-4">재활 진척도</h2>
+        <h2 className="text-2xl mb-4 font-customFont">재활 진척도</h2>
         <Radar options={options} data={data} className='scale-[100%] ml-[23vh]' />
       </div>
     </div>
+
+
   );
 };
 

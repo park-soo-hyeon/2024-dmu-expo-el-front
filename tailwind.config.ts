@@ -14,7 +14,7 @@ export default {
       },
       fontFamily: {
         "customFont": ['Customfont', 'sans-serif'],
-        "customFont-bold": ['Customfont-bold', 'sans-serif']
+        "customFont-bold": ['Customfont-bold', 'sans-serif'],
       },
       backgroundImage: {
         "Mainpage" : 'url("./src/assets/image/sampleMain1.jpg")',
