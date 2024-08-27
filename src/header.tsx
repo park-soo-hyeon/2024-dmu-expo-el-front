@@ -14,6 +14,11 @@ function Header({ Data }) {
     setModalOpen(false)
     navigate("/")
   }
+  const ClickDashboard = () => {
+    if(location.pathname == "/Dash"){
+      window.location.reload()
+    }
+  }
 
   return (
     <header className={`text-lg w-screen min-w-[1100px] xl:min-w-0 h-[100px] p-4 pr-0 box-border flex justify-between items-center font-customFont ${isIntroductionPage ? 'absolute top-0 left-0 right-0 bg-transparent text-white z-10' : 'bg-white text-black'}`}>
@@ -23,7 +28,7 @@ function Header({ Data }) {
       <nav>
         <ul className="flex space-x-[123px] text-lg mr-[125px] font-customFont">
           <li><Link to="/Introduction">서비스소개</Link></li>
-          <li>{Data ? <Link to="/Dash">대시보드</Link> : <span className="cursor-pointer" onClick={() => setModalOpen(true)}>대시보드</span>}</li>
+          <li>{Data ? <Link to="/Dash" onClick={ClickDashboard}>대시보드</Link> : <span className="cursor-pointer" onClick={() => setModalOpen(true)}>대시보드</span>}</li>
           <li><Link to="/Customer">고객센터</Link></li>
           <li>{Data ? <Link to="/Mypage">마이페이지</Link> : <span className="cursor-pointer" onClick={() => setModalOpen(true)}>마이페이지</span>}</li>
         </ul>

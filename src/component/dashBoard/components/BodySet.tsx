@@ -1,8 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { YesterdayDummy } from '../../YesterdayDummy/YesterdayDummy';
 
+interface VisibleDataProps2 {
+    userName : string;
+    memberId : string;
+    test?: boolean; 
+}
+
 interface VisibleDataProps {
     memberId: string;
+    test: boolean; 
 }
 
 interface PMData {
@@ -14,7 +21,7 @@ interface PMData {
     lastDate: string;
 }
 
-const VisibleData: React.FC<VisibleDataProps> = ({ memberId }) => {
+const VisibleData: React.FC<VisibleDataProps> = ({ memberId , test }) => {
     const [gamedata, setGameData] = useState<PMData[]>([]);
     const [todayScores, setTodayScores] = useState<number[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
@@ -111,7 +118,7 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId }) => {
     }
 
     return (
-        <div className="relative top-[-20px] scale-[95%] left-[-18px]">
+            <div className={test ? "relative top-[-20px] scale-[95%] left-[-18px]" : ""}>
             {DataName.map((name, index) => {
                 if (index >= todayScores.length) {
                     return <div key={index} className="flex flex-col gap-6">Invalid index</div>;
@@ -130,6 +137,8 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId }) => {
                 }
 
                 return (
+                    <>
+                    {test ?
                     <div key={index} className="flex flex-col items-start gap-[10px] mb-3 top-[-20px]">
                         <div className="flex items-center relative mb-0.5 w-full">
                             <span className="font-bold">{name}</span>
@@ -145,28 +154,41 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId }) => {
                         </div>
                         
                     </div>
+                    :
+                        <div className='flex items-center justify-between'>{DataName[index]}
+                            <div className={`float-right flex w-[70px] h-6 justify-center items-center rounded-full font-bold text-white ${getRangeClass(ranges[index])}`}>
+                                <span className="m-0 whitespace-nowrap">{getRangeText(ranges[index])}</span>
+                            </div>
+                        </div>}
+                    </>
                 );
             })}
         </div>
     );
 };
 
-const BodySet: React.FC = () => {
+const BodySet: React.FC<VisibleDataProps2> = ({test}) => {
+    
     const userName = 'Hong gildong';
     const memberId = 'member1';
 
     return (
-                <div className="scale-[80%] ml-[30px]">
-                    <h5 className="absolute scale-[60%] whitespace-nowrap top-[-60px] left-[44%] transform -translate-x-1/2 font-bold text-3xl p-2">
-                        {userName}님의 신체 측정 데이터입니다.
-                    </h5>
-                    <div className="w-[350px] h-[400px]  bg-[#FCFCFC] rounded-lg relative shadow-md">
-                        <div className="absolute scale-[90%] top-2 left-[15%]">
-                            <VisibleData memberId={memberId} />
-                        </div>
-                        
+        <>{
+            test == undefined ?
+            <div className="scale-[80%] ml-[30px]">
+                <h5 className="absolute scale-[60%] whitespace-nowrap top-[-60px] left-[44%] transform -translate-x-1/2 font-bold text-3xl p-2">
+                    {userName}님의 신체 측정 데이터입니다.
+                </h5>
+                <div className="w-[350px] h-[400px]  bg-[#FCFCFC] rounded-lg relative shadow-md">
+                    <div className="absolute scale-[90%] top-2 left-[15%]">
+                        <VisibleData memberId={memberId} test={true}/>
                     </div>
-                </div>          
+                    
+                </div>
+            </div>
+            :
+            <VisibleData memberId={memberId} test={false} />
+        }</>    
     );
 };
 
