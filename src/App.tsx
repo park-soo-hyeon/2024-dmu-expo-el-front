@@ -51,7 +51,7 @@ function App() {
           <Route path="/Pw" element={<Pw />} />
           <Route path="/Pw2" element={<Pw2/>} />
           <Route path="/New" element={<New />} />
-          <Route path="/Dash" element={<Dash memberId={memberId} />} />
+          <Route path="/Dash" element={<Dash memberId={memberId}/>} />
           <Route path="/Customer" element={<Customer />} />
           <Route path="/Customer/Faq" element={<Faq />} />
           <Route path="/Customer/Ask" element={<Ask />} />
