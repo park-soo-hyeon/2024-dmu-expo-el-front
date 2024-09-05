@@ -1,8 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { YesterdayDummy } from '../../YesterdayDummy/YesterdayDummy';
+
+interface VisibleDataProps2 {
+    userName: string;
+    memberId: string;
+    test?: boolean;
+}
 
 interface VisibleDataProps {
     memberId: string;
+    test: boolean;
 }
 
 interface PMData {
@@ -11,39 +17,62 @@ interface PMData {
     handDetail: number;
     handLong: number;
     handStable: number;
-    lastDate: string;
+    date: string;
 }
 
-const VisibleData: React.FC<VisibleDataProps> = ({ memberId }) => {
-    const [gameData, setGameData] = useState<PMData[]>([]);
+interface FullPMData {
+    handMove: number;
+    handRange: number;
+    handDetail: number;
+    handLong: number;
+    handStable: number;
+    date: string;
+    handMove2: number;
+    handRange2: number;
+    handDetail2: number;
+    handLong2: number;
+    handStable2: number;
+    date2: string;
+}
+
+const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
     const [todayScores, setTodayScores] = useState<number[]>([]);
+    const [yesterdayScores, setYesterdayScores] = useState<number[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [ranges, setRanges] = useState<number[]>([]);
     const [warnings, setWarnings] = useState<number[]>([]);
 
-    const fetchTodayScores = async () => {
+    const fetchScores = async () => {
         setLoading(true);
         try {
             const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${memberId}`, { method: 'GET' });
             if (!response.ok) {
                 throw new Error('데이터를 가져오는데 실패했습니다.');
             }
-            const result: PMData[] = await response.json();
-            console.log('Api 응답 데이터: ', result);
-            setGameData(result);
-            const scores = result.map((item: PMData) => {
-                return [
-                    item.handMove,
-                    item.handRange,
-                    item.handDetail,
-                    item.handLong,
-                    item.handStable,
-                ];
-            })[1];
-            setTodayScores(scores);
+            const result: FullPMData = await response.json();
+            console.log('API 응답 데이터:', result);
 
-            // 범위와 경고 값을 설정합니다.
-            const newRanges = scores.map((score) => {
+            // 오늘의 데이터와 어제의 데이터를 각각 분리
+            const today = [
+                result.handMove,
+                result.handRange,
+                result.handDetail,
+                result.handLong,
+                result.handStable,
+            ];
+
+            const yesterday = [
+                result.handMove2,
+                result.handRange2,
+                result.handDetail2,
+                result.handLong2,
+                result.handStable2,
+            ];
+
+            setTodayScores(today);
+            setYesterdayScores(yesterday);
+
+            const newRanges = today.map((score) => {
                 if (score >= 0 && score < 50) return 1;
                 else if (score >= 50 && score < 80) return 2;
                 else return 3;
@@ -54,23 +83,15 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId }) => {
             setWarnings(newWarnings);
 
         } catch (error) {
-            console.error('오늘 점수를 가져오는 중 오류 발생:', error);
+            console.error('점수를 가져오는 중 오류 발생:', error);
         } finally {
             setLoading(false);
         }
     };
 
     useEffect(() => {
-        fetchTodayScores();
+        fetchScores();
     }, [memberId]);
-
-    const yesterdayScores = [
-        YesterdayDummy.handMove,
-        YesterdayDummy.handRange,
-        YesterdayDummy.handDetail,
-        YesterdayDummy.handLong,
-        YesterdayDummy.handStable
-    ];
 
     const DataName: string[] = [
         "손가락 움직임 평가 점수",
@@ -109,9 +130,9 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId }) => {
     }
 
     return (
-        <div className="relative top-[-20px] scale-[95%] left-[-18px]">
+        <div className={test ? "relative top-[-20px] scale-[95%] left-[-18px]" : ""}>
             {DataName.map((name, index) => {
-                if (index >= todayScores.length) {
+                if (index >= todayScores.length || index >= yesterdayScores.length) {
                     return <div key={index} className="flex flex-col gap-6">Invalid index</div>;
                 }
 
@@ -128,46 +149,60 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId }) => {
                 }
 
                 return (
-                    <div key={index} className="flex flex-col items-start gap-[10px] mb-3 top-[-20px]">
-                        <div className="flex items-center relative mb-0.5 w-full">
-                            <span className="font-bold">{name}</span>
-                            <div className={`absolute right-0  flex ml-[100px] px-5 py-2 rounded-full font-bold text-white text-center ${getRangeClass(ranges[index])}`}>
-                            {warnings[index] === 1 && <span className="absolute left-[-50px] text-2xl text-red-500">⚠</span>}
-                                <span className="m-0 whitespace-nowrap">{getRangeText(ranges[index])}</span>
+                    <>
+                        {test ?
+                            <div key={index} className="flex flex-col items-start gap-[10px] mb-3 top-[-20px]">
+                                <div className="flex items-center relative mb-0.5 w-full">
+                                    <span className="font-bold">{name}</span>
+                                    <div className={`absolute right-0  flex ml-[100px] px-5 py-2 rounded-full font-bold text-white text-center ${getRangeClass(ranges[index])}`}>
+                                        {warnings[index] === 1 && <span className="absolute left-[-30px] text-2xl text-red-500">⚠</span>}
+                                        <span className="m-0 whitespace-nowrap">{getRangeText(ranges[index])}</span>
+                                    </div>
+                                </div>
+                                <div className="flex items-center w-full mt-[10px] ">
+                                    <p id="today" className="text-sm">{todayScores[index]}점</p>
+                                    <p id="difference" className="ml-1">{differenceDisplay}</p>
+                                    <div className="w-[400px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
+                                </div>
                             </div>
-                        </div>
-                        <div className="flex items-center w-full mt-[10px] ">
-                            <p id="today" className="text-sm">{todayScores[index]}점</p>
-                            <p id="difference" className="ml-1">{differenceDisplay}</p>
-                            <div className="w-[360px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
-                        </div>
-                        
-                    </div>
+                            :
+                            <div className='flex items-center justify-between'>{DataName[index]}
+                                <div className={`float-right flex w-[70px] h-6 justify-center items-center rounded-full font-bold text-white ${getRangeClass(ranges[index])}`}>
+                                    <span className="m-0 whitespace-nowrap">{getRangeText(ranges[index])}</span>
+                                </div>
+                            </div>}
+                    </>
                 );
             })}
         </div>
     );
 };
 
-const BodyDataList: React.FC = () => {
+const BodyDataList: React.FC<VisibleDataProps2> = ({ test }) => {
+
     const userName = 'Hong gildong';
     const memberId = 'member1';
 
     return (
-        <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
-        <div className="relative text-center w-full h-full border border-gray-300 shadow-md p-5 m-5 mx-auto z-1">
-            <div className="scale-[80%] ml-[50px]">
-                <h5 className="absolute whitespace-nowrap top-[-60px] left-[44%] transform -translate-x-1/2 font-bold text-3xl p-0 p-2">
-                    Hong gildong님의 신체 측정 데이터입니다.
-                </h5>
-                        <div className="w-[600px] h-[380px] bg-[#FCFCFC] rounded-lg relative shadow-md">
-                        <div className="absolute scale-[90%] top-2 left-[15%]">
-                                <VisibleData memberId={memberId} />
-                        </div>
+        <>{
+            test == undefined ?
+                <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
+                <div className="relative text-center w-full h-full border border-gray-300 shadow-md p-5 m-5 mx-auto z-1">
+                    <div className="scale-[80%] ml-[30px]">
+                        <h5 className="absolute scale-[80%] whitespace-nowrap top-[-60px] left-[48%] transform -translate-x-1/2 font-bold text-3xl p-2">
+                            {userName}님의 신체 측정 데이터입니다.
+                        </h5>
+                        <div className="w-[700px] h-[400px]  bg-[#FCFCFC] rounded-lg relative shadow-md">
+                            <div className="absolute scale-[90%] top-2 left-[15%]">
+                                <VisibleData memberId={memberId} test={true} />
                         </div>
                     </div>
-                </div>          
-        </div>
+                </div>
+                </div>
+                </div>
+                :
+                <VisibleData memberId={memberId} test={false} />
+        }</>
     );
 };
 
