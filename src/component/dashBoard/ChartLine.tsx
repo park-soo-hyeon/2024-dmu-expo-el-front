@@ -30,7 +30,7 @@ export const options = {
   plugins: {
     title: {
       display: true,
-      text: '측정 데이터 종합 점수',
+      text: '최근 일주일 데이터 종합 점수',
     },
     legend: {
       display: false
@@ -60,7 +60,7 @@ const ChartLine = () => {
 
   const fetchWeekScores = async () => {
     try {
-        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/member1`);
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/average-scores/test1`);
         if (!response.ok) {
             throw new Error('데이터를 가져오는데 실패했습니다.');
         }
@@ -78,14 +78,10 @@ useEffect(()=>{
 
 useEffect(()=>{
   if(lineData.length > 0) {
-    const newLabels = lineData.map((data) => data.lastDate);
+    const newLabels = lineData.map((data) => data.measurementDate);
     const newScores = lineData.map(
       (data) => 
-      (Number(data.handMove) +
-        Number(data.handRange) +
-        Number(data.handDetail) +
-        Number(data.handLong) +
-        Number(data.handStable))/5
+      Number(data.averageScore)
       );
 
       setLabels(newLabels);
