@@ -178,10 +178,7 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
     );
 };
 
-const BodyDataList: React.FC<VisibleDataProps2> = ({ test }) => {
-
-    const userName = 'Hong gildong';
-    const memberId = 'member1';
+const BodyDataList: React.FC<VisibleDataProps2> = ({userName,memberId , test }) => {
 
     return (
         <>{

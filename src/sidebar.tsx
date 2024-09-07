@@ -30,6 +30,7 @@ function Sidebar({ HandleIsUser }) {
 
       const data = await response.json();
       setUserInfo(data);
+      sessionUserInfo.setItem("userName" , data.name)
       console.log("User Info:", data);
     } catch (error) {
       console.error("Error fetching user info:", error);
