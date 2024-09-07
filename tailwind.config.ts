@@ -14,7 +14,7 @@ export default {
       },
       fontFamily: {
         "customFont": ['Customfont', 'sans-serif'],
-        "customFont-bold": ['Customfont-bold', 'sans-serif']
+        "customFont-bold": ['Customfont-bold', 'sans-serif'],
       },
       backgroundImage: {
         "Mainpage" : 'url("./src/assets/image/sampleMain1.jpg")',
@@ -30,6 +30,7 @@ export default {
         '600': '600px',
         '1350': '1350px',
         '300': '300px',
+        '390p' : "390px"
       },
       height: {
         '550': '550px',

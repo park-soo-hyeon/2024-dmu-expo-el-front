@@ -57,6 +57,11 @@ export const StyledCalendarWrapper = styled.div`
     font-weight: 800;
   }
 
+  /* 토요일에만 파란 폰트 */
+  .react-calendar__month-view__weekdays__weekday--weekend abbr[title="토요일"] {
+    color: ${(props) => props.theme.blue};
+  }
+
   /* 일요일에만 빨간 폰트 */
   .react-calendar__month-view__weekdays__weekday--weekend abbr[title="일요일"] {
     color: ${(props) => props.theme.red_1};

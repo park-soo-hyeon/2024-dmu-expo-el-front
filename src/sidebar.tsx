@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import BodySet from "./component/dashBoard/components/BodySet";
 import SignUpModal from "./component/SignUp";
-import BodyDataList from './component/dashBoard/components/BodyDataList';
 
 function Sidebar({ HandleIsUser }) {
   const [isUser, setIsUser] = useState<boolean>(false);
@@ -11,17 +10,18 @@ function Sidebar({ HandleIsUser }) {
   const [passwordInput, setPasswordInput] = useState<string>("");
   const [userInfo, setUserInfo] = useState<any>(null);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const sessionUserInfo = window.sessionStorage
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
   useEffect(() => {
-    HandleIsUser(isUser);
+    HandleIsUser(isUser, idInput);
   }, [isUser]);
 
   const fetchUserInfo = async (memberId) => {
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_KEY}/api/${memberId}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/${memberId}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json'
@@ -30,6 +30,7 @@ function Sidebar({ HandleIsUser }) {
 
       const data = await response.json();
       setUserInfo(data);
+      sessionUserInfo.setItem("userName" , data.name)
       console.log("User Info:", data);
     } catch (error) {
       console.error("Error fetching user info:", error);
@@ -40,7 +41,7 @@ function Sidebar({ HandleIsUser }) {
   const submitMember = async (event) => {
     event.preventDefault();
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_KEY}/api/login`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -50,10 +51,11 @@ function Sidebar({ HandleIsUser }) {
           password: passwordInput,
         })
       });
-
       const data = await response.json();
       if (data) {
-        setIsUser(true);
+        setIsUser(data);
+        sessionUserInfo.setItem("isUser" , data)
+        sessionUserInfo.setItem("userId" , idInput)
         await fetchUserInfo(idInput); // 로그인 성공 후 회원 정보 가져오기
       } else {
         alert("로그인 실패");
@@ -63,6 +65,22 @@ function Sidebar({ HandleIsUser }) {
       alert("로그인 중 오류가 발생했습니다.");
     }
   };
+  
+  const logoutMember = () => {
+      setIsUser(false);
+      setUserInfo(null);
+      sessionUserInfo.clear()
+  }
+
+  useEffect(() => {
+    if(sessionUserInfo.getItem("isUser")){
+      return(() =>{
+        setIsUser(true)
+        fetchUserInfo(sessionUserInfo.getItem("userId"))
+      })
+    }
+  },[sessionUserInfo])
+
 
   return (
     <section className="w-[300px] min-w-[300px] min-h-[600px] h-auto overflow-hidden bg-side-bar p-4 box-border flex flex-col items-center relative font-customFont">
@@ -73,23 +91,14 @@ function Sidebar({ HandleIsUser }) {
         <div className="relative left-[-17px]">
           <div>
             <BodySet memberId={idInput} userName={userInfo?.name} />
-            <div style={{ display: 'none' }}>
-              <BodyDataList memberId={idInput} userName={userInfo?.name} />
-            </div>
           </div>
           <div className="flex justify-center items-center">
             <div
-              onClick={() => {
-                setIsUser(false);
-                setUserInfo(null);
-              }}
+              onClick={logoutMember}
               className="inline-block bg-Main-page w-9 h-9 cursor-pointer "
             ></div>
             <span
-              onClick={() => {
-                setIsUser(false);
-                setUserInfo(null);
-              }}
+              onClick={logoutMember}
               className="cursor-pointer"
             >
               로그아웃
@@ -145,3 +154,4 @@ function Sidebar({ HandleIsUser }) {
 }
 
 export default Sidebar;
+
