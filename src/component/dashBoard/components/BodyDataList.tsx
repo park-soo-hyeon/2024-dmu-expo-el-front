@@ -11,15 +11,6 @@ interface VisibleDataProps {
     test: boolean;
 }
 
-interface PMData {
-    handMove: number;
-    handRange: number;
-    handDetail: number;
-    handLong: number;
-    handStable: number;
-    date: string;
-}
-
 interface FullPMData {
     handMove: number;
     handRange: number;
@@ -153,7 +144,7 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
                         {test ?
                             <div key={index} className="flex flex-col items-start gap-[10px] mb-3 top-[-20px]">
                                 <div className="flex items-center relative mb-0.5 w-full">
-                                    <span className="font-bold">{name}</span>
+                                    <span className="font-bold text-xl">{name}</span>
                                     <div className={`absolute right-0  flex ml-[100px] px-5 py-2 rounded-full font-bold text-white text-center ${getRangeClass(ranges[index])}`}>
                                         {warnings[index] === 1 && <span className="absolute left-[-30px] text-2xl text-red-500">⚠</span>}
                                         <span className="m-0 whitespace-nowrap">{getRangeText(ranges[index])}</span>
@@ -185,12 +176,12 @@ const BodyDataList: React.FC<VisibleDataProps2> = ({userName,memberId , test }) 
             test == undefined ?
                 <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
                 <div className="relative text-center w-full h-full border border-gray-300 shadow-md p-5 m-5 mx-auto z-1">
-                    <div className="scale-[80%] ml-[30px]">
-                        <h5 className="absolute scale-[80%] whitespace-nowrap top-[-60px] left-[48%] transform -translate-x-1/2 font-bold text-3xl p-2">
+                    <div className="scale-[75%] ml-[30px]">
+                        <h5 className="absolute scale-[90%] whitespace-nowrap top-[-60px] left-[48%] transform -translate-x-1/2 font-bold text-3xl p-2">
                             {userName}님의 신체 측정 데이터입니다.
                         </h5>
                         <div className="w-[700px] h-[400px]  bg-[#FCFCFC] rounded-lg relative shadow-md">
-                            <div className="absolute scale-[90%] top-2 left-[15%]">
+                            <div className="absolute scale-[90%] top-2 left-[18%]">
                                 <VisibleData memberId={memberId} test={true} />
                         </div>
                     </div>

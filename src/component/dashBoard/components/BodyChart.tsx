@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Radar } from 'react-chartjs-2';
 import { Chart as ChartJS, RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend } from 'chart.js';
 import { ChartOptions } from 'chart.js';
-import { YesterdayDummy } from '../../YesterdayDummy/YesterdayDummy';
 
 ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
 
@@ -24,60 +23,61 @@ interface VisibleDataProps {
   memberId: string;
 }
 
-interface PMData {
+interface FullPMData {
   handMove: number;
   handRange: number;
   handDetail: number;
   handLong: number;
   handStable: number;
-  lastDate: string;
+  date: string;
+  handMove2: number;
+  handRange2: number;
+  handDetail2: number;
 }
 
 const BodyChart: React.FC<VisibleDataProps> = ({ memberId }) => {
-  const [gameData, setGameData] = useState<PMData[]>([]);
   const [todayScores, setTodayScores] = useState<number[]>([]);
+  const [yesterdayScores, setYesterdayScores] = useState<number[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const [ranges, setRanges] = useState<number[]>([]);
-  const [warnings, setWarnings] = useState<number[]>([]);
 
-  const fetchTodayScores = async () => {
+  const fetchScores = async () => {
     setLoading(true);
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/member1`, { method: 'GET' });
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${memberId}`, { method: 'GET' });
       if (!response.ok) {
         throw new Error('데이터를 가져오는데 실패했습니다.');
       }
-      const result: PMData[] = await response.json();
+      const result: FullPMData = await response.json();
       console.log('Api 응답 데이터: ', result);
-      setGameData(result);
-      if (result && result.length > 0) {
-        const scores = [
-          result[1].handMove,
-          result[1].handRange,
-          result[1].handDetail,
-          result[1].handLong,
-          result[1].handStable,
-        ];
-        setTodayScores(scores);
-      }
+
+      const today = [
+        result.handMove,
+        result.handRange,
+        result.handDetail,
+        result.handLong,
+        result.handStable,
+      ];
+      setTodayScores(today);
+
+      const yesterday = [
+        result.handMove2,
+        result.handRange2,
+        result.handDetail2,
+        result.handLong2,
+        result.handStable2,
+      ];
+      setYesterdayScores(yesterday);
+
     } catch (error) {
-      console.error('오늘 점수를 가져오는 중 오류 발생:', error);
+      console.error('점수를 가져오는 중 오류 발생:', error);
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchTodayScores();
+    fetchScores();
   }, [memberId]);
-
-  const yesterdayScores = [
-    YesterdayDummy.handMove,
-    YesterdayDummy.handRange,
-    YesterdayDummy.handDetail,
-    YesterdayDummy.handLong,
-    YesterdayDummy.handStable
-  ];
 
   // 차트 옵션
   const options: ChartOptions<'radar'> = {
@@ -96,18 +96,17 @@ const BodyChart: React.FC<VisibleDataProps> = ({ memberId }) => {
     datasets: [
       {
         label: 'Today',
-        backgroundColor: 'transparent',
+        backgroundColor: 'rgba(249, 36, 121, 0.2)',
         borderColor: 'rgba(249, 36, 121, 1)',
         pointBackgroundColor: 'rgba(199, 0, 46, 1)',
         pointBorderColor: '#fff',
         pointHoverBackgroundColor: '#fff',
         pointHoverBorderColor: 'rgba(75, 192, 192, 1)',
         data: todayScores,
-
       },
       {
         label: 'Before',
-        backgroundColor: 'transparent',
+        backgroundColor: 'rgba(227, 177, 13, 0.2)',
         borderColor: 'rgba(227, 177, 13, 1)',
         pointBackgroundColor: 'rgba(227, 177, 13, 1)',
         pointBorderColor: '#fff',
@@ -118,6 +117,10 @@ const BodyChart: React.FC<VisibleDataProps> = ({ memberId }) => {
     ],
   };
 
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
       <div id='graph' className="relative text-center w-full h-full border border-gray-300 shadow-md p-5 m-5 mx-auto z-1">
@@ -125,8 +128,6 @@ const BodyChart: React.FC<VisibleDataProps> = ({ memberId }) => {
         <Radar options={options} data={data} className='scale-[100%] ml-[23vh]' />
       </div>
     </div>
-
-
   );
 };
 

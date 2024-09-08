@@ -11,15 +11,6 @@ interface VisibleDataProps {
     test: boolean;
 }
 
-interface PMData {
-    handMove: number;
-    handRange: number;
-    handDetail: number;
-    handLong: number;
-    handStable: number;
-    date: string;
-}
-
 interface FullPMData {
     handMove: number;
     handRange: number;
@@ -153,8 +144,8 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
                         {test ?
                             <div key={index} className="flex flex-col items-start gap-[10px] mb-3 top-[-20px]">
                                 <div className="flex items-center relative mb-0.5 w-full">
-                                    <span className="font-bold">{name}</span>
-                                    <div className={`absolute right-0  flex ml-[100px] px-5 py-2 rounded-full font-bold text-white text-center ${getRangeClass(ranges[index])}`}>
+                                    <span className={`font-bold`}>{name}</span>
+                                    <div className={`absolute left-[135px]  flex ml-[100px] px-5 py-2 rounded-full font-bold text-white text-center ${getRangeClass(ranges[index])}`}>
                                         {warnings[index] === 1 && <span className="absolute left-[-30px] text-2xl text-red-500">⚠</span>}
                                         <span className="m-0 whitespace-nowrap">{getRangeText(ranges[index])}</span>
                                     </div>
@@ -178,10 +169,7 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
     );
 };
 
-const BodySet: React.FC<VisibleDataProps2> = ({ test }) => {
-
-    const userName = 'Hong gildong';
-    const memberId = 'member1';
+const BodySet: React.FC<VisibleDataProps2> = ({userName, memberId , test}) => {
 
     return (
         <>{
@@ -191,7 +179,7 @@ const BodySet: React.FC<VisibleDataProps2> = ({ test }) => {
                         {userName}님의 신체 측정 데이터입니다.
                     </h5>
                     <div className="w-[350px] h-[400px]  bg-[#FCFCFC] rounded-lg relative shadow-md">
-                        <div className="absolute scale-[90%] top-2 left-[15%]">
+                        <div className="absolute scale-[90%] top-2 left-[10%]">
                             <VisibleData memberId={memberId} test={true} />
                         </div>
                     </div>
