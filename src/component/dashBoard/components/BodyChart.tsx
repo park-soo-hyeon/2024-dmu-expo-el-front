@@ -33,6 +33,9 @@ interface FullPMData {
   handMove2: number;
   handRange2: number;
   handDetail2: number;
+  handLong2: number;
+  handStable2: number;
+  date2: string;
 }
 
 const BodyChart: React.FC<VisibleDataProps> = ({ memberId }) => {
