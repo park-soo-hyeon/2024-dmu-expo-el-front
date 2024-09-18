@@ -53,7 +53,7 @@ export const options = {
 };
 
 
-const ChartLine = () => {
+const ChartLine = ({averageData}) => {
   const [lineData, setLineData] = useState([]);
   const [labels, setLabels] = useState([]);
   const [scores, setScores] = useState([]);
@@ -77,15 +77,21 @@ useEffect(()=>{
   fetchWeekScores();
 },[]);
 
-useEffect(()=>{
-  if(lineData.length > 0) {
+useEffect(() => {
+  if (averageData && averageData.length > 0) {
+    const newLabels = averageData.map((data) => data.measurementDate); 
+    const newScores = averageData.map((data) => Number(data.averageScore)); 
+
+    setLabels(newLabels);
+    setScores(newScores);
+  }else if(lineData.length > 0){
     const newLabels = lineData.map((data) => data.measurementDate);
     const newScores = lineData.map((data) => Number(data.averageScore));
 
       setLabels(newLabels);
       setScores(newScores);
   }
-},[lineData]);
+}, [averageData, lineData]);
 
 const totalData = {
   labels,

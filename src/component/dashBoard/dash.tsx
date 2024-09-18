@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Cdate from "./Cdate";
 import BodyChart from "./components/BodyChart";
 import BodyDataList from "./components/BodyDataList";
@@ -11,25 +11,30 @@ interface DashProps {
 }
 
 const Dash: React.FC<DashProps> = () => {
-  const navigation = useNavigate()
-  const memberId = sessionStorage.getItem("userId")
-  const userName = sessionStorage.getItem("userName")
-  
+  const navigation = useNavigate();
+  const memberId = sessionStorage.getItem("userId");
+  const userName = sessionStorage.getItem("userName");
+  const [averageData, setAverageData] = useState([]);
+
   useEffect(() => {
-    if(memberId == null){
-      alert("잘못된 접근입니다.")
-      navigation("/")
+    if (memberId === null) {
+      alert("잘못된 접근입니다.");
+      navigation("/");
     }
-  },[memberId])
+  }, [memberId, navigation]); // navigation도 의존성 배열에 추가
+
 
   return (
     <div>
       <h1>{userName}님의 대시보드 입니다.</h1>
-      <DashboardCheckBox />
-      <div className="flex flex-wrap w-screen top-[-10px]" style={{width: 'calc(100vw - 300px)' , height: 'calc(100vh - 200px)'}}>
+      <DashboardCheckBox setAverageData={setAverageData} />
+      <div 
+        className="flex flex-wrap w-screen top-[-10px]" 
+        style={{ width: 'calc(100vw - 300px)', height: 'calc(100vh - 200px)' }}
+      >
         <BodyDataList memberId={memberId} userName={userName} />
-        <ChartLine  menberId = {memberId} />
-        <BodyChart memberId={memberId}/>
+        <ChartLine memberId={memberId} averageData={averageData} /> {/* typo 수정: menberId → memberId */}
+        <BodyChart memberId={memberId} />
         <Cdate />
       </div>
     </div>
