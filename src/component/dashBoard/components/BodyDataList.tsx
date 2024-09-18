@@ -178,7 +178,7 @@ const BodyDataList: React.FC<VisibleDataProps2> = ({userName,memberId , test }) 
                 <div className="relative text-center w-full h-full border border-gray-300 shadow-md p-5 m-5 mx-auto z-1">
                     <div className="scale-[75%] ml-[30px]">
                         <h5 className="absolute scale-[90%] whitespace-nowrap top-[-60px] left-[48%] transform -translate-x-1/2 font-bold text-3xl p-2">
-                            {userName}님의 신체 측정 데이터입니다.
+                            신체 측정 데이터
                         </h5>
                         <div className="w-[700px] h-[400px]  bg-[#FCFCFC] rounded-lg relative shadow-md">
                             <div className="absolute scale-[90%] top-2 left-[18%]">

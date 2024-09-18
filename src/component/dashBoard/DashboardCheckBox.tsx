@@ -1,7 +1,6 @@
 import { useState ,useEffect } from "react"
-import { Link  } from "react-router-dom"
 
-function DashboardSidebar (){
+function DashboardCheckBox (){
     const [selectedLink, setSelectedLink] = useState(null);
     const [listdata , setListdata] = useState({})
     const [selectData , setSelectData] = useState([])
@@ -58,7 +57,7 @@ function DashboardSidebar (){
     };
 
     return(
-        <section className={ "w-[300px] min-w-[300px] min-h-[600px] h-auto overflow-hidden bg-side-bar p-6 box-border flex flex-col items-center relative font-customFont"}>
+        <section>
             
             <div className="w-full text-gray-500">
                 {/* 제목 추가 */}
@@ -69,7 +68,7 @@ function DashboardSidebar (){
                     <select 
                         value={selectedLink}
                         onChange={(event) => handleSelectChange(event)}
-                        className="w-full h-8 rounded-lg bg-white text-gray-500 mb-4 pl-2 text-center">{
+                        className="h-8 rounded-lg bg-white text-gray-500 mb-4 pl-2 text-center">{
                             selectData.map((item ,index) => {
                               return  (<option value={item}>{item}</option>)
                             })
@@ -87,16 +86,8 @@ function DashboardSidebar (){
             
             <div className="flex justify-center items-center mb-3"></div>
             
-            {/* 광고 섹션 */}
-            {closeAD ? 
-                null
-                :
-                <div className="w-60 h-60 mb-3 bg-cover bg-Main-AD cursor-pointer fixed bottom-3">
-                    <button onClick={() => setCloseAD(true)} className="bg-transparent absolute top-3 right-3">X</button>
-                </div>
-            }
         </section>
     )
 }
 
-export default DashboardSidebar;
+export default DashboardCheckBox;

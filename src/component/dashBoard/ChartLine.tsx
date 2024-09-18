@@ -57,10 +57,11 @@ const ChartLine = () => {
   const [lineData, setLineData] = useState([]);
   const [labels, setLabels] = useState([]);
   const [scores, setScores] = useState([]);
+  const memberId = sessionStorage.getItem("userId");
 
   const fetchWeekScores = async () => {
     try {
-        const response = await fetch(`${import.meta.env.VITE_API_URL}/average-scores/test1`);
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/average-scores/${memberId}`);
         if (!response.ok) {
             throw new Error('데이터를 가져오는데 실패했습니다.');
         }
@@ -79,10 +80,7 @@ useEffect(()=>{
 useEffect(()=>{
   if(lineData.length > 0) {
     const newLabels = lineData.map((data) => data.measurementDate);
-    const newScores = lineData.map(
-      (data) => 
-      Number(data.averageScore)
-      );
+    const newScores = lineData.map((data) => Number(data.averageScore));
 
       setLabels(newLabels);
       setScores(newScores);
