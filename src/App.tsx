@@ -13,6 +13,7 @@ import CustomerSidebar from './CustomerSidebar'
 import Ask from './component/Ask'
 import Faq from './component/Faq'
 import MypageSidebar from './MypageSidebar'
+import DashbordSidbar from './DashbordSidbar'
 import Infochange from './component/Infochange'
 import AccountMan from './component/AccountMan'
 import AccountMan_q from './component/AccountMan_q'
@@ -40,6 +41,7 @@ function App() {
         {!isIntroductionPage && (
           <Routes>
             <Route path="/Customer/*" element={<CustomerSidebar />} />
+            <Route path='/Dash/*' element={<DashbordSidbar/>} />
             <Route path='/Mypage/*' element={<MypageSidebar />} />
             <Route path="/*" element={<Sidebar HandleIsUser={HandleIsUser} />} />
           </Routes>
