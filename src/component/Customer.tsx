@@ -51,7 +51,7 @@ function Customer() {
                             <Link to="">
                                 <div className="border border-gray-300 shadow-sm bg-white rounded-lg overflow-hidden">
                                     <img 
-                                        src="/src/assets/image/cosam3.jpg" 
+                                        src="/src/assets/image/event.jpg" 
                                         alt="이미지"
                                         className="w-full h-[200px] object-cover"
                                     />
