@@ -8,7 +8,6 @@ import Introduction from './component/Introduction'
 import Customer from './component/Customer'
 import Id from './component/Id'
 import Pw from './component/Pw'
-import New from './component/New'
 import CustomerSidebar from './CustomerSidebar'
 import Ask from './component/Ask'
 import Faq from './component/Faq'
@@ -52,7 +51,6 @@ function App() {
           <Route path='/Id2' element={<Id2/>} />
           <Route path="/Pw" element={<Pw />} />
           <Route path="/Pw2" element={<Pw2/>} />
-          <Route path="/New" element={<New />} />
           <Route path="/Dash" element={<Dash memberId={memberId}/>} />
           <Route path="/Customer" element={<Customer />} />
           <Route path="/Customer/Faq" element={<Faq />} />
