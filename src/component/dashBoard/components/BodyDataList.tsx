@@ -26,7 +26,7 @@ interface FullPMData {
     date2: string;
 }
 
-const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
+const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test ,selectDATA}) => {
     const [todayScores, setTodayScores] = useState<number[]>([]);
     const [yesterdayScores, setYesterdayScores] = useState<number[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
@@ -79,10 +79,60 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
             setLoading(false);
         }
     };
+    const fetchData = async () => {
+        if (!selectDATA) return;
+
+        try {
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${memberId}/${selectDATA}`, { method: 'GET' });
+            const result: FullPMData = await response.json();
+            console.log('API 응답 데이터:', result);
+
+            // 오늘의 데이터와 어제의 데이터를 각각 분리
+            const today = [
+                result.handMove,
+                result.handRange,
+                result.handDetail,
+                result.handLong,
+                result.handStable,
+            ];
+
+            const yesterday = [
+                result.handMove2,
+                result.handRange2,
+                result.handDetail2,
+                result.handLong2,
+                result.handStable2,
+            ];
+
+            setTodayScores(today);
+            setYesterdayScores(yesterday);
+
+            const newRanges = today.map((score) => {
+                if (score >= 0 && score < 50) return 1;
+                else if (score >= 50 && score < 80) return 2;
+                else return 3;
+            });
+            setRanges(newRanges);
+
+            const newWarnings = newRanges.map((range) => (range === 1 ? 1 : 0));
+            setWarnings(newWarnings);
+
+        } catch (error) {
+            console.error('점수를 가져오는 중 오류 발생:', error);
+        } finally {
+            setLoading(false);
+        }
+
+    };
+
 
     useEffect(() => {
         fetchScores();
     }, [memberId]);
+
+    useEffect(() => {
+        fetchData()
+    },[selectDATA])
 
     const DataName: string[] = [
         "손가락 움직임 평가 점수",
@@ -169,7 +219,7 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
     );
 };
 
-const BodyDataList: React.FC<VisibleDataProps2> = ({userName,memberId , test }) => {
+const BodyDataList: React.FC<VisibleDataProps2> = ({userName,memberId , test , selectDATA }) => {
 
     return (
         <>{
@@ -182,7 +232,7 @@ const BodyDataList: React.FC<VisibleDataProps2> = ({userName,memberId , test }) 
                         </h5>
                         <div className="w-[700px] h-[400px]  bg-[#FCFCFC] rounded-lg relative shadow-md">
                             <div className="absolute scale-[90%] top-2 left-[18%]">
-                                <VisibleData memberId={memberId} test={true} />
+                                <VisibleData memberId={memberId} test={true} selectDATA={selectDATA} />
                         </div>
                     </div>
                 </div>
