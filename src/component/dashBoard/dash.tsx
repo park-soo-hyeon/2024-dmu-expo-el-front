@@ -15,6 +15,7 @@ const Dash: React.FC<DashProps> = () => {
   const memberId = sessionStorage.getItem("userId");
   const userName = sessionStorage.getItem("userName");
   const [averageData, setAverageData] = useState([]);
+  const [selectDATA , setSelectDATA] = useState(0)
 
   useEffect(() => {
     if (memberId === null) {
@@ -27,12 +28,12 @@ const Dash: React.FC<DashProps> = () => {
   return (
     <div>
       <h1>{userName}님의 대시보드 입니다.</h1>
-      <DashboardCheckBox setAverageData={setAverageData} />
+      <DashboardCheckBox setAverageData={setAverageData} setSelectDATA={setSelectDATA} />
       <div 
         className="flex flex-wrap w-screen top-[-10px]" 
         style={{ width: 'calc(100vw - 300px)', height: 'calc(100vh - 200px)' }}
       >
-        <BodyDataList memberId={memberId} userName={userName} />
+        <BodyDataList memberId={memberId} userName={userName} selectDATA={selectDATA}/>
         <ChartLine memberId={memberId} averageData={averageData} /> {/* typo 수정: menberId → memberId */}
         <BodyChart memberId={memberId} />
         <Cdate />

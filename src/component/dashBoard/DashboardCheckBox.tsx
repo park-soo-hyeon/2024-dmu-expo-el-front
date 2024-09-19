@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-function DashboardCheckBox({setAverageData}) {
+function DashboardCheckBox({setAverageData , setSelectDATA}) {
     const [selectedLink, setSelectedLink] = useState(null);
     const [selectData, setSelectData] = useState([]);
     const memberId = sessionStorage.getItem("userId");
@@ -38,6 +38,7 @@ function DashboardCheckBox({setAverageData}) {
                 throw new Error('PMData를 가져오는 중 오류 발생했습니다.');
             }
             const result = await response.json();
+            setSelectDATA(selectedLink)
             console.log('PMData:', result);
         } catch (error) {
             console.error('점수를 가져오는 중 오류 발생:', error);
