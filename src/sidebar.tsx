@@ -10,7 +10,10 @@ function Sidebar({ HandleIsUser }) {
   const [passwordInput, setPasswordInput] = useState<string>("");
   const [userInfo, setUserInfo] = useState<any>(null);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const sessionUserInfo = window.sessionStorage
+
+  const userId = sessionStorage.getItem("userId");
+  const userName = sessionStorage.getItem("userName");
+  const sessionUserInfo = window.sessionStorage;
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -90,7 +93,7 @@ function Sidebar({ HandleIsUser }) {
       {isUser ? (
         <div className="relative left-[-17px]">
           <div>
-            <BodySet memberId={idInput} userName={userInfo?.name} />
+            <BodySet memberId={userId} userName={userName} />
           </div>
           <div className="flex justify-center items-center">
             <div

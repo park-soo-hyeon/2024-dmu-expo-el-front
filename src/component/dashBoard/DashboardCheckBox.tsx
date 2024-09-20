@@ -62,7 +62,9 @@ function DashboardCheckBox({setAverageData , setSelectDATA}) {
     };
 
     const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-        setSelectedLink(event.target.value);
+        const value = event.target.value;
+        setSelectedLink(value);
+        sessionStorage.setItem('selectedComboValue', value);
     };
 
     const handleRefresh = () => {
