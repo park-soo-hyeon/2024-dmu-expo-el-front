@@ -26,7 +26,6 @@ interface FullPMData {
     date2: string;
 }
 
-const selectedComboValue = sessionStorage.getItem('selectedComboValue');
 
 const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
     const [todayScores, setTodayScores] = useState<number[]>([]);
@@ -34,7 +33,14 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
     const [loading, setLoading] = useState<boolean>(true);
     const [ranges, setRanges] = useState<number[]>([]);
     const [warnings, setWarnings] = useState<number[]>([]);
-    const [selectDATA, setSelectDATA] = useState<string>(selectedComboValue);
+    const [selectDATA , setSelectDATA] = useState<string>('0');
+
+    const fetchSelectDATA = () => {
+        const selectData = sessionStorage.getItem('selectedComboValue');
+        if (selectData && selectData !== selectDATA) {
+            setSelectDATA(selectData);
+        }
+    };
 
     const fetchScores = async () => {
         setLoading(true);
@@ -84,7 +90,6 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
     };
 
     const fetchData = async () => {
-        setSelectDATA(selectDATA);
         if (!selectDATA) return;
 
         try {
@@ -135,6 +140,14 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
         fetchScores();
     }, [memberId]);
 
+
+    useEffect(() => {
+        // 1초마다 세션 스토리지 값 변화를 감지하는 인터벌 설정
+        const intervalId = setInterval(fetchSelectDATA, 1000); // 1초마다 확인
+
+        return () => clearInterval(intervalId); // 컴포넌트 언마운트 시 인터벌 정리
+    }, [selectDATA]); // selectDATA가 변경될 때마다 효과 실행
+    
     useEffect(() => {
         fetchData()
     },[selectDATA])

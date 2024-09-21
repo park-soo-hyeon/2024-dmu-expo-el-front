@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import BodySet from "./component/dashBoard/components/BodySet";
 import SignUpModal from "./component/SignUp";
 
+
 function Sidebar({ HandleIsUser }) {
   const [isUser, setIsUser] = useState<boolean>(false);
   const [closeAD, setCloseAD] = useState<boolean>(false);
