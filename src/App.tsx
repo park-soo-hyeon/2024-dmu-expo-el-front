@@ -41,6 +41,7 @@ function App() {
             <Route path="/Customer/*" element={<CustomerSidebar />} />
             <Route path='/Mypage/*' element={<MypageSidebar />} />
             <Route path="/*" element={<Sidebar HandleIsUser={HandleIsUser} />} />
+            <Route path='/Dash' element={<></>} />
           </Routes>
         )}
         <Routes>

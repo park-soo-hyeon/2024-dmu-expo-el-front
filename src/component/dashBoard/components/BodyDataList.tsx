@@ -171,7 +171,7 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test ,selectDATA}) 
     }
 
     return (
-        <div className={test ? "relative top-[-20px] scale-[95%] left-[-18px]" : ""}>
+        <div className={test ? "text-center" : ""}>
             {DataName.map((name, index) => {
                 if (index >= todayScores.length || index >= yesterdayScores.length) {
                     return <div key={index} className="flex flex-col gap-6">Invalid index</div>;
@@ -192,26 +192,30 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test ,selectDATA}) 
                 return (
                     <>
                         {test ?
-                            <div key={index} className="flex flex-col items-start gap-[10px] mb-3 top-[-20px]">
-                                <div className="flex items-center relative mb-0.5 w-full">
-                                    <span className="font-bold text-xl">{name}</span>
-                                    <div className={`absolute right-0  flex ml-[100px] px-5 py-2 rounded-full font-bold text-white text-center ${getRangeClass(ranges[index])}`}>
-                                        {warnings[index] === 1 && <span className="absolute left-[-30px] text-2xl text-red-500">⚠</span>}
-                                        <span className="m-0 whitespace-nowrap">{getRangeText(ranges[index])}</span>
-                                    </div>
+                            <div key={index} className="flex flex-col items-start w-full">
+                            <div className="flex items-center justify-between w-full mb-0.5">
+                                <span className="font-bold text-base">{name}</span>
+                                <div className={`flex ml-4 px-5 py-1 rounded-full font-bold text-white text-center ${getRangeClass(ranges[index])}`}>
+                                {warnings[index] === 1 && <span className="mr-2 text-base text-red-500">⚠</span>}
+                                <span className=" whitespace-nowrap">{getRangeText(ranges[index])}</span>
                                 </div>
-                                <div className="flex items-center w-full mt-[10px] ">
-                                    <p id="today" className="text-sm">{todayScores[index]}점</p>
-                                    <p id="difference" className="ml-1">{differenceDisplay}</p>
-                                    <div className="w-[400px] h-[2px] bg-[#F2F2F2] my-5 mb-1.5"></div>
+                            </div>
+
+                            <div className="flex text-xs items-center justify-between w-full">
+                                <div className="flex items-center space-x-1">
+                                <p id="today" className="text-sm">{todayScores[index]}점</p>
+                                <p id="difference">{differenceDisplay}</p>
                                 </div>
+                                <div className="w-[400px] h-[2px] bg-[#F2F2F2]"></div>
+                            </div>
                             </div>
                             :
                             <div className='flex items-center justify-between'>{DataName[index]}
                                 <div className={`float-right flex w-[70px] h-6 justify-center items-center rounded-full font-bold text-white ${getRangeClass(ranges[index])}`}>
                                     <span className="m-0 whitespace-nowrap">{getRangeText(ranges[index])}</span>
                                 </div>
-                            </div>}
+                            </div>
+                            }
                     </>
                 );
             })}
@@ -224,20 +228,17 @@ const BodyDataList: React.FC<VisibleDataProps2> = ({userName,memberId , test , s
     return (
         <>{
             test == undefined ?
-                <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
-                <div className="relative text-center w-full h-full border border-gray-300 shadow-md p-5 m-5 mx-auto z-1">
-                    <div className="scale-[75%] ml-[30px]">
-                        <h5 className="absolute scale-[90%] whitespace-nowrap top-[-60px] left-[48%] transform -translate-x-1/2 font-bold text-3xl p-2">
-                            신체 측정 데이터
-                        </h5>
-                        <div className="w-[700px] h-[400px]  bg-[#FCFCFC] rounded-lg relative shadow-md">
-                            <div className="absolute scale-[90%] top-2 left-[18%]">
-                                <VisibleData memberId={memberId} test={true} selectDATA={selectDATA} />
-                        </div>
+            <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
+                <div className="text-center w-full h-full border p-2 border-gray-300 shadow-md mx-auto z-1">
+                    <h5 className="font-customFont-bold text-xl">
+                    신체 측정 데이터
+                    </h5>
+                    <div className="scale-[95%] mx-auto bg-[#FCFCFC] rounded-lg relative shadow-md max-h-[90%] max-w-[90%]">
+                    <VisibleData memberId={memberId} test={true} selectDATA={selectDATA} />
                     </div>
                 </div>
-                </div>
-                </div>
+            </div>
+
                 :
                 <VisibleData memberId={memberId} test={false} />
         }</>

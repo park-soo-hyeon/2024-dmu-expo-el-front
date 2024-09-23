@@ -107,8 +107,8 @@ const totalData = {
 };
   
   return (
-    <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
-      <div className="w-full h-full">
+    <div className="w-1/2 h-1/2 p-4">
+      <div className="w-full h-full  flex  items-center justify-center border border-gray-300 shadow-md ">
         <Line options={options} data={totalData} />
       </div>
     </div>
