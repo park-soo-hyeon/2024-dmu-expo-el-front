@@ -73,28 +73,30 @@ function DashboardCheckBox({ setAverageData, setSelectDATA }) {
 
     return (
         <section>
-            <div className="flex items-center justify-center text-gray-500">
-                <div className="flex items-center space-x-2">
-                    <div className="text-md font-bold text-left">이전 게임 플레이 기록 보기</div>
-                    <select
-                        value={selectedLink || ""}
-                        onChange={handleSelectChange}
-                        className="h-8 rounded-lg bg-white text-gray-500 pl-2 text-center">
-                        <option value="" disabled>선택하세요</option>
-                        {selectData.map((item, index) => (
-                            <option key={index} value={item}>{item}</option>
-                        ))}
-                    </select>
-                </div>
-                
-                <button
-                    onClick={handleRefresh}
-                    className="px-3 py-1 bg-black text-white rounded-lg text-sm hover:bg-gray-700 transition duration-300 ml-4">
-                    새로고침
-                </button>
+        <div className="flex items-center justify-center text-gray-500">
+            {/* 이전 게임 플레이 기록과 select 박스 */}
+            <div className="flex items-center space-x-2">
+                <div className="text-md font-bold text-left">이전 게임 플레이 기록 보기</div>
+                <select
+                    value={selectedLink || ""}
+                    onChange={handleSelectChange}
+                    className="h-8 rounded-lg bg-white text-gray-500 pl-2 text-center">
+                    <option value="" disabled>선택하세요</option>
+                    {selectData.map((item, index) => (
+                    <option key={index} value={item}>{item}</option>
+                    ))}
+                </select>
             </div>
+            
+            {/* 새로고침 버튼을 오른쪽으로 살짝 떨어뜨림 */}
+            <button
+            onClick={handleRefresh}
+            className="px-3 py-1 bg-black text-white rounded-lg text-sm hover:bg-gray-700 transition duration-300 ml-4">
+            새로고침
+            </button>
+        </div>
 
-            <div className="flex justify-center items-center mb-3"></div>
+        <div className="flex justify-center items-center mb-3"></div>
         </section>
     );
 }

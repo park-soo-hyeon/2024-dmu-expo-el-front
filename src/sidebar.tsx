@@ -10,6 +10,7 @@ function Sidebar({ HandleIsUser }) {
   const [idInput, setIdInput] = useState<string>("");
   const [passwordInput, setPasswordInput] = useState<string>("");
   const [userInfo, setUserInfo] = useState<any>(null);
+  const [userScoreInfo, setUserScoreInfo] = useState<any>(null);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   const userId = sessionStorage.getItem("userId") || "";
