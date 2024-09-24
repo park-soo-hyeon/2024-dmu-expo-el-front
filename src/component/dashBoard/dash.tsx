@@ -26,9 +26,11 @@ const Dash: React.FC<DashProps> = () => {
 
 
   return (
-    <div>
-      <h1>{userName}님의 대시보드 입니다.</h1>
-      <DashboardCheckBox setAverageData={setAverageData} setSelectDATA={setSelectDATA} />
+    <div className='flex flex-col items-center justify-center mx-auto'>
+      <div className='bg-neutral-100 w-full'>
+        <h1 className='text-center font-customFont-bold'>{userName}님의 대시보드 입니다.</h1>
+        <DashboardCheckBox setAverageData={setAverageData} setSelectDATA={setSelectDATA} />
+      </div>
       <div 
         className="flex flex-wrap w-screen top-[-10px]" 
         style={{ width: 'calc(100vw - 300px)', height: 'calc(100vh - 200px)' }}
@@ -36,7 +38,7 @@ const Dash: React.FC<DashProps> = () => {
         <BodyDataList memberId={memberId} userName={userName} selectDATA={selectDATA}/>
         <ChartLine memberId={memberId} averageData={averageData} /> {/* typo 수정: menberId → memberId */}
         <BodyChart memberId={memberId} />
-        <Cdate />
+        <Cdate/>
       </div>
     </div>
   );
