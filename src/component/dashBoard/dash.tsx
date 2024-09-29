@@ -34,10 +34,22 @@ const Dash: React.FC<DashProps> = () => {
         className="flex flex-wrap w-screen top-[-10px]" 
         style={{ width: 'calc(100vw - 300px)', height: 'calc(100vh - 200px)' }}
       >
-        <BodyDataList memberId={memberId} userName={userName} selectDATA={selectDATA}/>
-        <ChartLine memberId={memberId} averageData={averageData} /> {/* typo 수정: menberId → memberId */}
-        <BodyChart memberId={memberId} />
-        <Cdate/>
+        <BodyDataList memberId={memberId} userName={userName} selectDATA={selectDATA} />
+        {memberId ? (
+          <ChartLine memberId={memberId} averageData={averageData} /> // memberId가 유효한 경우에만 렌더링
+        ) : (
+          <div className="flex justify-center items-center w-full h-full">
+            <p className="text-gray-500">데이터를 표시할 수 없습니다.</p>
+          </div>
+        )}
+        {memberId ? ( // memberId가 유효한 경우에만 렌더링
+          <BodyChart memberId={memberId} />
+        ) : (
+          <div className="flex justify-center items-center w-full h-full">
+            <p className="text-gray-500">차트를 표시할 수 없습니다.</p>
+          </div>
+        )}
+        <Cdate />
       </div>
     </div>
   );
