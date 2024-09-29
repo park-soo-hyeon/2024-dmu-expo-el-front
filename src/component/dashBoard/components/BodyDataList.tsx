@@ -223,17 +223,28 @@ const BodyDataList: React.FC<VisibleDataProps2> = ({ memberId, test, selectDATA 
                             신체 측정 데이터
                         </h5>
                         <div className="scale-[95%] mx-auto bg-[#FCFCFC] rounded-lg relative shadow-md max-h-[90%] max-w-[90%]">
-                            <VisibleData memberId={memberId} test={true} selectDATA={selectDATA} />
+                            {memberId ? (
+                                <VisibleData memberId={memberId} test={true} selectDATA={selectDATA} />
+                            ) : (
+                                <div className="flex justify-center items-center w-full h-full">
+                                    <p className="text-gray-500">회원 정보가 없습니다.</p>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>
             ) : (
-                <VisibleData memberId={memberId} test={false} selectDATA={selectDATA} />
+                memberId ? (
+                    <VisibleData memberId={memberId} test={false} selectDATA={selectDATA} />
+                ) : (
+                    <div className="flex justify-center items-center w-full h-full">
+                        <p className="text-gray-500">회원 정보가 없습니다.</p>
+                    </div>
+                )
             )}
         </>
     );
 };
-
 
 
 export default BodyDataList;
