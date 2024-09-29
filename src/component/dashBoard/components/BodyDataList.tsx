@@ -4,6 +4,7 @@ interface VisibleDataProps2 {
     memberId: string;
     test?: boolean;
     selectDATA?: number; // selectDATA를 props로 추가
+    userName? : string | null
 }
 
 interface VisibleDataProps {
@@ -213,7 +214,7 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test, selectDATA })
     );
 };
 
-const BodyDataList: React.FC<VisibleDataProps2> = ({ memberId, test, selectDATA }) => {
+const BodyDataList: React.FC<VisibleDataProps2> = ({ memberId, test, selectDATA, userName }) => {
     return (
         <>
             {test === undefined ? (
@@ -245,6 +246,7 @@ const BodyDataList: React.FC<VisibleDataProps2> = ({ memberId, test, selectDATA 
         </>
     );
 };
+
 
 
 export default BodyDataList;
