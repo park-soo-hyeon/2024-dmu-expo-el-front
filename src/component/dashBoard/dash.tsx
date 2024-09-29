@@ -35,7 +35,7 @@ const Dash: React.FC<DashProps> = () => {
         style={{ width: 'calc(100vw - 300px)', height: 'calc(100vh - 200px)' }}
       >
         {memberId ? (
-          <BodyDataList memberId={memberId} userName={userName} selectDATA={selectDATA} />
+          <BodyDataList memberId={memberId} selectDATA={selectDATA} />
         ) : (
           <div className="flex justify-center items-center w-full h-full">
             <p className="text-gray-500">회원 정보가 없습니다.</p>
