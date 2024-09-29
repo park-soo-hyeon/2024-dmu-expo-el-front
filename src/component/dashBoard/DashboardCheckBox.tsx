@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 
-function DashboardCheckBox({setAverageData , setSelectDATA}) {
-    const [selectedLink, setSelectedLink] = useState(null);
-    const [selectData, setSelectData] = useState([]);
+function DashboardCheckBox({ setAverageData, setSelectDATA }) {
+    const [selectedLink, setSelectedLink] = useState<string | null>(null);
+    const [selectData, setSelectData] = useState<string[]>([]);
     const memberId = sessionStorage.getItem("userId");
 
     useEffect(() => {
@@ -38,7 +38,7 @@ function DashboardCheckBox({setAverageData , setSelectDATA}) {
                 throw new Error('PMData를 가져오는 중 오류 발생했습니다.');
             }
             const result = await response.json();
-            setSelectDATA(selectedLink)
+            setSelectDATA(selectedLink);
             console.log('PMData:', result);
         } catch (error) {
             console.error('점수를 가져오는 중 오류 발생:', error);
@@ -62,9 +62,9 @@ function DashboardCheckBox({setAverageData , setSelectDATA}) {
     };
 
     const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-        const value = event.target.value;
-        setSelectedLink(value);
-        sessionStorage.setItem('selectedComboValue', value);
+        const value = event.target.value || null; // value가 없을 경우 null로 설정
+        setSelectedLink(value); // selectedLink 업데이트
+        sessionStorage.setItem('selectedComboValue', value || ''); // null일 경우 빈 문자열로 설정
     };
 
     const handleRefresh = () => {
@@ -73,27 +73,27 @@ function DashboardCheckBox({setAverageData , setSelectDATA}) {
 
     return (
         <section>
-            <div className="w-full text-gray-500">
-                <div className="text-md font-bold m-1 text-left">이전 게임 플레이 기록 보기</div>
-                <div>
+            <div className="flex items-center justify-center text-gray-500">
+                <div className="flex items-center space-x-2">
+                    <div className="text-md font-bold text-left">이전 게임 플레이 기록 보기</div>
                     <select
                         value={selectedLink || ""}
                         onChange={handleSelectChange}
-                        className="h-8 rounded-lg bg-white text-gray-500 mb-4 pl-2 text-center">
+                        className="h-8 rounded-lg bg-white text-gray-500 pl-2 text-center">
                         <option value="" disabled>선택하세요</option>
                         {selectData.map((item, index) => (
                             <option key={index} value={item}>{item}</option>
                         ))}
                     </select>
                 </div>
+                
+                <button
+                    onClick={handleRefresh}
+                    className="px-3 py-1 bg-black text-white rounded-lg text-sm hover:bg-gray-700 transition duration-300 ml-4">
+                    새로고침
+                </button>
             </div>
 
-            <button
-                onClick={handleRefresh}
-                className="mt-4 px-3 py-1 bg-black text-white rounded-lg text-sm hover:bg-gray-700 transition duration-300">
-                새로고침
-            </button>
-            
             <div className="flex justify-center items-center mb-3"></div>
         </section>
     );

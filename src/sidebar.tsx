@@ -12,8 +12,8 @@ function Sidebar({ HandleIsUser }) {
   const [userInfo, setUserInfo] = useState<any>(null);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
-  const userId = sessionStorage.getItem("userId");
-  const userName = sessionStorage.getItem("userName");
+  const userId = sessionStorage.getItem("userId") || "";
+  const userName = sessionStorage.getItem("userName") || "";
   const sessionUserInfo = window.sessionStorage;
 
   const openModal = () => setIsModalOpen(true);
@@ -95,6 +95,7 @@ function Sidebar({ HandleIsUser }) {
         <div className="relative left-[-17px]">
           <div>
             <BodySet memberId={userId} userName={userName} />
+            {/* 현재 상황 : 유저를 받고 바디셋으로 가서 거기서 데이터를 받은뒤 거기의 최신데이터순서를 찾아서 최신데이터를 불러옴 */}
           </div>
           <div className="flex justify-center items-center">
             <div

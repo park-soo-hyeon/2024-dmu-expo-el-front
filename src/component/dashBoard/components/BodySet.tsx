@@ -24,8 +24,8 @@ interface FullPMData {
     handLong2: number;
     handStable2: number;
     date2: string;
+    cycle: string[]; // cycle 배열 추가
 }
-
 
 const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
     const [todayScores, setTodayScores] = useState<number[]>([]);
@@ -33,14 +33,6 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
     const [loading, setLoading] = useState<boolean>(true);
     const [ranges, setRanges] = useState<number[]>([]);
     const [warnings, setWarnings] = useState<number[]>([]);
-    const [selectDATA , setSelectDATA] = useState<string>('0');
-
-    const fetchSelectDATA = () => {
-        const selectData = sessionStorage.getItem('selectedComboValue');
-        if (selectData && selectData !== selectDATA) {
-            setSelectDATA(selectData);
-        }
-    };
 
     const fetchScores = async () => {
         setLoading(true);
@@ -50,50 +42,28 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
                 throw new Error('데이터를 가져오는데 실패했습니다.');
             }
             const result: FullPMData = await response.json();
-            console.log('API 응답 데이터:', result);
 
-            // 오늘의 데이터와 어제의 데이터를 각각 분리
-            const today = [
-                result.handMove,
-                result.handRange,
-                result.handDetail,
-                result.handLong,
-                result.handStable,
-            ];
+            // cycle이 존재하고 길이가 1 이상일 경우
+            const LatestCycle = result.cycle && result.cycle.length > 0 
+                ? result.cycle[result.cycle.length - 1] 
+                : null;
 
-            const yesterday = [
-                result.handMove2,
-                result.handRange2,
-                result.handDetail2,
-                result.handLong2,
-                result.handStable2,
-            ];
-
-            setTodayScores(today);
-            setYesterdayScores(yesterday);
-
-            const newRanges = today.map((score) => {
-                if (score >= 0 && score < 50) return 1;
-                else if (score >= 50 && score < 80) return 2;
-                else return 3;
-            });
-            setRanges(newRanges);
-
-            const newWarnings = newRanges.map((range) => (range === 1 ? 1 : 0));
-            setWarnings(newWarnings);
-
+            if (LatestCycle) {
+                // 최신 번호 분리
+                LatestDATA(LatestCycle, memberId);
+            } else {
+                console.error('사이클 데이터가 없습니다.');
+                setLoading(false);
+            }
         } catch (error) {
-            console.error('점수를 가져오는 중 오류 발생:', error);
-        } finally {
+            console.error('유저정보를 가져오는 중 오류 발생:', error);
             setLoading(false);
         }
     };
 
-    const fetchData = async () => {
-        if (!selectDATA) return;
-
+    const LatestDATA = async (LatestCycle: string, memberId: string) => {
         try {
-            const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${memberId}/${selectDATA}`, { method: 'GET' });
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${memberId}/${LatestCycle}`, { method: 'GET' });
             const result: FullPMData = await response.json();
             console.log('API 응답 데이터:', result);
 
@@ -126,31 +96,16 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
 
             const newWarnings = newRanges.map((range) => (range === 1 ? 1 : 0));
             setWarnings(newWarnings);
-
         } catch (error) {
             console.error('점수를 가져오는 중 오류 발생:', error);
         } finally {
             setLoading(false);
         }
-
-    };
-
+    }
 
     useEffect(() => {
         fetchScores();
     }, [memberId]);
-
-
-    useEffect(() => {
-        // 1초마다 세션 스토리지 값 변화를 감지하는 인터벌 설정
-        const intervalId = setInterval(fetchSelectDATA, 1000); // 1초마다 확인
-
-        return () => clearInterval(intervalId); // 컴포넌트 언마운트 시 인터벌 정리
-    }, [selectDATA]); // selectDATA가 변경될 때마다 효과 실행
-    
-    useEffect(() => {
-        fetchData()
-    },[selectDATA])
 
     const DataName: string[] = [
         "손가락 움직임 평가 점수",
@@ -236,24 +191,25 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test }) => {
     );
 };
 
-const BodySet: React.FC<VisibleDataProps2> = ({userName, memberId , test}) => {
-
+const BodySet: React.FC<VisibleDataProps2> = ({ userName, memberId, test }) => {
     return (
-        <>{
-            test == undefined ?
-                <div className="scale-[80%] ml-[30px]">
-                    <h5 className="absolute scale-[60%] whitespace-nowrap top-[-60px] left-[48%] transform -translate-x-1/2 font-bold text-3xl p-2">
-                        {userName}님의 신체 측정 데이터입니다.
-                    </h5>
-                    <div className="w-[350px] h-[400px]  bg-[#FCFCFC] rounded-lg relative shadow-md">
-                        <div className="absolute scale-[90%] top-2 left-[10%]">
-                            <VisibleData memberId={memberId} test={true}/>
+        <>
+            {
+                test === undefined ?
+                    <div className="scale-[80%] ml-[30px]">
+                        <h5 className="absolute scale-[60%] whitespace-nowrap top-[-60px] left-[48%] transform -translate-x-1/2 font-bold text-3xl p-2">
+                            {userName}님의 신체 측정 데이터입니다.
+                        </h5>
+                        <div className="w-[350px] h-[400px]  bg-[#FCFCFC] rounded-lg relative shadow-md">
+                            <div className="absolute scale-[90%] top-2 left-[10%]">
+                                <VisibleData memberId={memberId} test={true} />
+                            </div>
                         </div>
                     </div>
-                </div>
-                :
-                <VisibleData memberId={memberId} test={false} />
-        }</>
+                    :
+                    <VisibleData memberId={memberId} test={false} />
+            }
+        </>
     );
 };
 

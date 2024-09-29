@@ -52,12 +52,16 @@ export const options = {
   },
 };
 
+interface ChartLineProps {
+  memberId: string;
+  averageData: any[]; // 타입을 실제로 사용하는 형태에 맞게 수정하세요.
+}
 
-const ChartLine = ({averageData}) => {
-  const [lineData, setLineData] = useState([]);
-  const [labels, setLabels] = useState([]);
-  const [scores, setScores] = useState([]);
-  const memberId = sessionStorage.getItem("userId");
+
+const ChartLine: React.FC<ChartLineProps> = ({ memberId, averageData }) => {
+  const [lineData, setLineData] = useState<{measurementDate: string; averageScore: number }[]>([]);
+  const [labels, setLabels] = useState<string[]>([]);
+  const [scores, setScores] = useState<number[]>([]);
 
   const fetchWeekScores = async () => {
     try {
@@ -107,8 +111,8 @@ const totalData = {
 };
   
   return (
-    <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
-      <div className="w-full h-full">
+    <div className="w-1/2 h-1/2 p-4">
+      <div className="w-full h-full  flex  items-center justify-center border border-gray-300 shadow-md ">
         <Line options={options} data={totalData} />
       </div>
     </div>

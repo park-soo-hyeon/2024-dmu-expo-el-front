@@ -24,7 +24,7 @@ function App() {
   const location = useLocation();
   const { pathname } = location;
   const [isUser ,setIsUser] = useState(false)
-  const [memberId, setMemberId] = useState('');
+  const [memberId] = useState('');
   
   const HandleIsUser = (data) =>{
     setIsUser(data)
@@ -41,6 +41,7 @@ function App() {
             <Route path="/Customer/*" element={<CustomerSidebar />} />
             <Route path='/Mypage/*' element={<MypageSidebar />} />
             <Route path="/*" element={<Sidebar HandleIsUser={HandleIsUser} />} />
+            <Route path='/Dash' element={<></>} />
           </Routes>
         )}
         <Routes>

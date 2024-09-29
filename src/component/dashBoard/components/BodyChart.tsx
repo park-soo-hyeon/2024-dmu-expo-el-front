@@ -20,7 +20,7 @@ interface RadarChartData {
 }
 
 interface VisibleDataProps {
-  memberId: string;
+  memberId?: string; // 선택적 속성으로 변경
 }
 
 interface FullPMData {
@@ -44,6 +44,8 @@ const BodyChart: React.FC<VisibleDataProps> = ({ memberId }) => {
   const [loading, setLoading] = useState<boolean>(true);
 
   const fetchScores = async () => {
+    if (!memberId) return; // memberId가 없을 경우 함수 종료
+
     setLoading(true);
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${memberId}`, { method: 'GET' });
@@ -51,7 +53,7 @@ const BodyChart: React.FC<VisibleDataProps> = ({ memberId }) => {
         throw new Error('데이터를 가져오는데 실패했습니다.');
       }
       const result: FullPMData = await response.json();
-      console.log('Api 응답 데이터: ', result);
+      console.log('API 응답 데이터: ', result);
 
       const today = [
         result.handMove,
@@ -128,7 +130,7 @@ const BodyChart: React.FC<VisibleDataProps> = ({ memberId }) => {
     <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
       <div id='graph' className="relative text-center w-full h-full border border-gray-300 shadow-md p-5 m-5 mx-auto z-1">
         <h2 className="text-2xl mb-4 font-customFont">재활 진척도</h2>
-        <Radar options={options} data={data} className='scale-[100%] ml-[23vh]' />
+        <Radar options={options} data={data} className='w-full mx-auto' />
       </div>
     </div>
   );
