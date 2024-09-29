@@ -214,7 +214,7 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test, selectDATA })
     );
 };
 
-const BodyDataList: React.FC<VisibleDataProps2> = ({ memberId, test, selectDATA, userName }) => {
+const BodyDataList: React.FC<VisibleDataProps2> = ({ memberId, test, selectDATA }) => {
     return (
         <>
             {test === undefined ? (
