@@ -1,5 +1,4 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import Modal from "./component/Modal";
 import { useState } from "react";
 
 function Header({ Data }) {

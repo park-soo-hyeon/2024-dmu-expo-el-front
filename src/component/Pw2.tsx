@@ -3,7 +3,7 @@ import Modal from './Modal';
 import Maincontent from "../maincontents";
 import { Link } from "react-router-dom";
 const Pw2: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen] = useState(true);
 
   return (
     <div className="w-screen">

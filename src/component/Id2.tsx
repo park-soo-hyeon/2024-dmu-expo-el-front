@@ -1,9 +1,9 @@
 import { useState } from "react";
 import Modal from './Modal';
 import Maincontent from "../maincontents";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 const Id2: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen] = useState(true);
 
   return (
     <div className="w-screen">

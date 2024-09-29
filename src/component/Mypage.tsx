@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import BodySet from "./dashBoard/components/BodySet";
 
 function Mypage() {
   const navigate = useNavigate();
-  const [isBodySetVisible, setIsBodySetVisible] = useState(false);
   const [userInfo, setUserInfo] = useState<any>(null);
   const sessionUserInfo = window.sessionStorage
 

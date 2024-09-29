@@ -9,7 +9,7 @@ type Value = ValuePiece | [ValuePiece, ValuePiece];
 
 function Cdate()
 {
-    const [value, onChange] = useState<Value>(new Date());
+    const [value, onChange] = useState<Value>(null);
 
     return(
         <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">

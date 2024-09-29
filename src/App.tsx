@@ -24,7 +24,7 @@ function App() {
   const location = useLocation();
   const { pathname } = location;
   const [isUser ,setIsUser] = useState(false)
-  const [memberId, setMemberId] = useState('');
+  const [memberId] = useState('');
   
   const HandleIsUser = (data) =>{
     setIsUser(data)
