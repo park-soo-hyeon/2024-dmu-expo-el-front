@@ -9,7 +9,7 @@ interface VisibleDataProps2 {
 interface VisibleDataProps {
     memberId: string;
     test: boolean;
-    selectDATA?: string; // selectDATA를 props로 추가
+    selectDATA?: number; // selectDATA를 props로 추가
 }
 
 interface FullPMData {
@@ -213,7 +213,7 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test, selectDATA })
     );
 };
 
-const BodyDataList: React.FC<VisibleDataProps2> = ({ userName, memberId, test, selectDATA }) => {
+const BodyDataList: React.FC<VisibleDataProps2> = ({ memberId, test, selectDATA }) => {
     return (
         <>
             {test === undefined ? (
