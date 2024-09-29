@@ -10,9 +10,8 @@ interface DashProps {
   memberId: string | null;
 }
 
-const Dash: React.FC<DashProps> = () => {
+const Dash: React.FC<DashProps> = ({memberId}) => {
   const navigation = useNavigate();
-  const memberId = sessionStorage.getItem("userId");
   const userName = sessionStorage.getItem("userName");
   const [averageData, setAverageData] = useState([]);
   const [selectDATA, setSelectDATA] = useState(0);
@@ -27,14 +26,14 @@ const Dash: React.FC<DashProps> = () => {
   return (
     <div className='flex flex-col items-center justify-center mx-auto'>
       <div className='bg-neutral-100 w-full'>
-        <h1 className='text-center font-customFont-bold'>{userName}님의 대시보드 입니다.</h1>
+        <h1 className='text-center font-customFont-bold'>{userName ? `${userName}님의 대시보드 입니다.` : "대시보드 입니다."}</h1>
         <DashboardCheckBox setAverageData={setAverageData} setSelectDATA={setSelectDATA} />
       </div>
       <div 
         className="flex flex-wrap w-screen top-[-10px]" 
         style={{ width: 'calc(100vw - 300px)', height: 'calc(100vh - 200px)' }}
       >
-        <BodyDataList memberId={memberId} userName={userName} selectDATA={selectDATA}/>
+        <BodyDataList memberId={memberId ||''} userName={userName || '사용자'} selectDATA={selectDATA}/>
         <ChartLine memberId={memberId} averageData={averageData} /> {/* typo 수정: menberId → memberId */}
         <BodyChart memberId={memberId} />
         <Cdate/>

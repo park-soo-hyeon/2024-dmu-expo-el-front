@@ -58,10 +58,11 @@ interface ChartLineProps {
 }
 
 
-const ChartLine: React.FC<ChartLineProps> = ({ memberId, averageData }) => {
+const ChartLine = ({averageData}) => {
   const [lineData, setLineData] = useState<{measurementDate: string; averageScore: number }[]>([]);
   const [labels, setLabels] = useState<string[]>([]);
   const [scores, setScores] = useState<number[]>([]);
+  const memberId = sessionStorage.getItem("userId");
 
   const fetchWeekScores = async () => {
     try {
