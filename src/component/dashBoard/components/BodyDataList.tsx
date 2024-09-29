@@ -4,11 +4,13 @@ interface VisibleDataProps2 {
     userName: string;
     memberId: string;
     test?: boolean;
+    selectDATA?: number; // selectDATA를 props로 추가
 }
 
 interface VisibleDataProps {
     memberId: string;
     test: boolean;
+    selectDATA?: string; // selectDATA를 props로 추가
 }
 
 interface FullPMData {
@@ -26,7 +28,7 @@ interface FullPMData {
     date2: string;
 }
 
-const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test ,selectDATA}) => {
+const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test, selectDATA }) => {
     const [todayScores, setTodayScores] = useState<number[]>([]);
     const [yesterdayScores, setYesterdayScores] = useState<number[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
@@ -79,6 +81,7 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test ,selectDATA}) 
             setLoading(false);
         }
     };
+
     const fetchData = async () => {
         if (!selectDATA) return;
 
@@ -122,17 +125,15 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test ,selectDATA}) 
         } finally {
             setLoading(false);
         }
-
     };
-
 
     useEffect(() => {
         fetchScores();
     }, [memberId]);
 
     useEffect(() => {
-        fetchData()
-    },[selectDATA])
+        fetchData();
+    }, [selectDATA]);
 
     const DataName: string[] = [
         "손가락 움직임 평가 점수",
@@ -190,59 +191,49 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test ,selectDATA}) 
                 }
 
                 return (
-                    <>
-                        {test ?
-                            <div key={index} className="flex flex-col items-start w-full">
-                            <div className="flex items-center justify-between w-full mb-0.5">
-                                <span className="font-bold text-base">{name}</span>
-                                <div className={`flex ml-4 px-5 py-1 rounded-full font-bold text-white text-center ${getRangeClass(ranges[index])}`}>
+                    <div key={index} className="flex flex-col items-start w-full">
+                        <div className="flex items-center justify-between w-full mb-0.5">
+                            <span className="font-bold text-base">{name}</span>
+                            <div className={`flex ml-4 px-5 py-1 rounded-full font-bold text-white text-center ${getRangeClass(ranges[index])}`}>
                                 {warnings[index] === 1 && <span className="mr-2 text-base text-red-500">⚠</span>}
-                                <span className=" whitespace-nowrap">{getRangeText(ranges[index])}</span>
-                                </div>
+                                <span className="whitespace-nowrap">{getRangeText(ranges[index])}</span>
                             </div>
+                        </div>
 
-                            <div className="flex text-xs items-center justify-between w-full">
-                                <div className="flex items-center space-x-1">
+                        <div className="flex text-xs items-center justify-between w-full">
+                            <div className="flex items-center space-x-1">
                                 <p id="today" className="text-sm">{todayScores[index]}점</p>
                                 <p id="difference">{differenceDisplay}</p>
-                                </div>
-                                <div className="w-[400px] h-[2px] bg-[#F2F2F2]"></div>
                             </div>
-                            </div>
-                            :
-                            <div className='flex items-center justify-between'>{DataName[index]}
-                                <div className={`float-right flex w-[70px] h-6 justify-center items-center rounded-full font-bold text-white ${getRangeClass(ranges[index])}`}>
-                                    <span className="m-0 whitespace-nowrap">{getRangeText(ranges[index])}</span>
-                                </div>
-                            </div>
-                            }
-                    </>
+                            <div className="w-[400px] h-[2px] bg-[#F2F2F2]"></div>
+                        </div>
+                    </div>
                 );
             })}
         </div>
     );
 };
 
-const BodyDataList: React.FC<VisibleDataProps2> = ({userName,memberId , test , selectDATA }) => {
-
+const BodyDataList: React.FC<VisibleDataProps2> = ({ userName, memberId, test, selectDATA }) => {
     return (
-        <>{
-            test == undefined ?
-            <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
-                <div className="text-center w-full h-full border p-2 border-gray-300 shadow-md mx-auto z-1">
-                    <h5 className="font-customFont-bold text-xl">
-                    신체 측정 데이터
-                    </h5>
-                    <div className="scale-[95%] mx-auto bg-[#FCFCFC] rounded-lg relative shadow-md max-h-[90%] max-w-[90%]">
-                    <VisibleData memberId={memberId} test={true} selectDATA={selectDATA} />
+        <>
+            {test === undefined ? (
+                <div className="w-1/2 h-1/2 p-4 flex items-center justify-center">
+                    <div className="text-center w-full h-full border p-2 border-gray-300 shadow-md mx-auto z-1">
+                        <h5 className="font-customFont-bold text-xl">
+                            신체 측정 데이터
+                        </h5>
+                        <div className="scale-[95%] mx-auto bg-[#FCFCFC] rounded-lg relative shadow-md max-h-[90%] max-w-[90%]">
+                            <VisibleData memberId={memberId} test={true} selectDATA={selectDATA} />
+                        </div>
                     </div>
                 </div>
-            </div>
-
-                :
-                <VisibleData memberId={memberId} test={false} />
-        }</>
+            ) : (
+                <VisibleData memberId={memberId} test={false} selectDATA={selectDATA} />
+            )}
+        </>
     );
 };
 
 export default BodyDataList;
+
