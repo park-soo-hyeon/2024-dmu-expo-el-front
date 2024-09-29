@@ -4,7 +4,7 @@ interface VisibleDataProps2 {
     memberId: string;
     test?: boolean;
     selectDATA?: number; // selectDATA를 props로 추가
-    userName? : string | null; // userName을 props로 추가
+    userName? : string | null; 
 }
 
 interface VisibleDataProps {
@@ -225,7 +225,7 @@ const BodyDataList: React.FC<VisibleDataProps2> = ({ memberId, test, selectDATA,
                         </h5>
                         <div className="scale-[95%] mx-auto bg-[#FCFCFC] rounded-lg relative shadow-md max-h-[90%] max-w-[90%]">
                             {memberId ? (
-                                <VisibleData memberId={memberId} test={true} selectDATA={selectDATA} userName={userName} />
+                                <VisibleData memberId={memberId} test={true} selectDATA={selectDATA} />
                             ) : (
                                 <div className="flex justify-center items-center w-full h-full">
                                     <p className="text-gray-500">회원 정보가 없습니다.</p>
@@ -236,7 +236,7 @@ const BodyDataList: React.FC<VisibleDataProps2> = ({ memberId, test, selectDATA,
                 </div>
             ) : (
                 memberId ? (
-                    <VisibleData memberId={memberId} test={false} selectDATA={selectDATA} userName={userName} />
+                    <VisibleData memberId={memberId} test={false} selectDATA={selectDATA} />
                 ) : (
                     <div className="flex justify-center items-center w-full h-full">
                         <p className="text-gray-500">회원 정보가 없습니다.</p>
@@ -246,7 +246,6 @@ const BodyDataList: React.FC<VisibleDataProps2> = ({ memberId, test, selectDATA,
         </>
     );
 };
-
 
 
 
