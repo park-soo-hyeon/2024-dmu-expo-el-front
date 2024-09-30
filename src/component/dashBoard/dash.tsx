@@ -49,7 +49,7 @@ const Dash: React.FC<DashProps> = () => {
           </div>
         )}
         {memberId ? (
-          <BodyChart memberId={memberId} />
+          <BodyChart memberId={memberId} selectDATA={selectDATA} />
         ) : (
           <div className="flex justify-center items-center w-full h-full">
             <p className="text-gray-500">차트를 표시할 수 없습니다.</p>
