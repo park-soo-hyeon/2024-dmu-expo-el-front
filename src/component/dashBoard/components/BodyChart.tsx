@@ -21,6 +21,7 @@ interface RadarChartData {
 
 interface VisibleDataProps {
   memberId?: string; // 선택적 속성으로 변경
+  selectDATA?: number; // selectDATA를 props로 추가
 }
 
 interface FullPMData {
@@ -38,17 +39,53 @@ interface FullPMData {
   date2: string;
 }
 
-const BodyChart: React.FC<VisibleDataProps> = ({ memberId }) => {
+const BodyChart: React.FC<VisibleDataProps> = ({ memberId, selectDATA }) => {
   const [todayScores, setTodayScores] = useState<number[]>([]);
   const [yesterdayScores, setYesterdayScores] = useState<number[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
   const fetchScores = async () => {
-    if (!memberId) return; // memberId가 없을 경우 함수 종료
+    setLoading(true);
+    try {
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${memberId}`, { method: 'GET' });
+        if (!response.ok) {
+            throw new Error('데이터를 가져오는데 실패했습니다.');
+        }
+        const result: FullPMData = await response.json();
+        console.log('API 응답 데이터:', result);
+
+        // 오늘의 데이터와 어제의 데이터를 각각 분리
+        const today = [
+            result.handMove,
+            result.handRange,
+            result.handDetail,
+            result.handLong,
+            result.handStable,
+        ];
+
+        const yesterday = [
+            result.handMove2,
+            result.handRange2,
+            result.handDetail2,
+            result.handLong2,
+            result.handStable2,
+        ];
+
+        setTodayScores(today);
+        setYesterdayScores(yesterday);
+      } catch (error) {
+        console.error('점수를 가져오는 중 오류 발생:', error);
+    } finally {
+        setLoading(false);
+    }
+};
+
+  const fetchData = async () => {
+    if (!selectDATA) return;
 
     setLoading(true);
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${memberId}`, { method: 'GET' });
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/PMData/${memberId}/${selectDATA}`, { method: 'GET' });
       if (!response.ok) {
         throw new Error('데이터를 가져오는데 실패했습니다.');
       }
@@ -83,6 +120,10 @@ const BodyChart: React.FC<VisibleDataProps> = ({ memberId }) => {
   useEffect(() => {
     fetchScores();
   }, [memberId]);
+
+  useEffect(() => {
+    fetchData();
+}, [selectDATA]);
 
   // 차트 옵션
   const options: ChartOptions<'radar'> = {
