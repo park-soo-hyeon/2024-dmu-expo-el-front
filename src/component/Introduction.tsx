@@ -41,65 +41,66 @@ function Introduction() {
                 </div>
             </div>
         </section>
-        <section className="w-full h-full bg-gray1">
-            <div className="flex justify-center pt-24">
-                <div className="max-w-screen-xl text-black">
-                    <h1 className="font-customFont text-2xl mb-6 font-bold">| 스테이지 소개</h1>
-                    <span className="font-customFont"> 
-                        다섯 개로 구성된 스테이지에서는 각각 다른 장르의 미니게임을 즐길 수 있습니다. 
-                    </span>
+        <section className="w-full h-screen bg-gray1 flex justify-center items-center">
+                <div className="flex justify-center">
+                    <div className="max-w-screen-xl text-black">
+                        <h1 className="font-customFont text-2xl mb-6 font-bold">| 스테이지 소개</h1>
+                        <span className="font-customFont"> 
+                            다섯 개로 구성된 스테이지에서는 각각 다른 장르의 미니게임을 즐길 수 있습니다. 
+                        </span>
 
-                    {/* 스테이지 그리드 */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 font-customFont">
-                        {/* 스테이지 1 */}
-                        <div className="flex h-full min-h-[200px]"> {/* 최소 높이 설정 */}
-                            <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('src/assets/image/running_cat.png')` }}></div>
-                            <div className="flex-1">
-                                <h2 className="text-xl font-bold mb-2">달려라 고양이</h2>
-                                <p>'달려라 고양이'에서는 리프가 고양이로 변신하게 되면서 실수로 잃어버린 마법봉을 찾으러 여정을 떠나게 됩니다. 게임의 제한 시간은 2분으로 사용자는 양손을 위아래로 흔들어 고양이를 앞으로 나아가게 할 수 있으며, 시간당 흔드는 횟수에 따라 고양이 이동 속도를 조절할 수 있습니다.</p>
+                        {/* 스테이지 그리드 */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 font-customFont">
+                            {/* 스테이지 1 */}
+                            <div className="flex h-full min-h-[200px]">
+                                <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('src/assets/image/running_cat.png')` }}></div>
+                                <div className="flex-1">
+                                    <h2 className="text-xl font-bold mb-2">달려라 고양이</h2>
+                                    <p>'달려라 고양이'에서는 리프가 고양이로 변신하게 되면서 실수로 잃어버린 마법봉을 찾으러 여정을 떠나게 됩니다. 게임의 제한 시간은 2분으로 사용자는 양손을 위아래로 흔들어 고양이를 앞으로 나아가게 할 수 있으며, 시간당 흔드는 횟수에 따라 고양이 이동 속도를 조절할 수 있습니다.</p>
+                                </div>
                             </div>
-                        </div>
 
-                        {/* 스테이지 2 */}
-                        <div className="flex h-full min-h-[200px]">
-                            <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('src/assets/image/broomstick.png')` }}></div>
-                            <div className="flex-1">
-                                <h2 className="text-xl font-bold mb-2">날아라 빗자루</h2>
-                                <p>'날아라 빗자루'에서는 리프가 야외에서 빗자루 조종 수업을 받게 됩니다. 사용자는 손목을 상하좌우로 기울여 리프를 조종할 수 있습니다. 라이벌이 몰래 날린 적을 피해 주어진 시간 동안 버티면 되는 게임입니다.</p>
+                            {/* 스테이지 2 */}
+                            <div className="flex h-full min-h-[200px]">
+                                <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('src/assets/image/broomstick.png')` }}></div>
+                                <div className="flex-1">
+                                    <h2 className="text-xl font-bold mb-2">날아라 빗자루</h2>
+                                    <p>'날아라 빗자루'에서는 리프가 야외에서 빗자루 조종 수업을 받게 됩니다. 사용자는 손목을 상하좌우로 기울여 리프를 조종할 수 있습니다. 라이벌이 몰래 날린 적을 피해 주어진 시간 동안 버티면 되는 게임입니다.</p>
+                                </div>
                             </div>
-                        </div>
 
-                        {/* 스테이지 3 */}
-                        <div className="flex h-full min-h-[200px]">
-                            <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('src/assets/image/orchestra.png')` }}></div>
-                            <div className="flex-1">
-                                <h2 className="text-xl font-bold mb-2">울려라 오케스트라</h2>
-                                <p>'울려라 오케스트라'에서는 리프가 음악 수업에서 오케스트라 합주 지휘를 맡게 됩니다. 사용자는 음악에 맞추어 양쪽에서 오는 노트를 보면서 알맞은 타이밍에 손동작을 취해 리프의 지휘를 돕게 됩니다.</p>
+                            {/* 스테이지 3 */}
+                            <div className="flex h-full min-h-[200px]">
+                                <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('src/assets/image/orchestra.png')` }}></div>
+                                <div className="flex-1">
+                                    <h2 className="text-xl font-bold mb-2">울려라 오케스트라</h2>
+                                    <p>'울려라 오케스트라'에서는 리프가 음악 수업에서 오케스트라 합주 지휘를 맡게 됩니다. 사용자는 음악에 맞추어 양쪽에서 오는 노트를 보면서 알맞은 타이밍에 손동작을 취해 리프의 지휘를 돕게 됩니다.</p>
+                                </div>
                             </div>
-                        </div>
 
-                        {/* 스테이지 4 */}
-                        <div className="flex h-full min-h-[200px]">
-                            <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('src/assets/image/magic_vegetable.png')` }}></div>
-                            <div className="flex-1">
-                                <h2 className="text-xl font-bold mb-2">뽑아라 마법채소</h2>
-                                <p>뽑아라 마법채소에서는 리프가 크레인을 조종해 마법채소를 수확하는 게임입니다. 사용자는 손목을 좌우로 기울여 크레인을 조작하고, 손을 쥐었다 펴서 마법채소를 수확할 수 있습니다. 바구니에 표시된 마법채소 목록을 맞춰 수확하면 점수가 올라가고, 잘못된 채소를 넣으면 점수가 내려갑니다. 크레인을 사용할 때마다 에너지가 감소하며, 에너지가 0이 되면 게임이 종료됩니다.</p>
+                            {/* 스테이지 4 */}
+                            <div className="flex h-full min-h-[200px]">
+                                <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('src/assets/image/magic_vegetable.png')` }}></div>
+                                <div className="flex-1">
+                                    <h2 className="text-xl font-bold mb-2">뽑아라 마법채소</h2>
+                                    <p>뽑아라 마법채소에서는 리프가 크레인을 조종해 마법채소를 수확하는 게임입니다. 사용자는 손목을 좌우로 기울여 크레인을 조작하고, 손을 쥐었다 펴서 마법채소를 수확할 수 있습니다. 바구니에 표시된 마법채소 목록을 맞춰 수확하면 점수가 올라가고, 잘못된 채소를 넣으면 점수가 내려갑니다. 크레인을 사용할 때마다 에너지가 감소하며, 에너지가 0이 되면 게임이 종료됩니다.</p>
+                                </div>
                             </div>
-                        </div>
 
-                        {/* 스테이지 5 */}
-                        <div className="flex h-full min-h-[200px]">
-                            <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('src/assets/image/magic_circle.png')` }}></div>
-                            <div className="flex-1">
-                                <h2 className="text-xl font-bold mb-2">그려라 마법진</h2>
-                                <p>그려라 마법진에서는 리프가 적과 싸우는 전투 수업입니다. 사용자는 30초 안에 화면에 나타난 그림을 손가락으로 따라 그려야 하며, 정확도를 넘기면 적을 처치할 수 있습니다. 마법진을 3번 안에 정확하게 그리지 못하면 리프가 공격을 받으며, 공격 성공 여부에 따라 점수가 산정됩니다.</p>
+                            {/* 스테이지 5 */}
+                            <div className="flex h-full min-h-[200px]">
+                                <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('src/assets/image/magic_circle.png')` }}></div>
+                                <div className="flex-1">
+                                    <h2 className="text-xl font-bold mb-2">그려라 마법진</h2>
+                                    <p>그려라 마법진에서는 리프가 적과 싸우는 전투 수업입니다. 사용자는 30초 안에 화면에 나타난 그림을 손가락으로 따라 그려야 하며, 정확도를 넘기면 적을 처치할 수 있습니다. 마법진을 3번 안에 정확하게 그리지 못하면 리프가 공격을 받으며, 공격 성공 여부에 따라 점수가 산정됩니다.</p>
+                                </div>
                             </div>
-                        </div>
 
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+
 
 
 
