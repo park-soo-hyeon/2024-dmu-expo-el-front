@@ -49,21 +49,21 @@ function Introduction() {
                         다섯 개로 구성된 스테이지에서는 각각 다른 장르의 미니게임을 즐길 수 있습니다. 
                     </span>
                     <div className="font-customFont flex mt-8">
-                        <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('image.png')` }}></div>
+                        <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('src/assets/image/running_cat.png')` }}></div>
                         <div className="flex-1">
                             <h2 className="text-xl font-bold mb-2">달려라 고양이</h2>
                             <p>'달려라 고양이'에서는 리프가 고양이로 변신하게 되면서 실수로 잃어버린 마법봉을 찾으러 여정을 떠나게 됩니다. 게임의 제한 시간은 2분으로 사용자는 양손을 위아래로 흔들어 고양이를 앞으로 나아가게 할 수 있으며, 시간당 흔드는 횟수에 따라 고양이 이동 속도를 조절할 수 있습니다. 손 박수로 고양이 이동 방향을 바꿀 수 있고 왼손을 뒤집어 고양이를 점프시킬 수 있습니다. 게임을 완료했을 때 남은 시간과 이동하면서 얻은 코인의 개수에 따라 점수가 산정됩니다. 제한 시간 내에 최대한 목적지에 가까이 이동해야 하므로 손 민첩성을 기르는 방향으로 재활을 진행하게 됩니다.</p>
                         </div>
                     </div>
                     <div className="font-customFont flex mt-2">
-                        <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('image.png')` }}></div>
+                        <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('src/assets/image/broomstick.png')` }}></div>
                         <div className="flex-1">
                             <h2 className="text-xl font-bold mb-2">날아라 빗자루</h2>
                             <p>'날아라 빗자루'에서는 리프가 야외에서 빗자루 조종 수업을 받게 됩니다. 사용자는 손목을 상하좌우로 기울여 리프를 조종할 수 있습니다. 라이벌이 몰래 날린 적을 피해 주어진 시간 동안 버티면 되는 게임입니다. 적과 충돌하면 제한 시간이 줄어들면서 잠깐 움직일 수 없게 됩니다. 중간에 나타나는 아이템을 먹어 제한 시간을 늘릴 수도 있습니다. 최종적으로 리프가 버틴 시간에 따라 점수가 산정됩니다. 손목 가동 범위에 따라 리프의 이동 범위가 결정되기 때문에 손목 가동성을 높이는 방향으로 재활을 진행하게 됩니다.</p>
                         </div>
                     </div>
                     <div className="font-customFont flex mt-2 mb-8">
-                        <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('image.png')` }}></div>
+                        <div className="w-64 h-40 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center mr-6" style={{ backgroundImage: `url('src/assets/image/orchestra.png')` }}></div>
                         <div className="flex-1">
                             <h2 className="text-xl font-bold mb-2">울려라 오케스트라</h2>
                             <p>'울려라 오케스트라'에서는 리프가 음악 수업에서 오케스트라 합주 지휘를 맡게 됩니다. 사용자는 음악에 맞추어 양쪽에서 오는 노트를 보면서 알맞은 타이밍에, 노트에 해당하는 손동작을 취해 리프의 지휘를 돕게 됩니다. 여기서 취할 수 있는 손동작은 주먹, 가위, 보자기로 3개의 종류가 있으며, 얼마나 많은 노트를 정확히 맞추냐에 따라 점수가 산정됩니다. 정확한 타이밍에 손가락을 접거나 피면서 정확한 손동작을 취해야 하므로 손가락 운동을 중점으로 재활을 진행하게 됩니다.</p>
@@ -101,10 +101,10 @@ function Introduction() {
                 <div className="w-1350 mx-auto font-customFont">
                     <h1 className="text-2xl text-left mb-6">| 재활가능성</h1>
                     <p className="leading-relaxed">
-                    기존 수부 재활에 사용되는 장비들은 고가이며 병원에서만 사용할 수 있어 공간 제약의 문제가 발생할 수 있습니다. 이에 따라 치료 접근성이 떨어질 수 있습니다. 또한 치료사 및 재활치료 도우미가 동행해야만 해당 장비를 이용할 수 있습니다. 문제는 재활 치료는 장기간 병원에 내원해야 하면서 진행이 되어야 합니다. 따라서 치료 비용, 병원으로의 이동 시간 등이 환자에게 큰 부담이 될 수 있습니다. [3] 그리고 기존의 단순하고 반복적인 치료 방식은 환자의 동기 부여가 저하될 수 있습니다. 그래서 환자들이 일상생활에서도 지속적으로 재활 치료를 수행할 수 있도록 립모션 기반 게임을 개발하게 되었습니다.
+                    기존 수부 재활 장비는 고가이기 때문에 병원에서만 사용 가능하여 공간 제약이 생기고, 이로 인해 치료 접근성이 떨어질 수 있습니다. 또한 치료사나 재활 도우미의 동행이 필수적이라, 장기간 병원에 내원하며 진행되는 재활 치료는 환자에게 시간과 비용 측면에서 큰 부담을 줄 수 있습니다. 더불어, 단순하고 반복적인 치료 방식은 환자의 동기 부여를 저하시킬 수 있습니다. 이러한 문제를 해결하기 위해, 환자들이 일상생활에서도 지속적으로 재활 치료를 수행할 수 있도록 립모션 기반의 게임을 개발하게 되었습니다.
                     </p>
                     <p className="leading-relaxed mt-4">
-                    립모션은 손바닥보다 작은 크기로 20~30만 원을 지불하면 반영구적으로 사용할 수 있습니다. 그래서 병원 내원 치료보다 비용 부담이 적고 개인적으로 가정에서 기기를 지참하여 재활치료를 진행할 수 있습니다. 그리고 게임 참여와 과제 지향적 재활치료가 동시에 이루어져 치료에 흥미를 유발해 환자에게 동기 부여가 될 수 있도록 합니다. 결론적으로 치료 접근성을 높이고 자발적으로 치료를 받을 수 있도록 동기 부여를 함으로써 장기간 꾸준한 치료를 받는 데 도움이 되도록 설계되었습니다.
+                    립모션은 손바닥보다 작은 크기로, 약 20~30만 원에 구입할 수 있으며 반영구적으로 사용할 수 있습니다. 병원 치료보다 비용 부담이 적어, 개인이 가정에서 기기를 사용해 재활 치료를 진행할 수 있습니다. 이 게임은 과제 지향적 재활치료와 흥미 요소를 결합해 환자의 동기를 유발하도록 설계되었습니다. 결국, 치료 접근성을 높이고 자발적으로 치료를 이어갈 수 있도록 도와, 장기간 꾸준한 치료를 받을 수 있는 환경을 제공하는 것이 목표입니다.
                     </p>
                 </div>
             </div>
