@@ -22,7 +22,7 @@ function Header({ Data }) {
   return (
     <header className={`text-lg w-screen min-w-[1100px] xl:min-w-0 h-[100px] p-4 pr-0 box-border flex justify-between items-center font-customFont ${isIntroductionPage ? 'absolute top-0 left-0 right-0 bg-transparent text-white z-10' : 'bg-white text-black'}`}>
       <div className="flex items-center font-customFont-bold">
-        <Link to="/">LOGO</Link>
+        <Link to="/" ><div className="w-36 h-10 bg-LOGO bg-auto"></div></Link>
       </div>
       <nav>
         <ul className="flex space-x-[123px] text-lg mr-[125px] font-customFont">
