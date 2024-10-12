@@ -24,6 +24,7 @@ export default {
         "Search" : "url('./src/assets/image/Search.png')",
         "Intro-BG" : "url('./src/assets/image/handbg.jpg')",
         "CheckIcon" : "url('./src/assets/image/checkCircle.png')",
+        "LOGO" : "url('./src/assets/image/logo_web.png')",
       },
       width: {
         '650': '650px',
