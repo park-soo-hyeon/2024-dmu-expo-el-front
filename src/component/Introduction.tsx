@@ -21,7 +21,7 @@ function Introduction() {
                 <span className="font-customFont text-3xl">더욱 빠르고 즐거운 회복을 돕는 것을 목표로 합니다.</span>
             </div>
             <div className="flex justify-center gap-16 m-20">
-                <div className="w-650 h-550 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center" style={{ backgroundImage: `url('src/assets/image/game.png')` }}>
+                <div className="w-650 h-550 bg-black text-white overflow-hidden rounded-3xl bg-cover bg-center" style={{ backgroundImage: `url('src/assets/image/introduce.jpg')` }}>
                 </div>
                 <div className="w-650 h-550 text-black">
                     <h1 className="font-customFont text-2xl mb-6 font-bold">| 게임소개</h1>
