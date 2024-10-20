@@ -47,19 +47,19 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test, selectDATA })
 
             // 오늘의 데이터와 어제의 데이터를 각각 분리
             const today = [
-                result.handMove,
+                result.handStable,
                 result.handRange,
+                result.handMove,
                 result.handDetail,
                 result.handLong,
-                result.handStable,
             ];
 
             const yesterday = [
-                result.handMove2,
+                result.handStable2,
                 result.handRange2,
+                result.handMove2,
                 result.handDetail2,
                 result.handLong2,
-                result.handStable2,
             ];
 
             setTodayScores(today);
@@ -92,19 +92,19 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test, selectDATA })
 
             // 오늘의 데이터와 어제의 데이터를 각각 분리
             const today = [
-                result.handMove,
+                result.handStable,
                 result.handRange,
+                result.handMove,
                 result.handDetail,
                 result.handLong,
-                result.handStable,
             ];
 
             const yesterday = [
-                result.handMove2,
+                result.handStable2,
                 result.handRange2,
+                result.handMove2,
                 result.handDetail2,
                 result.handLong2,
-                result.handStable2,
             ];
 
             setTodayScores(today);
@@ -136,11 +136,11 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test, selectDATA })
     }, [selectDATA]);
 
     const DataName: string[] = [
-        "손가락 움직임 평가 점수",
+        "손목 안정성 테스트 점수",
         "손목 관절 가동 범위 점수",
+        "손가락 움직임 평가 점수",
         "손가락 정밀 작업 능력 점수",
-        "손 장시간 사용 지구력 평가 점수",
-        "손목 안정성 테스트 점수"
+        "손 장시간 사용 지구력 평가 점수"
     ];
 
     const getRangeClass = (range: number) => {
