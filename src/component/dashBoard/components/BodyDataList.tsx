@@ -138,9 +138,9 @@ const VisibleData: React.FC<VisibleDataProps> = ({ memberId, test, selectDATA })
     const DataName: string[] = [
         "손목 안정성 테스트 점수",
         "손목 관절 가동 범위 점수",
-        "손가락 움직임 평가 점수",
+        "손 장시간 사용 지구력 평가 점수",
         "손가락 정밀 작업 능력 점수",
-        "손 장시간 사용 지구력 평가 점수"
+        "손가락 움직임 평가 점수"
     ];
 
     const getRangeClass = (range: number) => {
